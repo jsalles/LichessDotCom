@@ -8,8 +8,8 @@ const root = document.documentElement;
 
 function zoomState(): { zoom: string; stored: string | null; bodyZoom: string } {
   return {
-    zoom: root.style.getPropertyValue('--cdc-zoom'),
-    stored: localStorage.getItem('cdc-board-zoom'),
+    zoom: root.style.getPropertyValue('--ln-ext-zoom'),
+    stored: localStorage.getItem('ln-ext-board-zoom'),
     bodyZoom: document.body.style.getPropertyValue('---zoom'),
   };
 }
@@ -37,19 +37,19 @@ beforeEach(() => {
 
 describe('boardZoom', () => {
   it.each(legacy.initial)('starts from a stored $stored as the original', ({ stored, zoom }) => {
-    if (stored !== null) localStorage.setItem('cdc-board-zoom', stored);
+    if (stored !== null) localStorage.setItem('ln-ext-board-zoom', stored);
     boardZoom.start();
-    expect(root.style.getPropertyValue('--cdc-zoom')).toBe(zoom);
+    expect(root.style.getPropertyValue('--ln-ext-zoom')).toBe(zoom);
   });
 
   it('ignores a stored value that isn’t a number (the original wrote NaN)', () => {
-    localStorage.setItem('cdc-board-zoom', 'abc');
+    localStorage.setItem('ln-ext-board-zoom', 'abc');
     boardZoom.start();
-    expect(root.style.getPropertyValue('--cdc-zoom')).toBe('');
+    expect(root.style.getPropertyValue('--ln-ext-zoom')).toBe('');
   });
 
   it('follows a drag on the handle as the original did', async () => {
-    localStorage.setItem('cdc-board-zoom', '80');
+    localStorage.setItem('ln-ext-board-zoom', '80');
     document.body.innerHTML =
       '<div class="main-board"><div class="cg-wrap"><cg-container><cg-resize><span class="grip"></span></cg-resize></cg-container></div></div><div class="other"></div>';
     boardZoom.start();
@@ -96,13 +96,42 @@ describe('boardZoom', () => {
     await release('touchend');
     await setBodyZoom('50');
     record('after touchend');
-    root.style.removeProperty('--cdc-zoom');
+    root.style.removeProperty('--ln-ext-zoom');
     await press('.grip', 'mousedown');
     record('a drag from full size');
     await release('mouseup');
     window.removeEventListener('resize', onResize);
 
     expect(steps).toEqual(legacy.steps);
+  });
+
+  // lila's ui/dasher/src/board.ts sets the zoom in the slider's own handlers.
+  it.each(['input', 'wheel'])('follows the user menu’s Size slider, moved by %s', async type => {
+    document.body.innerHTML =
+      '<div id="dasher_app"><div class="sub board d2"><div class="zoom"><label>Size</label>' +
+      '<input class="range" type="range" min="0" max="100"></div></div></div>';
+    boardZoom.start();
+    const slider = document.querySelector('.zoom input');
+    slider?.addEventListener(type, () => document.body.style.setProperty('---zoom', '64'));
+    let resizes = 0;
+    const onResize = (): void => {
+      resizes++;
+    };
+    window.addEventListener('resize', onResize);
+    slider?.dispatchEvent(new Event(type, { bubbles: true }));
+    await flush();
+    window.removeEventListener('resize', onResize);
+    expect(zoomState()).toEqual({ zoom: '64', stored: '64', bodyZoom: '64' });
+    expect(resizes).toBe(1);
+  });
+
+  it('ignores another input’s events', async () => {
+    document.body.innerHTML = '<div id="dasher_app"><input class="other" type="range"></div>';
+    boardZoom.start();
+    document.body.style.setProperty('---zoom', '64');
+    document.querySelector('.other')?.dispatchEvent(new Event('input', { bubbles: true }));
+    await flush();
+    expect(zoomState().zoom).toBe('');
   });
 
   it('ends a touch drag the browser cancels', async () => {

@@ -6,9 +6,10 @@ import { sameOffset, tabOffset, type TabBarKind, type TabOffset } from './tab-ba
 const BORDER_BOX: ResizeObserverOptions = { box: 'border-box' };
 
 // One tab bar. Its active tab's highlight is the bar's ::before, placed in
-// `--cdc-tab-{x,y,w,h}`; the bar is only marked once it's placed, so until
+// `--ln-ext-tab-{x,y,w,h}`; the bar is only marked once it's placed, so until
 // then (and with no active tab) the tab keeps its own highlight. It's placed
-// again when the bar or a child resizes, scrolls, or changes a tab.
+// again when the bar or a child resizes, scrolls, or changes a tab, a radio's
+// check included (a property, which no observer sees).
 
 export class TabBar {
   readonly element: HTMLElement;
@@ -31,12 +32,13 @@ export class TabBar {
     this.#sizes = new ResizeObserver(this.queue);
     this.#sizes.observe(element, BORDER_BOX);
     element.addEventListener('scroll', this.queue, { passive: true });
+    element.addEventListener('change', this.queue);
     this.#changes = new MutationObserver(this.queue);
     this.#changes.observe(element, {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ['class'],
+      attributeFilter: ['class', 'aria-selected', 'aria-checked'],
     });
   }
 
@@ -46,6 +48,7 @@ export class TabBar {
     this.#sizes.disconnect();
     this.#changes.disconnect();
     this.element.removeEventListener('scroll', this.queue);
+    this.element.removeEventListener('change', this.queue);
     this.#onDetach();
     return true;
   }
@@ -60,7 +63,7 @@ export class TabBar {
       ? this.leaving
       : tabs.find(tab => tab.matches(this.kind.active));
     if (!item) {
-      setData(this.element, 'cdcTabs', null);
+      setData(this.element, 'lnExtTabs', null);
       this.#item = null;
       return;
     }
@@ -76,12 +79,12 @@ export class TabBar {
     const [x, y, width, height] = offset;
     // Picking another tab slides; the same tab moved or resized jumps there.
     const slides = this.#item !== null && item !== this.#item;
-    setData(this.element, 'cdcTabsStill', slides ? null : '');
-    setStyleProperty(this.element, '--cdc-tab-x', `${x}px`);
-    setStyleProperty(this.element, '--cdc-tab-y', `${y}px`);
-    setStyleProperty(this.element, '--cdc-tab-w', `${width}px`);
-    setStyleProperty(this.element, '--cdc-tab-h', `${height}px`);
-    setData(this.element, 'cdcTabs', this.kind.look);
+    setData(this.element, 'lnExtTabsStill', slides ? null : '');
+    setStyleProperty(this.element, '--ln-ext-tab-x', `${x}px`);
+    setStyleProperty(this.element, '--ln-ext-tab-y', `${y}px`);
+    setStyleProperty(this.element, '--ln-ext-tab-w', `${width}px`);
+    setStyleProperty(this.element, '--ln-ext-tab-h', `${height}px`);
+    setData(this.element, 'lnExtTabs', this.kind.look);
     this.#item = item;
     this.#offset = offset;
   }

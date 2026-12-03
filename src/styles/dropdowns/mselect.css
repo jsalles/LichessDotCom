@@ -1,19 +1,19 @@
 /* Every dropdown in one menu style: Lichess's `.mselect` here, native <select> and
- * autocomplete lists in native-select.css. Flat trigger, chevron, floating menu, green check. */
+ * autocomplete lists in native-select.css. Flat trigger, chevron, floating menu, accent check. */
 
 :root {
-  --cdc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --cdc-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ln-ext-chevron: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/arrow-down-01.svg');
+  --ln-ext-check: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/tick-02.svg');
 }
 
 /* ---- mselect --- */
 
 .mselect__label {
-  border: 1px solid #4b4847 !important;
+  border: 1px solid var(--ln-ext-neutral-7) !important;
   border-radius: 8px !important;
-  background: var(--cdc-bg-raised) !important;
+  background: var(--ln-ext-bg-raised) !important;
   box-shadow: none !important;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-weight: 600;
   text-shadow: none !important;
   transition:
@@ -23,11 +23,11 @@
 
 .mselect__label:hover,
 .mselect__toggle:checked ~ .mselect__label {
-  background: var(--cdc-bg-raised-hover) !important;
+  background: var(--ln-ext-bg-raised-hover) !important;
 }
 
 .mselect__toggle:checked ~ .mselect__label {
-  border-color: #6b6966 !important;
+  border-color: var(--ln-ext-neutral-9) !important;
 }
 
 /* Lichess's green triangle becomes a dim chevron. */
@@ -37,10 +37,10 @@
   width: 14px;
   height: 14px;
   margin-inline: 2px 0 !important;
-  background: var(--cdc-text-dim);
+  background: var(--ln-ext-text-dim);
   opacity: 1 !important;
-  -webkit-mask: var(--cdc-chevron) center / contain no-repeat;
-  mask: var(--cdc-chevron) center / contain no-repeat;
+  -webkit-mask: var(--ln-ext-chevron) center / contain no-repeat;
+  mask: var(--ln-ext-chevron) center / contain no-repeat;
   transition:
     transform 0.15s ease,
     background-color 0.15s !important;
@@ -48,7 +48,7 @@
 
 .mselect__label:hover::after,
 .mselect__toggle:checked ~ .mselect__label::after {
-  background: #fff;
+  background: var(--ln-ext-text-strong);
 }
 
 .mselect__toggle:checked ~ .mselect__label::after {
@@ -58,10 +58,10 @@
 .mselect__list {
   box-sizing: border-box;
   padding: 4px;
-  border: 1px solid var(--cdc-menu-border);
+  border: 1px solid var(--ln-ext-menu-border);
   border-radius: 8px !important;
-  background: var(--cdc-menu-bg) !important;
-  box-shadow: var(--cdc-menu-shadow) !important;
+  background: var(--ln-ext-menu-bg) !important;
+  box-shadow: var(--ln-ext-menu-shadow) !important;
   scrollbar-width: thin;
 }
 
@@ -72,15 +72,27 @@
 
 .mselect__item:hover,
 .mselect__item.current:hover {
-  background: var(--cdc-menu-hover) !important;
+  background: var(--ln-ext-menu-hover) !important;
 }
 
 /* Desktop: the menu drops below its button instead of unrolling over it. From 800.02px, as
  * Lichess's phone menu (centered on screen) still applies at exactly 800. */
 @media (min-width: 800.02px) {
-  /* Keep the click-away mask, but don't dim the page. */
-  .mselect .fullscreen-mask {
+  /* Keep the click-away mask, but don't dim the page. Some menus (a broadcast's rounds) put
+   * theirs in <body>, over #main-wrap, whose stacking holds the menu: it hid the menu too. */
+  .mselect .fullscreen-mask,
+  body > .mselect__fullscreen-mask {
     background: transparent !important;
+  }
+
+  /* Nor may it catch the clicks meant for the menu: while it's open, #main-wrap and a pinned
+   * title leave the menu to the page's stacking, where Lichess sets it over its mask. */
+  html[data-ln-ext-has~='menu-mask'] #main-wrap {
+    isolation: auto;
+  }
+
+  .box__top:has(.mselect__toggle:checked) {
+    z-index: 111 !important;
   }
 
   .mselect__list {
@@ -119,16 +131,14 @@
   .mselect__toggle:checked ~ .mselect__list .mselect__item {
     opacity: 1 !important;
     visibility: inherit !important;
-    transition:
-      background-color 0.1s,
-      color 0.1s !important;
+    transition: none !important;
   }
 }
 
 .mselect__item {
   border: none !important;
   border-radius: 5px;
-  color: var(--cdc-text) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 14px;
   font-weight: 600;
 }
@@ -144,20 +154,20 @@ div.mselect__item {
 
 .mselect__item:hover,
 .mselect__item:focus-visible {
-  background: var(--cdc-menu-hover) !important;
-  color: #fff !important;
+  background: var(--ln-ext-menu-hover) !important;
+  color: var(--ln-ext-text-strong) !important;
   outline: none !important;
 }
 
 .mselect__item.current {
   background: transparent !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-weight: 700;
 }
 
 .mselect__item::before {
   margin: 0 !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
 }
 
 /* A check at the end of the current choice's row. */
@@ -170,14 +180,22 @@ div.mselect__item.current::after {
   height: 14px;
   margin-inline-start: auto;
   padding-inline-start: 12px;
-  background: var(--cdc-green);
-  -webkit-mask: var(--cdc-check) right center / 14px no-repeat;
-  mask: var(--cdc-check) right center / 14px no-repeat;
+  background: var(--ln-ext-accent);
+  -webkit-mask: var(--ln-ext-check) right center / 14px no-repeat;
+  mask: var(--ln-ext-check) right center / 14px no-repeat;
 }
 
 /* The setup dialog scrolls, which clipped the variant menu to a few rows. */
 dialog .scrollable:has(.game-setup .mselect__toggle:checked) {
   overflow: visible !important;
+}
+
+/* No longer a scroller, it loses its scrollbar's gutter and the dialog shrinks by it:
+ * the gutter's room as padding, Lichess's 0.5rem scrollbar (Firefox draws the system's). */
+@supports not (-moz-appearance: none) {
+  dialog > .scrollable:has(> .game-setup):has(.mselect__toggle:checked) {
+    padding-inline-end: 0.5rem;
+  }
 }
 
 @media (min-width: 800.02px) {
@@ -195,7 +213,7 @@ dialog .scrollable:has(.game-setup .mselect__toggle:checked) {
 
 .game-setup .mselect__item td {
   padding: 9px 10px !important;
-  transition: background-color 0.1s !important;
+  transition: none !important;
 }
 
 .game-setup .mselect__item td:first-child {
@@ -226,28 +244,28 @@ dialog .scrollable:has(.game-setup .mselect__toggle:checked) {
 
 .game-setup .mselect__item:hover td,
 .game-setup .mselect__item:focus-visible td {
-  background: var(--cdc-menu-hover) !important;
+  background: var(--ln-ext-menu-hover) !important;
 }
 
 .game-setup .mselect__item.current td {
-  background: #81b64c1f !important;
+  background: color-mix(in srgb, var(--ln-ext-accent) 12%, transparent) !important;
 }
 
 .game-setup .mselect__item .icon span {
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 20px;
   line-height: 1;
 }
 
 .game-setup .mselect__item.current .icon span {
-  color: var(--cdc-green);
+  color: var(--ln-ext-accent);
 }
 
 .game-setup .mselect__item .desc {
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-weight: 400;
 }
 
 .game-setup .mselect__label .icon {
-  color: var(--cdc-green);
+  color: var(--ln-ext-accent);
 }

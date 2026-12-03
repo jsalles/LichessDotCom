@@ -1,7 +1,10 @@
 import { closestTo, queryAll, setData, setStyleProperty } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
+import { syncChesscomRatings } from '#content/chesscom-ratings/index.ts';
+import { syncPlayerCard } from '#content/player-card/index.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
-import { fitCard } from './card-fit.ts';
+import { syncAvatars } from './avatars.ts';
+import { besideColumn, fitCard } from './card-fit.ts';
 import { ratingState, ratingText } from './card-ratings.ts';
 
 // The profile hover card (styles/powertip/). Lichess rebuilds its HTML on
@@ -14,7 +17,7 @@ export function cleanRatings(card: HTMLElement): void {
   for (const rating of queryAll(card, '.upt__info__ratings > span', HTMLElement)) {
     const text = ratingText(rating.textContent);
     if (rating.textContent !== text) rating.textContent = text;
-    setData(rating, 'cdcRating', ratingState(text));
+    setData(rating, 'lnExtRating', ratingState(text));
   }
 }
 
@@ -26,11 +29,18 @@ function trackAnchor(event: MouseEvent): void {
   if (target && !target.closest('#powerTip')) anchor = target;
 }
 
+/** Columns of names whose cards open beside them, so as not to cover the list. */
+const NAME_COLUMNS = 'main.team-show .team-show__members';
+
 export function fitPowertip(card: HTMLElement): void {
   if (getComputedStyle(card).visibility !== 'visible') return;
   const box = card.getBoundingClientRect();
+  const viewport = { width: innerWidth, height: innerHeight };
   const name = anchor?.isConnected ? anchor.getBoundingClientRect() : null;
-  const target = fitCard(box, name, { width: innerWidth, height: innerHeight });
+  const column = anchor?.isConnected ? anchor.closest(NAME_COLUMNS) : null;
+  const beside =
+    name && column ? besideColumn(box, name, column.getBoundingClientRect(), viewport) : null;
+  const target = beside ?? fitCard(box, name, viewport);
   if (!target) return;
   const top = (parseFloat(card.style.top) || 0) + target.top - box.top;
   const left = (parseFloat(card.style.left) || 0) + target.left - box.left;
@@ -41,11 +51,19 @@ export function fitPowertip(card: HTMLElement): void {
 
 function watch(card: HTMLElement): void {
   new MutationObserver(records => {
-    if (records.some(record => record.type === 'childList')) cleanRatings(card);
+    if (records.some(record => record.type === 'childList')) {
+      cleanRatings(card);
+      syncChesscomRatings(card);
+      syncAvatars(card);
+      syncPlayerCard(card);
+    }
     fitPowertip(card);
   }).observe(card, { childList: true, attributes: true, attributeFilter: ['style'] });
   new ResizeObserver(() => fitPowertip(card)).observe(card);
   cleanRatings(card);
+  syncChesscomRatings(card);
+  syncAvatars(card);
+  syncPlayerCard(card);
 }
 
 // Lichess only adds the card on the first hover (or when idle, on the pages

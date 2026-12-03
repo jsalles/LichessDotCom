@@ -3,7 +3,7 @@ import { fixtureGames, legacyColor, replay } from '#page/review/fixtures/replay.
 import type { PositionRecord } from '#page/review/evaluation/score.ts';
 import { nearlyObject } from '#shared/testing/numbers.ts';
 import { mateVerdict, SURE_MATE } from './mate.ts';
-import { judge } from './judge.ts';
+import { judge, withMiss } from './judge.ts';
 import {
   type ClassTarget,
   classCounts,
@@ -29,6 +29,46 @@ const record = (
   secondLineWinChance,
   best,
 });
+
+// White's e4 from `cp`, letting in a mate in one; the win probabilities are the formula's for these scores.
+const letIn = (
+  cp: number,
+  whiteWinChance: number,
+  best = 'd2d4',
+  previousMove?: MoveVerdict,
+): MoveVerdict =>
+  judge({
+    previousPosition: { ply: 0, fen: START },
+    position: { ply: 1, fen: AFTER_E4, uci: 'e2e4', san: 'e4' },
+    before: { cp, whiteWinChance, ...NO_LINE, best },
+    after: { mate: -1, whiteWinChance: 0, ...NO_LINE },
+    book: false,
+    chess960: false,
+    previousMove,
+  });
+
+// White's e4 throwing a lead of 85 away, down to 60.
+const throwingLead = (previousMove: MoveVerdict): MoveVerdict =>
+  judge({
+    previousPosition: { ply: 0, fen: START },
+    position: { ply: 1, fen: AFTER_E4, uci: 'e2e4', san: 'e4' },
+    before: record(85, 'd2d4'),
+    after: record(60, null),
+    book: false,
+    chess960: false,
+    previousMove,
+  });
+
+// White's e4 from an even game, the engine's move `best`, scored `after` once played.
+const e4 = (best: string | null, after: number): MoveVerdict =>
+  judge({
+    previousPosition: { ply: 0, fen: START },
+    position: { ply: 1, fen: AFTER_E4, uci: 'e2e4', san: 'e4' },
+    before: record(50, best),
+    after: record(after, null),
+    book: false,
+    chess960: false,
+  });
 
 describe('judge', () => {
   it('judges every fixture move as the original did', () => {
@@ -78,12 +118,59 @@ describe('judge', () => {
     expect(move(false).bestSan).toBe('O-O');
   });
 
+  it('calls only the engine’s move best, another losing nothing excellent', () => {
+    expect(e4('e2e4', 50).moveClass).toBe('best');
+    expect(e4('d2d4', 50).moveClass).toBe('excellent');
+    // Even a move the engine scores a bit higher once played.
+    expect(e4('d2d4', 51).moveClass).toBe('excellent');
+    // A server analysis names no move to tell.
+    expect(e4(null, 50).moveClass).toBe('best');
+  });
+
   it('calls another way to a long mate excellent, not best', () => {
     expect(longMateMove({ uci: 'e2e4', san: 'e4' }).moveClass).toBe('excellent');
     expect(longMateMove({ uci: 'd2d4', san: 'd4' }).moveClass).toBe('best');
     // A quicker mate than the engine's, or a server analysis with no engine move to compare.
     expect(longMateMove({ uci: 'e2e4', san: 'e4', after: SURE_MATE + 1 }).moveClass).toBe('best');
     expect(longMateMove({ uci: 'e2e4', san: 'e4', best: null }).moveClass).toBe('best');
+  });
+
+  it('calls an only move great, but never taking back', () => {
+    const exd5 = 'rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2';
+    const only = (uci: string, san: string): MoveVerdict =>
+      judge({
+        previousPosition: { ply: 3, fen: exd5, uci: 'e4d5', san: 'exd5' },
+        position: { ply: 4, fen: START, uci, san },
+        before: record(50, uci, 75),
+        after: record(50),
+        book: false,
+        chess960: false,
+      });
+    expect(only('g8f6', 'Nf6').moveClass).toBe('great');
+    expect(only('d8d5', 'Qxd5').moveClass).toBe('best');
+  });
+
+  it('calls a mate let in a blunder from a game still on, as Lichess does', () => {
+    expect(letIn(-600, 9.9).moveClass).toBe('blunder');
+    expect(letIn(-900, 3.5).moveClass).toBe('mistake');
+    expect(letIn(-1200, 1.2).moveClass).toBe('inaccuracy');
+    expect(letIn(-600, 9.9).slower).toBe(false);
+    expect(letIn(-600, 9.9, 'e2e4').moveClass).not.toBe('blunder');
+  });
+
+  it('calls a mate let in a blunder, even when it lets a punishment go', () => {
+    // The opponent's move before lost 30 points, White's then lets in a mate.
+    const error = { ...letIn(-600, 9.9), loss: 30 };
+    expect(letIn(400, 85, 'd2d4', error).moveClass).toBe('blunder');
+    expect(withMiss({ ...letIn(400, 85), previousMove: error }).moveClass).toBe('blunder');
+  });
+
+  it('calls an error a miss only when the move it lets go was one', () => {
+    // After a Black move that read 30 points down.
+    const blunder = { ...letIn(-600, 9.9), loss: 30 };
+    expect(throwingLead(blunder).moveClass).toBe('miss');
+    // The engine's own move, its records at two depths: nothing was there to punish.
+    expect(throwingLead({ ...blunder, moveClass: 'best' }).moveClass).toBe('blunder');
   });
 
   it('calls a book move book, at full accuracy', () => {

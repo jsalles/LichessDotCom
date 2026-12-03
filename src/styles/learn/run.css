@@ -4,34 +4,35 @@
  * up to ~1500px: cap it by what the sidebar leaves. In two columns the ranks get a gutter. */
 @media (min-width: 1020px) and (max-width: 1259.29px) {
   .learn--run {
-    --cdc-coords-l: 0px;
+    --ln-ext-coords-l: 0px;
 
     grid-template-columns:
       min(
         var(---col2-uniboard-width),
         calc(
-          100vw - var(--cdc-sidebar-w, 0px) - 2 * var(---main-margin, 0px) - var(--cdc-coords-l) -
+          var(--ln-ext-main-w, 100vw) - 2 * var(---main-margin, 0px) - var(--ln-ext-coords-l) -
             290px
         )
       )
       minmax(240px, 400px) !important;
-    margin-left: var(--cdc-coords-l);
+    margin-left: var(--ln-ext-coords-l);
   }
 
-  body:is(.coords-in, .coords-out) .learn--run {
-    --cdc-coords-l: calc(0.6 * var(--cdc-coords-size, 13px) + 10px);
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) .learn--run {
+    --ln-ext-coords-l: calc(0.6 * var(--ln-ext-coords-size, 13px) + 10px);
   }
 }
 
+/* The stage list needs little room; the panel right of the board takes it, for its coach. */
 @media (min-width: 1259.3px) {
   .learn--run {
     grid-template-columns:
-      minmax(var(---col3-uniboard-side-min, 250px), 350px)
+      minmax(200px, 240px)
       min(
         var(---col3-uniboard-width),
-        calc(100vw - var(--cdc-sidebar-w, 0px) - 2 * var(---main-margin, 0px) - 575px)
+        calc(var(--ln-ext-main-w, 100vw) - 2 * var(---main-margin, 0px) - 575px)
       )
-      minmax(240px, 400px) !important;
+      minmax(290px, 440px) !important;
   }
 }
 
@@ -43,9 +44,9 @@
 /* The stage list: one card, categories as an accordion, each stage a row on a small tile. */
 .learn__side-map {
   padding: 8px !important;
-  border: 1px solid var(--cdc-card-border) !important;
+  border: 1px solid var(--ln-ext-card-border) !important;
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 .learn__side-map .back {
@@ -55,7 +56,7 @@
   margin-bottom: 4px;
   padding: 0 6px !important;
   border-radius: 9px;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 15px !important;
   font-weight: 700;
   line-height: 1 !important;
@@ -71,12 +72,12 @@
   margin: 0 !important;
   padding: 5px !important;
   border-radius: 8px;
-  background: var(--cdc-btn-grey) !important;
-  box-shadow: var(--cdc-btn-grey-shadow);
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow);
 }
 
 .learn__side-map .back:hover {
-  background: #ffffff0f !important;
+  background: var(--ln-ext-lift-6) !important;
 }
 
 .learn__side-map .categ,
@@ -93,7 +94,7 @@
   padding: 0 10px !important;
   border: none !important;
   border-radius: 9px;
-  color: var(--cdc-text) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 15px !important;
   font-weight: 800 !important;
   line-height: 40px !important;
@@ -110,17 +111,17 @@
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: linear-gradient(135deg, var(--cdc-practice), var(--cdc-practice-2));
+  background: linear-gradient(135deg, var(--ln-ext-practice), var(--ln-ext-practice-2));
 }
 
 .learn__side-map .categ > h2:hover {
-  background: #ffffff0f !important;
-  color: #fff !important;
+  background: var(--ln-ext-lift-6) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .learn__side-map .categ.active > h2 {
   background: none !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .learn__side-map .categ_stages {
@@ -136,7 +137,7 @@
   gap: 10px;
   padding: 5px 10px 5px 6px !important;
   border-radius: 9px;
-  color: var(--cdc-text) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 14.5px !important;
   font-weight: 700;
   opacity: 1 !important;
@@ -146,7 +147,7 @@
     box-shadow 0.15s !important;
 }
 
-/* The tile behind the piece: dim until played, green once done, the category's color if current. */
+/* The tile behind the piece: dim until played, the accent once done, the category's color if current. */
 .learn__side-map .stage::before {
   content: '';
   position: absolute;
@@ -157,7 +158,7 @@
   height: 34px;
   margin-top: -17px;
   border-radius: 9px;
-  background: #ffffff12;
+  background: var(--ln-ext-lift-7);
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
@@ -173,9 +174,14 @@
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
+/* A filter can't read a variable: on white, the dim piece is ink, not white. */
+html.light .learn__side-map .stage:not(.done, .active) img {
+  filter: brightness(0) opacity(0.55);
+}
+
 .learn__side-map .stage:hover {
-  background: #ffffff0f !important;
-  color: #fff !important;
+  background: var(--ln-ext-lift-6) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .learn__side-map .stage:hover::before,
@@ -184,15 +190,15 @@
 }
 
 .learn__side-map .stage.done::before {
-  background: var(--cdc-btn-green);
-  box-shadow: var(--cdc-btn-green-shadow);
+  background: var(--ln-ext-btn-primary);
+  box-shadow: var(--ln-ext-btn-primary-shadow);
 }
 
 .learn__side-map .stage.active::before {
-  background: linear-gradient(145deg, var(--cdc-practice), var(--cdc-practice-2));
+  background: linear-gradient(145deg, var(--ln-ext-practice), var(--ln-ext-practice-2));
   box-shadow:
     inset 0 1px 0 #ffffff40,
-    0 2px 6px #00000040;
+    0 2px 6px var(--ln-ext-shade-25);
 }
 
 .learn__side-map .stage:is(.done, .active) img {
@@ -201,7 +207,7 @@
 
 /* The current stage: a lighter row like a selected menu item; only its tile takes the color. */
 .learn__side-map .stage.active {
-  background: #ffffff14 !important;
-  box-shadow: inset 0 0 0 1px #ffffff1a;
-  color: #fff !important;
+  background: var(--ln-ext-lift-8) !important;
+  box-shadow: inset 0 0 0 1px var(--ln-ext-lift-10);
+  color: var(--ln-ext-text-strong) !important;
 }

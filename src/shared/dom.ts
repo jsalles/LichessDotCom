@@ -11,6 +11,20 @@ export function onDomReady(callback: () => void): void {
   else callback();
 }
 
+/**
+ * Runs `callback` once <head> is parsed (as <body> begins), or right away if it is. Before the
+ * first paint, unlike `onDomReady`.
+ */
+export function onHeadParsed(callback: () => void): void {
+  if (document.body) return callback();
+  const observer = new MutationObserver(() => {
+    if (!document.body) return;
+    observer.disconnect();
+    callback();
+  });
+  observer.observe(document.documentElement, { childList: true });
+}
+
 export function queryOne<T extends Element>(
   root: ParentNode,
   selector: string,
@@ -95,6 +109,11 @@ export function setDataText(element: HTMLElement | SVGElement, key: string, valu
   if ((element.dataset[key] ?? '') !== value) element.dataset[key] = value;
 }
 
+/** Sets an element's text only when it changes. */
+export function setText(element: HTMLElement, text: string): void {
+  if (element.textContent !== text) element.textContent = text;
+}
+
 /** Sets an inline style property (a custom one, or any other) only when it changes. */
 export function setStyleProperty(
   element: HTMLElement | SVGElement,
@@ -107,4 +126,21 @@ export function setStyleProperty(
   } else if (current !== value) {
     element.style.setProperty(name, value);
   }
+}
+
+const scrolls = (box: HTMLElement): boolean =>
+  box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY);
+
+/**
+ * Centers `element` in the nearest ancestor that scrolls it, and in that one
+ * only: `scrollIntoView` scrolls every ancestor, a page held still by
+ * `overflow: hidden` too.
+ */
+export function centerInScroller(element: HTMLElement): void {
+  let scroller = element.parentElement;
+  while (scroller && !scrolls(scroller)) scroller = scroller.parentElement;
+  if (!scroller) return;
+  const box = scroller.getBoundingClientRect();
+  const target = element.getBoundingClientRect();
+  scroller.scrollTop += target.top - box.top - (scroller.clientHeight - target.height) / 2;
 }

@@ -1,8 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { queryOne } from '#shared/dom.ts';
+import { userAvatar } from '#shared/own-avatar.ts';
 import { SessionKey } from '#shared/storage.ts';
 import { flush } from '#shared/testing/timers.ts';
-import { INTRO_MS, prepareIntro, syncIntro } from './index.ts';
+import { afterIntro, introOver } from './after-intro.ts';
+import { FACEOFF_MS } from './faceoff.ts';
+import { prepareIntro, syncIntro } from './index.ts';
+
+// The intro the settings pick, and whether they're read yet.
+const settings = vi.hoisted(() => ({ gameIntro: 'faceoff', read: true }));
+
+vi.mock('#content/settings/settings.ts', () => ({
+  currentSettings: () => settings,
+  settingsRead: () => settings.read,
+}));
 
 const GAME_ID = 'abcd1234';
 
@@ -31,6 +42,7 @@ const decoded = (): void => {
 beforeEach(() => {
   sessionStorage.clear();
   vi.stubGlobal('chrome', {
+    i18n: { getMessage: (name: string) => name },
     runtime: { getURL: (path: string) => `chrome-extension://id/${path}` },
   });
   // The swords' image, decoded when the test says so.
@@ -48,13 +60,25 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  introOver();
+  Object.assign(settings, { gameIntro: 'faceoff', read: true });
   vi.useRealTimers();
   vi.unstubAllGlobals();
   document.body.innerHTML = '';
 });
 
+/** Whether what waits for the intro from now has been let through. */
+function waiting(): () => boolean {
+  let through = false;
+  void (async () => {
+    await afterIntro();
+    through = true;
+  })();
+  return () => through;
+}
+
 const main = (): HTMLElement | null => queryOne(document, 'main.round', HTMLElement);
-const intro = (): Element | null => document.querySelector('main.round > .cdc-intro');
+const intro = (): Element | null => document.querySelector('main.round > .ln-ext-intro');
 
 describe('the game intro', () => {
   it('drops once its images are decoded, faces the players, and leaves on time', async () => {
@@ -65,28 +89,53 @@ describe('the game intro', () => {
     await flush();
     vi.useFakeTimers();
     syncIntro();
-    expect(intro()?.querySelector('.cdc-intro__card--top .cdc-intro__username')?.textContent).toBe(
-      'alice',
-    );
     expect(
-      intro()?.querySelector('.cdc-intro__card--bottom .cdc-intro__username')?.textContent,
+      intro()?.querySelector('.ln-ext-intro__card--top .ln-ext-intro__username')?.textContent,
+    ).toBe('alice');
+    expect(
+      intro()?.querySelector('.ln-ext-intro__card--bottom .ln-ext-intro__username')?.textContent,
     ).toBe('Anonymous');
-    expect(main()?.dataset.cdcIntro).toBe('');
-    expect(main()?.style.getPropertyValue('--cdc-intro-board')).toMatch(
+    expect(main()?.dataset.lnExtIntro).toBe('faceoff');
+    expect(main()?.style.getPropertyValue('--ln-ext-intro-board')).toMatch(
       /^url\("data:image\/svg\+xml,%3Csvg%20/,
     );
-    expect(main()?.style.getPropertyValue('--cdc-intro-swords')).toMatch(
-      /^url\('https:\/\/lichess1\.org\/assets\/flair\/img\/objects\.crossed-swords\.webp'\)$/,
+    expect(main()?.style.getPropertyValue('--ln-ext-intro-swords')).toBe(
+      "url('chrome-extension://id/img/hugeicons/swords--ffc689.svg')",
     );
     expect(sessionStorage.getItem(SessionKey.gameIntro(GAME_ID))).toBe('1');
-    vi.advanceTimersByTime(INTRO_MS);
+    vi.advanceTimersByTime(FACEOFF_MS);
     expect(intro()).toBeNull();
-    expect(main()?.dataset.cdcIntro).toBeUndefined();
-    expect(main()?.style.getPropertyValue('--cdc-intro-board')).toBe('');
-    expect(main()?.style.getPropertyValue('--cdc-intro-swords')).toBe('');
+    expect(main()?.dataset.lnExtIntro).toBeUndefined();
+    expect(main()?.style.getPropertyValue('--ln-ext-intro-board')).toBe('');
+    expect(main()?.style.getPropertyValue('--ln-ext-intro-swords')).toBe('');
     // Once only.
     syncIntro();
     expect(intro()).toBeNull();
+  });
+
+  it('holds what waits for it from the game’s start until it ends', async () => {
+    prepareIntro(initData(false));
+    const through = waiting();
+    decoded();
+    await flush();
+    vi.useFakeTimers();
+    syncIntro();
+    await vi.advanceTimersByTimeAsync(FACEOFF_MS - 1);
+    expect(through()).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(through()).toBe(true);
+  });
+
+  it('lets what waits for it go when the settings pick none', async () => {
+    settings.gameIntro = 'off';
+    prepareIntro(initData(false));
+    const through = waiting();
+    decoded();
+    await flush();
+    expect(through()).toBe(false);
+    syncIntro();
+    await flush();
+    expect(through()).toBe(true);
   });
 
   it('plays once per game, even across reloads', async () => {
@@ -116,5 +165,63 @@ describe('the game intro', () => {
     visibility.mockReturnValue('visible');
     syncIntro();
     expect(intro()).not.toBeNull();
+  });
+
+  it('plays the intro the settings pick, once they are read', async () => {
+    Object.assign(settings, { gameIntro: 'ticket', read: false });
+    prepareIntro(initData(false));
+    decoded();
+    await flush();
+    vi.useFakeTimers();
+    syncIntro();
+    expect(document.querySelector('.ln-ext-intro-fx')).toBeNull();
+    settings.read = true;
+    syncIntro();
+    expect(queryOne(document, '.ln-ext-intro-fx', HTMLElement)?.dataset.lnExtIntro).toBe('ticket');
+    expect(main()?.dataset.lnExtIntro).toBe('ticket');
+    expect(document.querySelector('.ln-ext-intro-ticket__who b')?.textContent).toBe('alice');
+    vi.runAllTimers();
+    expect(document.querySelector('.ln-ext-intro-fx')).toBeNull();
+    expect(main()?.dataset.lnExtIntro).toBeUndefined();
+  });
+
+  it('gives each avatar it flies its player’s, though the avatars’ task has yet to mark the bar', async () => {
+    settings.gameIntro = 'salute';
+    prepareIntro(initData(false));
+    decoded();
+    await flush();
+    syncIntro();
+    const mascot = queryOne(document, '.ln-ext-intro-salute--top', HTMLElement);
+    expect(mascot?.dataset.lnExtAvatarCoach).toBe(String(userAvatar('alice').coach));
+  });
+
+  it('plays none when the settings say so, nor later', async () => {
+    settings.gameIntro = 'off';
+    prepareIntro(initData(false));
+    decoded();
+    await flush();
+    syncIntro();
+    settings.gameIntro = 'salute';
+    syncIntro();
+    expect(document.querySelector('.ln-ext-intro-fx, .ln-ext-intro')).toBeNull();
+    expect(sessionStorage.getItem(SessionKey.gameIntro(GAME_ID))).toBeNull();
+  });
+
+  it('plays the face-off below 1020px too, where the board has its grid area as well', async () => {
+    const narrow = vi.spyOn(window, 'matchMedia').mockReturnValue(
+      Object.assign(new EventTarget(), {
+        matches: false,
+        media: '',
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+      }),
+    );
+    prepareIntro(initData(false));
+    decoded();
+    await flush();
+    syncIntro();
+    expect(intro()).not.toBeNull();
+    narrow.mockRestore();
   });
 });

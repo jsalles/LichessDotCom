@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { setHtml } from '#shared/html.ts';
-import { clockTime, moveTimesMarkup, timeShare } from './move-times.ts';
+import { clockTime } from '#shared/clock-time.ts';
+import { moveTimesMarkup, timeShare } from './move-times.ts';
 import type { MoveTime } from './series.ts';
 
 const NAMES = { middlegame: 'Middlegame', endgame: 'Endgame' };
@@ -33,7 +34,7 @@ describe('the move times', () => {
         { width: 200, height: 118 },
       ),
     );
-    const [white, black] = [...root.querySelectorAll('.cdc-gchart__bar')];
+    const [white, black] = [...root.querySelectorAll('.ln-ext-gchart__bar')];
     const middle = 18 + 50;
     expect(Number(white?.getAttribute('y')) + Number(white?.getAttribute('height'))).toBe(middle);
     expect(Number(black?.getAttribute('y'))).toBe(middle);

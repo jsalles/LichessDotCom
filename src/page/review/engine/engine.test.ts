@@ -1,5 +1,6 @@
 import { z } from 'zod/mini';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LINE_PLIES, type PositionRecord } from '#page/review/evaluation/score.ts';
 import { StoredRecordCodec } from '#page/review/evaluation/stored.ts';
 import { CloudEvalSchema, fromCloud } from './cloud.ts';
 import { toRecord } from './record.ts';
@@ -18,9 +19,15 @@ const ResultSchema = z.object({ lines: z.array(LineSchema) });
 const SamplesSchema = z.array(
   z.object({ fen: z.string(), result: ResultSchema, record: StoredRecordCodec }),
 );
-// A record as the original wrote it.
-const stored = (record: z.infer<typeof StoredRecordCodec>): string =>
+// A record as the original wrote it: it kept no line.
+const stored = ({ line: _line, ...record }: PositionRecord): string =>
   JSON.stringify(z.encode(StoredRecordCodec, record));
+
+// The line a record keeps from an engine result: its best line, cut, when it's more than a move.
+const keptLine = (result: z.infer<typeof ResultSchema>): string[] | undefined => {
+  const pv = result.lines[0]?.pv ?? [];
+  return pv.length > 1 ? pv.slice(0, LINE_PLIES) : undefined;
+};
 
 describe('UCI output', () => {
   it('collects the lines the original collected', () => {
@@ -48,7 +55,9 @@ describe('toRecord', () => {
     for (const { fen, result, record } of samples) {
       // Through JSON, as the fixtures went (and as the cache stores records):
       // -0 and 0 alike.
-      expect(stored(toRecord(fen, result))).toBe(stored(record));
+      const port = toRecord(fen, result);
+      expect(stored(port)).toBe(stored(record));
+      expect(port.line).toEqual(keptLine(result));
     }
   });
 });
@@ -59,7 +68,9 @@ describe('fromCloud', () => {
       const lines = fromCloud(fen, CloudEvalSchema.parse(payload));
       expect(lines).toEqual(result);
       if (!lines) throw new Error(`no lines for ${fen}`);
-      expect(toRecord(fen, lines)).toEqual(StoredRecordCodec.parse(record));
+      const { line, ...port } = toRecord(fen, lines);
+      expect(port).toEqual(StoredRecordCodec.parse(record));
+      expect(line).toEqual(keptLine(result));
     }
   });
 
@@ -83,12 +94,12 @@ describe('settings', () => {
 });
 
 // A stand-in for stockfish-web: it answers each search with one line.
-const FAKE_MODULE = `export default async options => globalThis.cdcFakeStockfish(options);`;
+const FAKE_MODULE = `export default async options => globalThis.lnExtFakeStockfish(options);`;
 
 describe('Stockfish', () => {
   afterEach(() => {
     Reflect.deleteProperty(window, 'site');
-    Reflect.deleteProperty(globalThis, 'cdcFakeStockfish');
+    Reflect.deleteProperty(globalThis, 'lnExtFakeStockfish');
   });
 
   it('boots Lichess’s build and runs one search at a time', async () => {
@@ -109,7 +120,7 @@ describe('Stockfish', () => {
       };
       return module;
     });
-    Reflect.set(globalThis, 'cdcFakeStockfish', factory);
+    Reflect.set(globalThis, 'lnExtFakeStockfish', factory);
     window.site = {
       asset: {
         url: (path: string, options?: { documentOrigin: boolean }) => {
@@ -145,11 +156,15 @@ describe('Stockfish', () => {
     ]);
     expect(first?.lines).toEqual([{ cp: 42, pv: ['e2e4', 'for', 'one'] }]);
     expect(second?.lines[0]?.pv.at(-1)).toBe('two');
-    expect(sent.slice(-6)).toEqual([
+    // Each search starts on an empty table: what the last one left would change its verdict.
+    expect(sent.slice(-9)).toEqual([
+      'ucinewgame',
       'position fen one',
       'go depth 16 movetime 5000',
+      'ucinewgame',
       'position fen two',
       'go depth 12 movetime 1000',
+      'ucinewgame',
       'position fen three',
       'go depth 12 movetime 1000 searchmoves g1f3 e1h1',
     ]);
@@ -175,7 +190,7 @@ async function bootSilent(): Promise<Silent> {
     getRecommendedNnue: (): string => '',
     setNnueBuffer: (): void => {},
   };
-  Reflect.set(globalThis, 'cdcFakeStockfish', () => module);
+  Reflect.set(globalThis, 'lnExtFakeStockfish', () => module);
   window.site = {
     asset: {
       url: (path: string) =>
@@ -194,7 +209,7 @@ describe('Stockfish that stops answering', () => {
   afterEach(() => {
     vi.useRealTimers();
     Reflect.deleteProperty(window, 'site');
-    Reflect.deleteProperty(globalThis, 'cdcFakeStockfish');
+    Reflect.deleteProperty(globalThis, 'lnExtFakeStockfish');
   });
 
   it('ends an engine that says nothing for a while, failing the searches queued behind', async () => {

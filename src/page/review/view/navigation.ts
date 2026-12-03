@@ -2,6 +2,7 @@ import type { Analysis } from '#page/lichess/analysis.ts';
 import { firstChild, parentPath } from '#page/lichess/tree.ts';
 import { normalizeUci } from '#page/review/chess/notation.ts';
 import { BEST_PLIES, bestRequest, foundLine } from '#page/review/explain/lines.ts';
+import { gameIndex, gamePath } from '#page/review/game/work.ts';
 import { judgeAt } from '#page/review/live/judging.ts';
 import type { BestShown, JudgedMove, LineShown, Session } from '#page/review/session.ts';
 
@@ -10,12 +11,16 @@ import type { BestShown, JudgedMove, LineShown, Session } from '#page/review/ses
 const PLAY_STEP_MS = 1200;
 const LINE_STEP_MS = 900;
 
-/** The move on the board: the game's, from the review, or one played off it (judged as it comes). */
+/**
+ * The move on the board: the game's, from the review, or one played off it
+ * (judged as it comes), a move played on from the game's last one included.
+ */
 export function reviewMove(session: Session, analysis: Analysis): JudgedMove | null {
   const { review } = session.view;
   const { path } = analysis;
   if (!review || !path) return null;
-  if (analysis.onMainline) return review.moves[analysis.node.ply - 1] ?? null;
+  const index = gameIndex(session.work, analysis.node);
+  if (index !== null) return review.moves[index - 1] ?? null;
   return judgeAt(session.live, analysis, path);
 }
 
@@ -24,7 +29,8 @@ export function bestShown(session: Session, analysis: Analysis): JudgedMove | nu
   const shown = session.view.bestOf;
   const { path, node } = analysis;
   if (!shown || path === shown.path || path !== parentPath(shown.path) + node.id) return null;
-  return normalizeUci(node.uci, analysis.chess960) === shown.move.best ? shown.move : null;
+  const before = analysis.nodeAtPath(parentPath(path)).fen;
+  return normalizeUci(node.uci, before, analysis.chess960) === shown.move.best ? shown.move : null;
 }
 
 /** Explain's best line, while the board is somewhere along it. */
@@ -34,8 +40,10 @@ export function lineShown(session: Session, analysis: Analysis): LineShown | nul
   const from = parentPath(shown.path);
   if (!analysis.path.startsWith(from)) return null;
   const played: string[] = [];
-  for (let at = analysis.path; at.length > from.length; at = parentPath(at))
-    played.unshift(normalizeUci(analysis.nodeAtPath(at).uci ?? '', analysis.chess960));
+  for (let at = analysis.path; at.length > from.length; at = parentPath(at)) {
+    const before = analysis.nodeAtPath(parentPath(at)).fen;
+    played.unshift(normalizeUci(analysis.nodeAtPath(at).uci ?? '', before, analysis.chess960));
+  }
   return played.length > 0 && played.every((uci, i) => uci === shown.line[i]) ? shown : null;
 }
 
@@ -43,9 +51,13 @@ export function lineShown(session: Session, analysis: Analysis): LineShown | nul
 export const spokenMove = (session: Session, analysis: Analysis): JudgedMove | null =>
   lineShown(session, analysis)?.move ?? reviewMove(session, analysis);
 
-export function jump(analysis: Analysis, ply: number): void {
-  analysis.jumpToMain(ply);
-  analysis.redraw();
+/**
+ * Goes to the game's position at `index`. Not by Lichess's `jumpToMain`: its
+ * mainline grows with the moves played past the game's end, and it counts
+ * from the tree's root ply, not from the game's start.
+ */
+export function jump(session: Session, analysis: Analysis, index: number): void {
+  goTo(analysis, gamePath(session.work, index));
 }
 
 export function goTo(analysis: Analysis, path: string): void {
@@ -81,11 +93,14 @@ function showLine(session: Session, analysis: Analysis): void {
   view.lineOf = { path: analysis.path, move, line };
   view.bestOf = null;
   goTo(analysis, parentPath(analysis.path));
+  const start = analysis.nodeList.length;
   let played = 0;
   const step = (): void => {
     const uci = line[played];
-    // Done, or the user moved the board elsewhere.
-    if (uci === undefined || (played > 0 && !lineShown(session, analysis))) {
+    // Done, or the user moved the board elsewhere, a step back along the line included:
+    // the next move would then be played from the wrong position.
+    const onLine = analysis.nodeList.length === start + played && lineShown(session, analysis);
+    if (uci === undefined || (played > 0 && !onLine)) {
       stopPlaying(session);
       session.redraw(true);
       return;
@@ -136,13 +151,13 @@ export function togglePlay(session: Session, analysis: Analysis): void {
     return;
   }
   const step = (): void => {
-    const last = analysis.mainline.length - 1;
-    if (!analysis.onMainline || analysis.node.ply >= last) {
+    const index = gameIndex(session.work, analysis.node);
+    if (index === null || index >= session.work.nodes.length - 1) {
       stopPlaying(session);
       session.redraw(true);
       return;
     }
-    jump(analysis, analysis.node.ply + 1);
+    jump(session, analysis, index + 1);
   };
   session.view.playing = setInterval(step, PLAY_STEP_MS);
   step();

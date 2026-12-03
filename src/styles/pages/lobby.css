@@ -5,45 +5,119 @@
   background-image: none !important;
 }
 
+/* The tabs as a segmented control, like the profile's (styles/profile). Lichess draws the bar
+   anew on a click, so its raised tab can't slide (content/ui/tab-bars.ts). */
+.lobby__app > .tabs-horiz {
+  display: flex;
+  gap: 4px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 5px;
+  border: 1px solid var(--ln-ext-card-border) !important;
+  border-radius: 12px;
+  background: var(--ln-ext-neutral-1);
+}
+
+.lobby__app > .tabs-horiz > button,
+.lobby__app > .tabs-horiz > button.active {
+  display: flex;
+  /* Sized to their labels, which differ by language, then sharing what's left. */
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: none !important;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s !important;
+}
+
+.lobby__app > .tabs-horiz > button:hover {
+  background: var(--ln-ext-lift-4);
+  color: var(--ln-ext-text-strong) !important;
+}
+
+.lobby__app > .tabs-horiz > button.active {
+  background: var(--ln-ext-bg-raised);
+  box-shadow: 0 1px 3px var(--ln-ext-shade-50);
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* Lichess's phone layout: four tabs signed in, on a narrow screen. */
+@media (max-width: 800px) {
+  .lobby__app > .tabs-horiz > button,
+  .lobby__app > .tabs-horiz > button.active {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+}
+
+/* Lichess's badge counts the games where it's the player's turn, which the tab's own
+   count (games in play) usually repeats: a dot says "your move" without a second number. */
+.lobby__app > .tabs-horiz .unread {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: 10px;
+  /* Lichess pads it for a number, which stretched the dot into an oval. */
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ln-ext-accent-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ln-ext-accent) 25%, transparent) !important;
+  font-size: 0;
+}
+
 .lpools {
-  font-family: var(--cdc-font) !important;
+  font-family: var(--ln-ext-font) !important;
 }
 
 .lpool {
   border: none !important;
   border-radius: 8px !important;
-  background: var(--cdc-btn-grey) !important;
-  box-shadow: var(--cdc-btn-grey-shadow) !important;
-  color: #fff !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow) !important;
+  color: var(--ln-ext-text-strong) !important;
   opacity: 1 !important;
 }
 
 .lpool:hover {
-  background: var(--cdc-btn-grey-hover) !important;
+  background: var(--ln-ext-btn-grey-hover) !important;
 }
 
 .lpool .clock {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-weight: 800;
   letter-spacing: 0 !important;
 }
 
 .lpool .perf {
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-weight: 600;
 }
 
 /* The seek list: rounded rows that light up on hover, and a header pinned while it scrolls. */
+/* No room under the list: the bottom fade sticks to the scroller's padded edge, and the rows
+   showed through that room below it. The table keeps the room instead. */
 .lreal_time {
-  padding: 0 8px 8px;
+  padding: 0 8px !important;
   scrollbar-width: thin;
-  scrollbar-color: #ffffff26 transparent;
+  scrollbar-color: var(--ln-ext-lift-15) transparent;
 }
 
 .hooks__list {
+  margin-bottom: 8px;
   border-collapse: separate;
   border-spacing: 0;
-  font-family: var(--cdc-font);
+  font-family: var(--ln-ext-font);
 }
 
 .hooks__list th {
@@ -52,9 +126,9 @@
   z-index: 1;
   height: 48px;
   padding: 0 12px !important;
-  background: var(--cdc-bg-panel);
-  color: var(--cdc-text-dim);
-  font-family: var(--cdc-font) !important;
+  background: var(--ln-ext-bg-panel);
+  color: var(--ln-ext-text-dim);
+  font-family: var(--ln-ext-font) !important;
   font-size: 13px;
   font-weight: 700 !important;
   text-align: left;
@@ -65,7 +139,67 @@
 }
 
 .hooks__list th.sortable:hover {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
+}
+
+/* The lobby's lists fade out in the card's color at an edge where more is hidden: under the
+   pinned header (each header cell draws its share), or at the top of a list without one, and
+   at the bottom. The fades follow the scroll, none at the very top or bottom, nor on a list
+   too short to scroll (its timeline is inactive: the base, no fade, shows), nor where scroll
+   timelines aren't (Firefox). */
+.lobby__app__content {
+  --ln-ext-lobby-bg: var(--ln-ext-bg-panel);
+  --ln-ext-lobby-fade: 40px;
+}
+
+.hooks__list th::after,
+.lobby__app__content::before,
+.lobby__app__content::after {
+  content: '';
+  display: block;
+  height: var(--ln-ext-lobby-fade);
+  pointer-events: none;
+}
+
+.hooks__list th::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: linear-gradient(var(--ln-ext-lobby-bg), transparent);
+  opacity: 0;
+}
+
+/* A list without a pinned header (the games in play): the fade sits at the top. */
+.lobby__app__content::before {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: calc(-1 * var(--ln-ext-lobby-fade));
+  background: linear-gradient(var(--ln-ext-lobby-bg), transparent);
+  opacity: 0;
+}
+
+.lobby__app__content::after {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: calc(-1 * var(--ln-ext-lobby-fade));
+  background: linear-gradient(transparent, var(--ln-ext-lobby-bg));
+  opacity: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .hooks__list th::after,
+  .lobby__app__content::before {
+    animation: ln-ext-scroll-fade-in linear both !important;
+    animation-timeline: scroll(nearest) !important;
+    animation-range: 0 var(--ln-ext-lobby-fade) !important;
+  }
+
+  .lobby__app__content::after {
+    animation: ln-ext-scroll-fade-out linear both !important;
+    animation-timeline: scroll(nearest) !important;
+    animation-range: calc(100% - var(--ln-ext-lobby-fade)) 100% !important;
+  }
 }
 
 .hooks__list td {
@@ -73,7 +207,7 @@
   padding: 0 12px !important;
   border: none !important;
   background: none !important;
-  color: var(--cdc-text);
+  color: var(--ln-ext-text);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -81,7 +215,7 @@
 .hooks__list td:first-child {
   padding-inline-start: 14px !important;
   border-radius: 6px 0 0 6px;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-weight: 700;
 }
 
@@ -90,19 +224,19 @@
 }
 
 .hooks__list td:last-child ::before {
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 1.35em !important;
   opacity: 1 !important;
   vertical-align: -3px;
 }
 
 .hooks__list tr.join:not(.disabled):hover td {
-  background: #ffffff12 !important;
-  color: #fff !important;
+  background: var(--ln-ext-lift-7) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .hooks__list tr.join:not(.disabled):hover td:last-child ::before {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
 }
 
 /* Seeks you can't join (rating range, rated while anonymous). */
@@ -112,19 +246,33 @@
 
 /* Your own seek. */
 .hooks__list tr.cancel td {
-  background: #81b64c26 !important;
+  background: color-mix(in srgb, var(--ln-ext-accent) 15%, transparent) !important;
 }
 
 .hooks__list tr.variants td {
   height: auto;
   padding: 16px 12px 6px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 12px;
   font-weight: 700;
   cursor: default;
 }
 
-/* Graph and filter toggles, in the header row's corners. */
+/* Graph and filter toggles, in the header row's corners. Lichess places them absolutely in the
+   list, so they scrolled away from the pinned header: here they're pinned with it, floats of
+   no height so the table keeps its width and place. */
+.lreal_time > .toggle {
+  position: sticky !important;
+  inset: 7px auto auto !important;
+  z-index: 2;
+  float: left;
+  margin-bottom: -34px !important;
+}
+
+.lreal_time > .toggle.toggle-filter {
+  float: right;
+}
+
 .lobby__app .toggle {
   top: 7px;
   display: grid;
@@ -134,27 +282,33 @@
   margin: 0 6px;
   padding: 0 !important;
   border-radius: 6px;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 18px !important;
 }
 
 .lobby__app .toggle:hover {
-  background: #ffffff12;
-  color: #fff !important;
+  background: var(--ln-ext-lift-7);
+  color: var(--ln-ext-text-strong) !important;
 }
 
-/* "Create a game" as the big green Play button. The doubled class beats the metal-button
- * hover in theme/; the icon stays white where Lichess tints it green. */
-.lobby__start__button--hook.button.button-metal {
-  background: var(--cdc-btn-green) !important;
-  color: #fff !important;
+/* The hero's first button, a game in the pool last played (content/pages/speed-cards/
+ * play-button.ts), in place of "Create a game", which the cards' "Custom game" still clicks. */
+.ln-ext-play ~ .lobby__start__button--hook {
+  display: none !important;
+}
+
+/* The big primary Play button: ours, or "Create a game" without it. The doubled class beats the
+ * metal-button hover in theme/; the icon stays white where Lichess tints it green. */
+:is(.lobby__start__button--hook, .ln-ext-play).button.button-metal {
+  background: var(--ln-ext-btn-primary) !important;
+  color: var(--ln-ext-white) !important;
   text-shadow: 0 1px 1px #00000033 !important;
-  box-shadow: var(--cdc-btn-green-shadow) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
 }
 
-.lobby__start__button--hook.button.button-metal:not(.disabled):hover {
-  background: var(--cdc-btn-green-hover) !important;
-  color: #fff !important;
+:is(.lobby__start__button--hook, .ln-ext-play).button.button-metal:not(.disabled):hover {
+  background: var(--ln-ext-btn-primary-hover) !important;
+  color: var(--ln-ext-white) !important;
 }
 
 .lobby__start__button.button::before {
@@ -162,8 +316,51 @@
   text-shadow: none !important;
 }
 
-.lobby__start__button--hook.button.button-metal::before {
-  color: #fff !important;
+:is(.lobby__start__button--hook, .ln-ext-play).button.button-metal::before {
+  color: var(--ln-ext-white) !important;
+}
+
+/* Its speed's glyph, as the time controls have it everywhere. */
+.ln-ext-play.button::before {
+  content: var(--ln-ext-mode-rapid);
+  font-family: lichess;
+  font-weight: normal;
+}
+
+.ln-ext-play[data-ln-ext-speed='bullet'].button::before {
+  content: var(--ln-ext-mode-bullet);
+}
+
+.ln-ext-play[data-ln-ext-speed='blitz'].button::before {
+  content: var(--ln-ext-mode-blitz);
+}
+
+.ln-ext-play[data-ln-ext-speed='classical'].button::before {
+  content: var(--ln-ext-mode-classical);
+}
+
+/* Seeking a game there, as the cards' pool is: ringed, a cross to cancel. */
+.ln-ext-play.ln-ext-play--seeking.button.button-metal,
+.ln-ext-play.ln-ext-play--seeking.button.button-metal:not(.disabled):hover {
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: inset 0 0 0 2px var(--ln-ext-accent) !important;
+  color: var(--ln-ext-text-strong) !important;
+  text-shadow: none !important;
+}
+
+.ln-ext-play.ln-ext-play--seeking.button.button-metal::before {
+  color: var(--ln-ext-accent) !important;
+}
+
+.ln-ext-play--seeking::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: auto;
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/cancel-01.svg') center /
+    contain no-repeat;
 }
 
 /* Color pictures (a handshake, a robot) instead of Lichess's font glyphs. */
@@ -180,9 +377,9 @@
 }
 
 :is(.lobby__start__button--friend, .lobby__start__button--friend-user).button::before {
-  background-image: url('chrome-extension://__MSG_@@extension_id__/img/icons/handshake.svg');
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/friendly-challenge.webp');
 }
 
 .lobby__start__button--ai.button::before {
-  background-image: var(--cdc-computer);
+  background-image: var(--ln-ext-computer);
 }

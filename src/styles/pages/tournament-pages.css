@@ -1,0 +1,239 @@
+/* The tournament pages around the home (tournaments.css): the home's links, the history's
+ * menu, and every page's title pinned with its icon, as the home's (AGENTS.md, "Only the
+ * content scrolls"). Desktop only for the pinning: below 1020px Lichess's top bar holds the
+ * top edge. */
+
+/* ---- Home's links --- */
+
+/* Each with its page's tile, the one its title shows. */
+
+/* Signed in, the tournaments the user created come first. */
+.tour__links a[href$='/tournaments/created'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-star-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-green);
+}
+
+.tour__links a[href$='/tournament/calendar'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/calendar-03.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.tour__links a[href$='/tournament/history'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/book-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.tour__links a[href$='/tournament/help'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/help-circle.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
+}
+
+.tour__links a[href$='/page/leagues-and-battles'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/sword-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-red);
+}
+
+main.tour-home .tour__links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-start: 8px;
+}
+
+/* A tile and its Hugeicon, as the side menus' (pages/headings-menus.css). */
+main.tour-home .tour__links a::before {
+  content: '';
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(
+    in srgb,
+    var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 16%,
+    transparent
+  );
+  box-shadow: inset 0 1px #ffffff14;
+}
+
+main.tour-home .tour__links a::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 12px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background: color-mix(
+    in srgb,
+    var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 80%,
+    var(--ln-ext-text-strong)
+  );
+  mask: var(--ln-ext-nav-glyph) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ---- History's menu --- */
+
+/* A tile per kind, in its tiles' color (tournaments.css); the open kind's in the title. */
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/diamond.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/marathon'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/marathon'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/running-shoes.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/shield'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/shield'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/shield-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-neutral-11);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/yearly'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/yearly'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/crown.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/monthly'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/monthly'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/calendar-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-red);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/weekend'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/weekend'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/medal-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/weekly'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/weekly'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/calendar-03.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/daily'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/daily'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/sun-03.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/eastern'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/eastern'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/sunrise.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.subnav[data-ln-ext-nav~='arena-history'] a[href$='/tournament/history/hourly'],
+main.page-menu[data-ln-ext-menu~='arena-history'][data-ln-ext-nav-active$='/tournament/history/hourly'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/clock-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
+}
+
+/* ---- Pinned titles --- */
+
+@media (min-width: 1020px) {
+  html[data-ln-ext-has~='tournament-calendar'] main.box > h1.box__top,
+  main.page-small.box-pad.page > .box__top:has(+ .body),
+  main.arena-history > .page-menu__content > .box__top {
+    container-type: scroll-state;
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
+  }
+
+  /* A plain page's title sits in its box's padding: pulled out to its edges, as on the
+   * about pages (static-pages.css). Only a title over a body of text: the Racer's home has
+   * this card too, its title in a row with a link. */
+  main.page-small.box-pad.page > .box__top:has(+ .body) {
+    margin: -4vh calc(-1 * var(---box-padding)) 0 !important;
+    padding: 4vh var(---box-padding) !important;
+  }
+
+  html[data-ln-ext-has~='tournament-calendar'] main.box > h1.box__top::after,
+  main.page-small.box-pad.page > .box__top:has(+ .body)::after,
+  main.arena-history > .page-menu__content > .box__top::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 14px;
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
+    opacity: 0;
+    transition: opacity 0.2s !important;
+    pointer-events: none;
+  }
+
+  @container scroll-state(stuck: top) {
+    html[data-ln-ext-has~='tournament-calendar'] main.box > h1.box__top::after,
+    main.page-small.box-pad.page > .box__top:has(+ .body)::after,
+    main.arena-history > .page-menu__content > .box__top::after {
+      opacity: 1;
+    }
+  }
+
+  /* The history's menu stays put, and scrolls on its own on a short window. */
+  main.arena-history > .subnav {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(var(--ln-ext-main-h, 100dvh) - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---- Titles' icons --- */
+
+/* The tile of the link that leads there: the calendar's, the FAQ's and the leagues' from the
+ * home's links (the history's is its menu's, menu-titles.css). */
+html[data-ln-ext-has~='tournament-calendar'] main.box > h1.box__top {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/calendar-03.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+html[data-ln-ext-has~='leagues-page'] main.page > h1.box__top {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/sword-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-red);
+}
+
+/* The FAQ's: after Lichess's link back to the tournaments, which its title starts with. */
+main.page-small.page > .box__top > h1 > a[href$='/tournament']:first-child {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/help-circle.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+html[data-ln-ext-has~='tournament-calendar'] main.box > h1.box__top,
+html[data-ln-ext-has~='leagues-page'] main.page > h1.box__top {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 16px;
+}
+
+html[data-ln-ext-has~='tournament-calendar'] main.box > h1.box__top::before,
+html[data-ln-ext-has~='leagues-page'] main.page > h1.box__top::before,
+main.page-small.page > .box__top > h1 > a[href$='/tournament']:first-child::after {
+  content: '';
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  /* The glyph at full strength over the tile at a quarter: both in the link's color. */
+  background: var(--ln-ext-nav-color, var(--ln-ext-text-dim));
+  mask:
+    var(--ln-ext-nav-glyph, linear-gradient(#0000, #0000)) center / 30px 30px no-repeat,
+    linear-gradient(#0000003d, #0000003d);
+}

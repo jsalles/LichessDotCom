@@ -1,260 +1,217 @@
 /* ---- Coach --- */
 
-@media (min-width: 1020px) {
-  /* The bubble's tail sits under the coach's mouth (--cdc-tip, 64% of the portrait's
-     height) and the bubble grows both ways from it; the review measures --cdc-bubble-h. */
-  .cdc-coach {
-    --cdc-coach-h: 114px;
-    --cdc-tip: calc(var(--cdc-coach-h) * 0.64);
-    flex: none;
-    display: flex;
-    align-items: flex-start;
+/* The bubble's tail sits under the coach's mouth (--ln-ext-tip, 64% of the portrait's
+   height) and the bubble grows both ways from it; the review measures --ln-ext-bubble-h. */
+.ln-ext-coach {
+  --ln-ext-coach-h: 114px;
+  --ln-ext-tip: calc(var(--ln-ext-coach-h) * 0.64);
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  /* Room for a two-line title over a two-line remark. */
+  height: 136px;
+  padding: 4px 16px 0 10px;
+  box-sizing: border-box;
+}
+
+/* With no coach (coach-avatar.css), the remark takes the card, the move's time before it. */
+html[data-ln-ext-coach='none'] #ln-ext-review .ln-ext-coach {
+  /* No room over a head for its hops: a one-line title over a two-line remark, the longer
+     ones scrolling under the verdict as they do beside the coach. */
+  height: 96px;
+  min-height: 0;
+  padding-left: 16px;
+}
+
+/* Below 1020px the card grows to its words (layout-narrow.css). */
+@media (max-width: 1019.98px) {
+  html[data-ln-ext-coach='none'] #ln-ext-review .ln-ext-coach {
+    height: auto;
+  }
+}
+
+html[data-ln-ext-coach='none'] #ln-ext-review .ln-ext-coach > .ln-ext-tag--time {
+  position: static;
+  flex: none;
+  align-self: center;
+}
+
+/* Narrow panels wrap the bubble: a smaller coach gives it room, so two-line titles
+   still clear the nav. */
+@container ln-ext-review (max-width: 440px) {
+  .ln-ext-coach {
+    --ln-ext-coach-h: 100px;
+  }
+
+  .ln-ext-bubble .ln-ext-bubble__title {
+    font-size: 14px;
+  }
+
+  /* With Retry, four names don't fit side by side ("Réessayer" ran 10px past its button):
+     each goes under its icon, and Next keeps its arrow, which says it alone. */
+  #ln-ext-review .ln-ext-review__nav--four .ln-ext-btn:not(.ln-ext-btn--green) {
+    flex-direction: column;
+    gap: 2px;
+    margin-inline-end: 6px;
+    padding-inline: 4px;
+    font-size: 12px;
+    line-height: 1.1;
+  }
+
+  #ln-ext-review .ln-ext-review__nav--four .ln-ext-btn--green {
+    flex: 0 0 48px;
+  }
+
+  .ln-ext-review__nav--four .ln-ext-btn--green > span {
+    display: none;
+  }
+}
+
+/* Narrowest panels (windows up to ~1380px): the title had ~45px and broke in three.
+   A smaller coach and tighter padding double that. */
+@container ln-ext-review (max-width: 360px) {
+  .ln-ext-coach {
+    --ln-ext-coach-h: 84px;
+    padding: 4px 10px 0 6px;
+  }
+
+  .ln-ext-coach .ln-ext-bubble {
+    padding: 8px 12px;
+  }
+
+  .ln-ext-bubble .ln-ext-bubble__row {
+    gap: 6px;
+  }
+
+  .ln-ext-bubble .ln-ext-bubble__eval {
+    padding: 2px 5px;
+    font-size: 12px;
+  }
+
+  .ln-ext-bubble .ln-ext-bubble__sub {
+    margin-top: 4px;
+  }
+
+  /* Three buttons of 84px: "Expliquer" and its bulb ran into the edges. */
+  #ln-ext-review .ln-ext-review__nav {
+    padding-inline: 10px;
+  }
+
+  #ln-ext-review .ln-ext-review__nav .ln-ext-btn {
     gap: 4px;
-    /* Room for a two-line title over a two-line remark. */
-    height: 136px;
-    padding: 4px 16px 0 10px;
-    box-sizing: border-box;
+    font-size: 13px;
   }
 
-  /* Narrow panels wrap the bubble: a smaller coach gives it room, so two-line titles
-     still clear the nav. */
-  @container cdc-review (max-width: 440px) {
-    .cdc-coach {
-      --cdc-coach-h: 100px;
-    }
-
-    .cdc-bubble .cdc-bubble__title {
-      font-size: 14px;
-    }
+  #ln-ext-review .ln-ext-review__nav .ln-ext-i {
+    width: 18px;
+    height: 18px;
   }
+}
 
-  /* Narrowest panels (windows up to ~1380px): the title had ~45px and broke in three.
-     A smaller coach and tighter padding double that. */
-  @container cdc-review (max-width: 360px) {
-    .cdc-coach {
-      --cdc-coach-h: 84px;
-      padding: 4px 10px 0 6px;
-    }
+/* ---- Key moments --- */
 
-    .cdc-coach .cdc-bubble {
-      padding: 8px 12px;
-    }
+/* The strip's fades (below), lengths so they can be animated. */
+@property --ln-ext-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 
-    .cdc-bubble .cdc-bubble__row {
-      gap: 6px;
-    }
+@property --ln-ext-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 
-    .cdc-bubble .cdc-bubble__eval {
-      padding: 2px 5px;
-      font-size: 12px;
-    }
+/* The game's turning points under the graph (view/moments.ts): a card each, in a strip that
+   scrolls sideways; the one on the board is ringed. */
+.ln-ext-moments {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  height: var(--ln-ext-review-moments);
+  padding: 0 12px 10px;
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Cards fade out at an edge only while there are more past it: each fade follows the
+     strip's scroll, none at its start or its end, none if nothing scrolls. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--ln-ext-fade-start),
+    #000 calc(100% - var(--ln-ext-fade-end)),
+    transparent
+  );
+  animation: ln-ext-moments-fade linear both !important;
+  animation-timeline: scroll(self inline) !important;
+}
 
-    .cdc-bubble .cdc-bubble__sub {
-      margin-top: 4px;
-    }
-
-    /* Three buttons of 84px: "Expliquer" and its bulb ran into the edges. */
-    #cdc-review .cdc-review__nav {
-      padding-inline: 10px;
-    }
-
-    #cdc-review .cdc-review__nav .cdc-btn {
-      gap: 4px;
-      font-size: 13px;
-    }
-
-    #cdc-review .cdc-review__nav .cdc-i {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* "3 excellents coups, 27 meilleurs coups" ran 6px past both ends. */
-    #cdc-review .cdc-review__counts {
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    #cdc-review .cdc-review__counts .cdc-cls-icon {
-      width: 16px;
-      height: 16px;
-    }
+@keyframes ln-ext-moments-fade {
+  0% {
+    --ln-ext-fade-start: 0px;
+    --ln-ext-fade-end: 36px;
   }
+  10% {
+    --ln-ext-fade-start: 36px;
+  }
+  90% {
+    --ln-ext-fade-end: 36px;
+  }
+  100% {
+    --ln-ext-fade-start: 36px;
+    --ln-ext-fade-end: 0px;
+  }
+}
 
-  /* Portraits load from manifest CSS, which gets the extension id (the page world can't
-     call chrome.runtime.getURL). A button: clicking it changes coach. */
-  .cdc-coach__avatar {
-    position: relative;
-    flex: none;
-    width: calc(var(--cdc-coach-h) * 1.09);
-    height: var(--cdc-coach-h);
-    padding: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    transform-origin: 50% 100%;
-    transition: transform 0.15s !important;
-  }
+.ln-ext-moments::-webkit-scrollbar {
+  display: none;
+}
 
-  .cdc-coach__avatar:hover {
-    transform: scale(1.04);
-  }
+.ln-ext-moment {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 104px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ln-ext-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  color: var(--ln-ext-text);
+  text-align: start;
+  transition: background-color 0.15s !important;
+}
 
-  .cdc-coach__face {
-    position: absolute;
-    inset: 0;
-    background: bottom center / contain no-repeat;
-    transform-origin: 50% 100%;
-    animation: cdc-breathe 3.5s ease-in-out infinite;
-  }
+.ln-ext-moment:hover {
+  background: var(--ln-ext-bg-raised-hover);
+}
 
-  @keyframes cdc-breathe {
-    50% {
-      transform: scaleY(1.012);
-    }
-  }
+.ln-ext-moment--on {
+  box-shadow: inset 0 0 0 1.5px var(--ln-ext-accent);
+}
 
-  .cdc-coach__avatar[data-cdc-coach-id='1'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-1.webp');
-  }
-  .cdc-coach__avatar[data-cdc-coach-id='2'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-2.webp');
-  }
-  .cdc-coach__avatar[data-cdc-coach-id='3'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-3.webp');
-  }
-  .cdc-coach__avatar[data-cdc-coach-id='4'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-4.webp');
-  }
+.ln-ext-moment__move {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
-  /* The rig (content/coach/): Lottie lids, brows and mouth over the plate, the portrait with its
-     brows and mouth painted out. Without the rig, the plain portrait shows. */
-  .cdc-coach__rig,
-  .cdc-coach__rig > span {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
+.ln-ext-moment__move > :first-child {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
 
-  .cdc-coach__rig svg {
-    display: block;
-  }
-
-  .cdc-coach__avatar--rig[data-cdc-coach-id='1'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-1-plate.webp');
-  }
-  .cdc-coach__avatar--rig[data-cdc-coach-id='2'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-2-plate.webp');
-  }
-  .cdc-coach__avatar--rig[data-cdc-coach-id='3'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-3-plate.webp');
-  }
-  .cdc-coach__avatar--rig[data-cdc-coach-id='4'] .cdc-coach__face {
-    background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/coach-4-plate.webp');
-  }
-
-  /* The marks over the head (sparkles, "?", "!", a drop) in the class's color, popping in
-     and fading. */
-  .cdc-coach__avatar::before,
-  .cdc-coach__avatar::after {
-    position: absolute;
-    z-index: 1;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .cdc-coach__avatar--react:is(
-      [data-cdc-mood='delight'],
-      [data-cdc-mood='doubt'],
-      [data-cdc-mood='shock'],
-      [data-cdc-mood='worry']
-    )::after {
-    content: '';
-    top: 2%;
-    right: 6%;
-    animation: cdc-mark 1.4s ease-out;
-  }
-
-  .cdc-coach__avatar--react[data-cdc-mood='delight']::before {
-    content: '';
-    top: 22%;
-    left: 8%;
-    animation: cdc-mark 1.2s 0.15s ease-out;
-  }
-
-  .cdc-coach__avatar--react[data-cdc-mood='delight']::before,
-  .cdc-coach__avatar--react[data-cdc-mood='delight']::after {
-    width: 18%;
-    aspect-ratio: 1;
-    background: var(--cdc-mood-c);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0z'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-  }
-
-  .cdc-coach__avatar--react[data-cdc-mood='delight']::before {
-    width: 12%;
-  }
-
-  .cdc-coach__avatar--react:is([data-cdc-mood='doubt'], [data-cdc-mood='shock'])::after {
-    color: var(--cdc-mood-c);
-    font: 900 calc(var(--cdc-coach-h) * 0.26) / 1 var(--cdc-font);
-    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
-  }
-
-  .cdc-coach__avatar--react[data-cdc-mood='doubt']::after {
-    content: '?';
-  }
-  .cdc-coach__avatar--react[data-cdc-mood='shock']::after {
-    content: '!';
-    right: 10%;
-    font-size: calc(var(--cdc-coach-h) * 0.3);
-  }
-
-  .cdc-coach__avatar--react[data-cdc-mood='worry']::after {
-    top: 24%;
-    right: 20%;
-    width: 7%;
-    aspect-ratio: 3 / 4;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    background: linear-gradient(#bfe3ff, #6fb6f0);
-    clip-path: polygon(50% 0, 100% 55%, 100% 100%, 0 100%, 0 55%);
-    animation: cdc-drop 1.5s 0.3s ease-in;
-  }
-
-  @keyframes cdc-mark {
-    0% {
-      opacity: 0;
-      scale: 0.3;
-      translate: 0 20%;
-    }
-    20% {
-      opacity: 1;
-      scale: 1.15;
-    }
-    32% {
-      scale: 1;
-      translate: 0 0;
-    }
-    75% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      translate: 0 -20%;
-    }
-  }
-
-  @keyframes cdc-drop {
-    0% {
-      opacity: 0;
-      translate: 0 0;
-    }
-    15%,
-    60% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      translate: 0 90%;
-    }
-  }
+.ln-ext-moment__class {
+  color: var(--ln-ext-class-color);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
 }

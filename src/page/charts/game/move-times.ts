@@ -1,5 +1,6 @@
 import { hitArea, tipRow, tipTitle } from '#shared/charts/markup.ts';
 import type { Color } from '#shared/chess/types.ts';
+import { clockTime } from '#shared/clock-time.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
 import { overlayMarkup, PLOT_TOP, phasesMarkup, type PhaseNames } from './parts.ts';
 import { type PlotSize, plyScale } from './scale.ts';
@@ -8,7 +9,10 @@ import type { MoveTime, Phases } from './series.ts';
 // Each move's time as a rounded column, White's above the middle line and
 // Black's below, on the same x as the advantage chart.
 
-export const SIDE_COLORS: Readonly<Record<Color, string>> = { white: '#ebeae8', black: '#8b8987' };
+export const SIDE_COLORS: Readonly<Record<Color, string>> = {
+  white: 'var(--ln-ext-side-white)',
+  black: 'var(--ln-ext-side-black)',
+};
 
 export interface MoveTimesChart {
   readonly times: readonly MoveTime[];
@@ -40,10 +44,10 @@ export function moveTimesMarkup(chart: MoveTimesChart, size: PlotSize): SafeHtml
     const length = Math.max(1, timeShare(time.seconds, longest) * half);
     const top = time.color === 'white' ? middle - length : middle;
     const x = (scale.x(time.ply) - width / 2).toFixed(1);
-    return html`<rect class="cdc-gchart__bar cdc-gchart__bar--${time.color}" data-cdc-ply="${time.ply}" x="${x}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${length.toFixed(1)}" rx="${Math.min(2, width / 2).toFixed(1)}"/>`;
+    return html`<rect class="ln-ext-gchart__bar ln-ext-gchart__bar--${time.color}" data-ln-ext-ply="${time.ply}" x="${x}" y="${top.toFixed(1)}" width="${width.toFixed(1)}" height="${length.toFixed(1)}" rx="${Math.min(2, width / 2).toFixed(1)}"/>`;
   });
-  return html`<line class="cdc-rchart__grid" x1="0" x2="${size.width}" y1="${middle}" y2="${middle}"/>
-    <g class="cdc-rchart__wipe">${columns}</g>
+  return html`<line class="ln-ext-rchart__grid" x1="0" x2="${size.width}" y1="${middle}" y2="${middle}"/>
+    <g class="ln-ext-rchart__wipe">${columns}</g>
     ${phasesMarkup(phases, names, { scale, size })}
     ${overlayMarkup(size)}
     ${hitArea({ x: 0, y: 0, width: size.width, height: size.height })}`;
@@ -53,19 +57,6 @@ export interface TimeFormats {
   readonly seconds: Intl.NumberFormat;
   readonly side: Readonly<Record<Color, string>>;
   readonly clockLabel: string;
-}
-
-const pad = (value: number): string => String(value).padStart(2, '0');
-
-/** A clock's time: 2:05, or 1:02:05 past the hour. */
-export function clockTime(seconds: number): string {
-  const whole = Math.max(0, Math.floor(seconds));
-  const [hours, minutes, rest] = [
-    Math.floor(whole / 3600),
-    Math.floor(whole / 60) % 60,
-    whole % 60,
-  ];
-  return hours > 0 ? `${hours}:${pad(minutes)}:${pad(rest)}` : `${minutes}:${pad(rest)}`;
 }
 
 export function moveTimeTip(time: MoveTime, formats: TimeFormats): SafeHtml {

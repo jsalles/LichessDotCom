@@ -13,18 +13,12 @@
     "cls": "best",
     "slower": false,
     "en": {
-      "fact": "The pawn promotes to a [[p:wq]]queen.",
-      "parts": [
-        ["The pawn promotes to a [[p:wq]]queen."],
-        ["White still has a winning position.", true]
-      ]
+      "fact": "The pawn reaches the last rank and becomes a [[p:wq]]queen.",
+      "parts": [["The pawn reaches the last rank and becomes a [[p:wq]]queen."]]
     },
     "fr": {
-      "fact": "Le pion devient une [[p:wq]]dame.",
-      "parts": [
-        ["Le pion devient une [[p:wq]]dame."],
-        ["Les Blancs ont toujours une position gagnante.", true]
-      ]
+      "fact": "Le pion atteint la dernière rangée et devient une [[p:wq]]dame.",
+      "parts": [["Le pion atteint la dernière rangée et devient une [[p:wq]]dame."]]
     }
   },
   {
@@ -33,21 +27,15 @@
     "node": { "ply": 61, "fen": "1N2k3/8/8/8/8/8/8/4K3 b - - 0 31", "uci": "b7b8n", "san": "b8=N" },
     "a": { "cp": 300, "wp": 75.11255009383484, "wp2": null, "best": "b7b8q" },
     "b": { "cp": 296, "wp": 74.83620769618608, "wp2": null, "best": "e8d7" },
-    "cls": "best",
+    "cls": "excellent",
     "slower": false,
     "en": {
-      "fact": "The pawn promotes to a [[p:wn]]knight.",
-      "parts": [
-        ["The pawn promotes to a [[p:wn]]knight."],
-        ["White keeps a clear advantage.", true]
-      ]
+      "fact": "Underpromotion: a [[p:wn]]knight rather than a queen, and rightly so.",
+      "parts": [["Underpromotion: a [[p:wn]]knight rather than a queen, and rightly so."]]
     },
     "fr": {
-      "fact": "Le pion devient un [[p:wn]]cavalier.",
-      "parts": [
-        ["Le pion devient un [[p:wn]]cavalier."],
-        ["Les Blancs gardent un net avantage.", true]
-      ]
+      "fact": "Sous-promotion : un [[p:wn]]cavalier plutôt qu’une dame, et c’est le bon choix.",
+      "parts": [["Sous-promotion : un [[p:wn]]cavalier plutôt qu’une dame, et c’est le bon choix."]]
     }
   },
   {
@@ -59,15 +47,12 @@
     "cls": "inaccuracy",
     "slower": true,
     "en": {
-      "fact": "[[m:w:Rh2]] held out longer.",
-      "parts": [["Black still has a mate in 2.", true], ["[[m:w:Rh2]] held out longer."]]
+      "fact": "With [[m:w:Rh2]], the king would have lasted longer.",
+      "parts": [["With [[m:w:Rh2]], the king would have lasted longer."]]
     },
     "fr": {
-      "fact": "[[m:w:Rh2]] tenait plus longtemps.",
-      "parts": [
-        ["Les Noirs ont toujours un mat en 2.", true],
-        ["[[m:w:Rh2]] tenait plus longtemps."]
-      ]
+      "fact": "Avec [[m:w:Rh2]], le roi résistait plus longtemps.",
+      "parts": [["Avec [[m:w:Rh2]], le roi résistait plus longtemps."]]
     }
   },
   {
@@ -79,12 +64,12 @@
     "cls": "good",
     "slower": true,
     "en": {
-      "fact": "[[m:w:Rh8]] mated in 2.",
-      "parts": [["[[m:w:Rh8]] mated in 2."], ["White still has a mate in 5.", true]]
+      "fact": "A mate in 2 started with [[m:w:Rh8+]].",
+      "parts": [["A mate in 2 started with [[m:w:Rh8+]]."]]
     },
     "fr": {
-      "fact": "[[m:w:Rh8]] matait en 2.",
-      "parts": [["[[m:w:Rh8]] matait en 2."], ["Les Blancs ont toujours un mat en 5.", true]]
+      "fact": "Un mat en 2 commençait par [[m:w:Rh8+]].",
+      "parts": [["Un mat en 2 commençait par [[m:w:Rh8+]]."]]
     }
   },
   {
@@ -96,12 +81,12 @@
     "cls": "good",
     "slower": true,
     "en": {
-      "fact": "[[m:b:Rh1]] mated in 1.",
-      "parts": [["[[m:b:Rh1]] mated in 1."], ["Black still has a mate in 4.", true]]
+      "fact": "There was mate in one with [[m:b:Rh1#]].",
+      "parts": [["There was mate in one with [[m:b:Rh1#]]."]]
     },
     "fr": {
-      "fact": "[[m:b:Rh1]] matait en 1.",
-      "parts": [["[[m:b:Rh1]] matait en 1."], ["Les Noirs ont toujours un mat en 4.", true]]
+      "fact": "Il y avait mat en un avec [[m:b:Rh1#]].",
+      "parts": [["Il y avait mat en un avec [[m:b:Rh1#]]."]]
     }
   },
   {
@@ -122,8 +107,14 @@
     "b": { "cp": 62, "wp": 55.68256609665036, "wp2": null, "best": "g8f6" },
     "cls": "best",
     "slower": false,
-    "en": { "fact": null, "parts": [["A good capture."], ["The game stays balanced.", true]] },
-    "fr": { "fact": null, "parts": [["Une bonne prise."], ["La partie reste équilibrée.", true]] }
+    "en": {
+      "fact": "A fair trade: the [[p:bp]]pawn comes off.",
+      "parts": [["A fair trade: the [[p:bp]]pawn comes off."]]
+    },
+    "fr": {
+      "fact": "Un échange équitable : le [[p:bp]]pion disparaît.",
+      "parts": [["Un échange équitable : le [[p:bp]]pion disparaît."]]
+    }
   },
   {
     "name": "free pawn",
@@ -143,8 +134,14 @@
     "b": { "cp": 62, "wp": 55.68256609665036, "wp2": null, "best": "d8d5" },
     "cls": "best",
     "slower": false,
-    "en": { "fact": null, "parts": [["A good capture."], ["It’s still an even game.", true]] },
-    "fr": { "fact": null, "parts": [["Une bonne prise."], ["L’équilibre tient toujours.", true]] }
+    "en": {
+      "fact": "A fair trade: the [[p:bp]]pawn comes off.",
+      "parts": [["A fair trade: the [[p:bp]]pawn comes off."]]
+    },
+    "fr": {
+      "fact": "Un échange équitable : le [[p:bp]]pion disparaît.",
+      "parts": [["Un échange équitable : le [[p:bp]]pion disparaît."]]
+    }
   },
   {
     "name": "black great",
@@ -160,18 +157,12 @@
     "cls": "great",
     "slower": false,
     "en": {
-      "fact": "Every other move would have let the advantage slip.",
-      "parts": [
-        ["Every other move would have let the advantage slip."],
-        ["Black still has a clear advantage.", true]
-      ]
+      "fact": "The [[s:e4]] [[p:wp]]pawn taken, and it costs nothing.",
+      "parts": [["The [[s:e4]] [[p:wp]]pawn taken, and it costs nothing."]]
     },
     "fr": {
-      "fact": "Tout autre coup laissait filer l’avantage.",
-      "parts": [
-        ["Tout autre coup laissait filer l’avantage."],
-        ["Les Noirs ont toujours un net avantage.", true]
-      ]
+      "fact": "Le [[p:wp]]pion [[s:e4]] pris sans rien payer.",
+      "parts": [["Le [[p:wp]]pion [[s:e4]] pris sans rien payer."]]
     }
   }
 ]

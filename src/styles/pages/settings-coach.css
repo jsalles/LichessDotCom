@@ -1,0 +1,334 @@
+/* ---- The settings' Coach card (content/settings/coach-card.ts) --- */
+
+/* The picked coach, live over its still, says hello from a stage, over a tile for each
+ * coach in a color of its own. */
+
+.ln-ext-coach-pick {
+  --ln-ext-setting-color: var(--ln-ext-orange);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/mentoring.svg');
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px 20px;
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-coach-pick__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---- The stage --- */
+
+/* The mascot rises from the stage's floor, its words beside it. */
+.ln-ext-coach-pick__stage {
+  /* How far the mascot's arms reach past its still, either side: the fox's, waving, the
+   * furthest, 22px past a 124px still. Its words keep clear of them. */
+  --ln-ext-coach-pick-arms: 30px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--ln-ext-coach-pick-arms);
+  padding: 18px 22px 0 calc(18px + var(--ln-ext-coach-pick-arms));
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      120% 90% at 18% 100%,
+      color-mix(in srgb, var(--ln-ext-orange) 16%, transparent),
+      transparent 70%
+    ),
+    var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-coach-pick__mascot {
+  position: relative;
+  flex: none;
+  align-self: flex-end;
+  width: 168px;
+  /* The stills' own (img/coaches): the live mascot lands on its still only in this box. */
+  aspect-ratio: 124 / 114;
+  background: var(--ln-ext-avatar-coach) center bottom / auto 100% no-repeat;
+  cursor: pointer;
+}
+
+/* The live mascot over its still, which goes once it's drawn. */
+.ln-ext-coach-pick__mascot[data-ln-ext-live] {
+  background: none;
+}
+
+/* The still's box. Its canvas spills past the sides, for the arms the still cuts, but comes
+   in cut as the still is, then opens out. */
+.ln-ext-coach-pick__live {
+  position: absolute;
+  inset: 0;
+}
+
+.ln-ext-coach-pick__mascot .ln-ext-coach-pick__live canvas {
+  left: calc(-1 * var(--ln-ext-coach-pick-arms));
+  width: calc(100% + 2 * var(--ln-ext-coach-pick-arms));
+  clip-path: inset(0 var(--ln-ext-coach-pick-arms));
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s !important;
+}
+
+.ln-ext-coach-pick__mascot[data-ln-ext-live] .ln-ext-coach-pick__live canvas {
+  clip-path: inset(0);
+}
+
+/* With no coach, the stage says so alone (content/settings/coach-card.ts). */
+.ln-ext-coach-pick__mascot[hidden] {
+  display: none;
+}
+
+html[data-ln-ext-coach='none'] .ln-ext-coach-pick__stage {
+  padding-left: 22px;
+}
+
+/* Its words on the stage itself, beside it, as on the review's coach card
+ * (review/bubble.css): no bubble, no tail. */
+.ln-ext-coach-pick__bubble {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 360px;
+  margin: 0 0 18px;
+  color: var(--ln-ext-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Each hello pops in. */
+.ln-ext-coach-pick__bubble > span {
+  display: block;
+  animation: ln-ext-coach-pick-hello 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes ln-ext-coach-pick-hello {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
+/* ---- The coaches --- */
+
+/* Rows of seven, no coach and one at random first, then the animals, the robot and the other
+ * shapes; else rows of four. */
+.ln-ext-coach-pick__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@container (max-width: 640px) {
+  .ln-ext-coach-pick__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* "Mushroom" and "Grenouille" fit a phone's tile. */
+  .ln-ext-coach-pick__grid .ln-ext-coach-choice {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
+
+.ln-ext-coach-choice {
+  --ln-ext-coach-color: var(--ln-ext-accent);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 12px;
+  border: none;
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  color: var(--ln-ext-text-dim);
+  font: 700 13.5px var(--ln-ext-font);
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.ln-ext-coach-choice:hover {
+  color: var(--ln-ext-text-strong);
+  transform: translateY(-2px);
+}
+
+/* The hover bridge: the strip the lift leaves, and the border (styles/hover-bridges.test.ts). */
+
+.ln-ext-coach-choice:hover::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3px;
+}
+
+.ln-ext-coach-choice[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--ln-ext-accent);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-coach-choice:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 2px;
+}
+
+/* The coach's still on a tile tinted with its color. */
+.ln-ext-coach-choice__face {
+  width: 100%;
+  max-width: 88px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background:
+    var(--ln-ext-avatar-coach) center bottom / 138% auto no-repeat,
+    color-mix(in srgb, var(--ln-ext-coach-color) 22%, transparent);
+}
+
+/* No coach and one at random: a glyph in their color on its tile. */
+.ln-ext-coach-choice__face--icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: color-mix(in srgb, var(--ln-ext-coach-color) 80%, var(--ln-ext-text-strong));
+  font-size: 34px;
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='none'] {
+  --ln-ext-coach-color: var(--ln-ext-text-dim);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='random'] {
+  --ln-ext-coach-color: var(--ln-ext-accent);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='1'] {
+  --ln-ext-coach-color: var(--ln-ext-purple);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='2'] {
+  --ln-ext-coach-color: var(--ln-ext-orange);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='3'] {
+  --ln-ext-coach-color: var(--ln-ext-green);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='4'] {
+  --ln-ext-coach-color: var(--ln-ext-pink);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='5'] {
+  --ln-ext-coach-color: var(--ln-ext-cyan);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='6'] {
+  --ln-ext-coach-color: var(--ln-ext-yellow);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='7'] {
+  --ln-ext-coach-color: var(--ln-ext-blue);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='8'] {
+  --ln-ext-coach-color: var(--ln-ext-red);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='9'] {
+  --ln-ext-coach-color: var(--ln-ext-pink);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='10'] {
+  --ln-ext-coach-color: var(--ln-ext-orange);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='11'] {
+  --ln-ext-coach-color: var(--ln-ext-purple);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='12'] {
+  --ln-ext-coach-color: var(--ln-ext-green);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='13'] {
+  --ln-ext-coach-color: var(--ln-ext-yellow);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='14'] {
+  --ln-ext-coach-color: var(--ln-ext-blue);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='15'] {
+  --ln-ext-coach-color: var(--ln-ext-purple);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='16'] {
+  --ln-ext-coach-color: var(--ln-ext-green);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='17'] {
+  --ln-ext-coach-color: var(--ln-ext-orange);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='18'] {
+  --ln-ext-coach-color: var(--ln-ext-pink);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='19'] {
+  --ln-ext-coach-color: var(--ln-ext-blue);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='20'] {
+  --ln-ext-coach-color: var(--ln-ext-cyan);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='21'] {
+  --ln-ext-coach-color: var(--ln-ext-purple);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='22'] {
+  --ln-ext-coach-color: var(--ln-ext-yellow);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='23'] {
+  --ln-ext-coach-color: var(--ln-ext-red);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='24'] {
+  --ln-ext-coach-color: var(--ln-ext-cyan);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='25'] {
+  --ln-ext-coach-color: var(--ln-ext-green);
+}
+
+.ln-ext-coach-choice[data-ln-ext-coach-choice='26'] {
+  --ln-ext-coach-color: var(--ln-ext-yellow);
+}
+
+/* A phone's stage: a smaller coach, still on the stage's edge with its words beside it. */
+@media (max-width: 640px) {
+  .ln-ext-coach-pick__stage {
+    --ln-ext-coach-pick-arms: 22px;
+
+    gap: 14px;
+    padding: 14px 14px 0 calc(8px + var(--ln-ext-coach-pick-arms));
+  }
+
+  .ln-ext-coach-pick__mascot {
+    width: 104px;
+  }
+
+  .ln-ext-coach-pick__bubble {
+    margin: 0 0 14px;
+    font-size: 14px;
+  }
+}

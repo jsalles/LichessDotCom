@@ -5,12 +5,12 @@ import { chromium, type BrowserContext, type BrowserContextOptions } from '@play
 // Where the build under test is, and how Chromium must be launched to load it.
 
 /**
- * The unpacked extension: dist/chrome, or the folder CDC_EXTENSION_DIR names.
+ * The unpacked extension: dist/chrome, or the folder LN_EXT_EXTENSION_DIR names.
  * A private build keeps a `pnpm dev` running elsewhere from reloading the
  * extension, and the tabs with it, in the middle of a run.
  */
 export const EXTENSION_DIR = path.resolve(
-  process.env['CDC_EXTENSION_DIR'] ??
+  process.env['LN_EXT_EXTENSION_DIR'] ??
     path.join(import.meta.dirname, '..', '..', '..', 'dist', 'chrome'),
 );
 
@@ -41,17 +41,21 @@ export interface LaunchOptions {
   readonly locale?: string | undefined;
   readonly colorScheme: Option<'colorScheme'> | null;
   readonly reducedMotion: Option<'reducedMotion'> | null;
+  /** A profile kept between runs (session.ts), or a fresh one. */
+  readonly userDataDir?: string | undefined;
+  /** Shown, for someone to act in it (signing in), or headless. */
+  readonly headless?: boolean | undefined;
 }
 
-/** A fresh Chromium profile with the built extension loaded, as a user would have it. */
+/** A Chromium profile (fresh by default) with the built extension loaded, as a user would have it. */
 export async function launchWithExtension(options: LaunchOptions): Promise<BrowserContext> {
   assertBuilt();
   const { baseURL, viewport, locale, colorScheme, reducedMotion } = options;
   // `channel: 'chromium'` is what loads extensions: Playwright's default
   // headless shell drops them without a word.
-  return chromium.launchPersistentContext('', {
+  return chromium.launchPersistentContext(options.userDataDir ?? '', {
     channel: 'chromium',
-    headless: true,
+    headless: options.headless ?? true,
     args: [...LAUNCH_ARGS],
     // Headless, Playwright hides the scrollbars: a layout that only fits
     // without them would pass here and overflow in a real Chrome.

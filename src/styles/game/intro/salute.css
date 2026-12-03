@@ -1,0 +1,199 @@
+/* The salute (content/game/intro/salute.ts): both avatars fly from their bars to the middle
+ * line, the opponent's on the left, each on its tile as its bar draws it. Their swords swing in
+ * and cross in a burst of sparks, and the avatars fly home. Each
+ * element and property has one animation, all through: two in a row on one property would keep
+ * both off the compositor, and the page is busy as a game opens. */
+
+.ln-ext-intro-fx[data-ln-ext-intro='salute'] {
+  --ln-ext-intro-scrim: 0.5;
+  --ln-ext-intro-scrim-out: 1950ms;
+}
+
+/* The bars' avatars are on the board meanwhile: the intro ends as they land back. */
+[data-ln-ext-intro='salute'] :is(.ruser, .ln-ext-intro-preview__bar)::before {
+  opacity: 0;
+}
+
+.ln-ext-intro-salute,
+.ln-ext-intro-salute__sword {
+  --ln-ext-intro-dir: 1;
+  animation: ln-ext-intro-salute-trip 2460ms linear both !important;
+}
+
+.ln-ext-intro-salute--bottom,
+.ln-ext-intro-salute__sword--bottom {
+  --ln-ext-intro-dir: -1;
+}
+
+.ln-ext-intro-salute__tile {
+  position: absolute;
+  inset: 0;
+  border-radius: 22%;
+  background-color: var(--ln-ext-intro-avatar-color);
+  background-image: var(--ln-ext-intro-avatar-image);
+  background-size: var(--ln-ext-intro-avatar-size);
+  background-position: var(--ln-ext-intro-avatar-position);
+  background-repeat: var(--ln-ext-intro-avatar-repeat);
+  box-shadow: 0 2cqw 5cqw #00000059;
+  animation: ln-ext-intro-salute-recoil 520ms cubic-bezier(0.2, 0.8, 0.3, 1) 900ms both !important;
+}
+
+/* Out of the bar in 560ms, home from 2000ms. */
+@keyframes ln-ext-intro-salute-trip {
+  0% {
+    transform: translate(var(--ln-ext-intro-dx), var(--ln-ext-intro-dy))
+      scale(var(--ln-ext-intro-to));
+    animation-timing-function: cubic-bezier(0.34, 1.35, 0.64, 1);
+  }
+  22.8% {
+    transform: none;
+  }
+  81.3% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  98.5% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ln-ext-intro-dx), var(--ln-ext-intro-dy))
+      scale(var(--ln-ext-intro-to));
+  }
+}
+
+/* Thrown back a little by the clash. */
+@keyframes ln-ext-intro-salute-recoil {
+  22% {
+    translate: calc(var(--ln-ext-intro-dir) * -5%) -4%;
+  }
+}
+
+/* Each sword swings about its grip: raised from behind its avatar by 760ms, struck at 920ms,
+ * crossed until 1710ms, then put away as the avatars go home. */
+.ln-ext-intro-salute__sword {
+  transform-origin: 50% 83%;
+  filter: drop-shadow(0 1cqw 1.5cqw #00000066);
+  animation: ln-ext-intro-salute-sword 1400ms linear 560ms both !important;
+}
+
+.ln-ext-intro-salute__sword svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ln-ext-intro-salute__blade {
+  fill: color-mix(in srgb, var(--ln-ext-white) 70%, var(--ln-ext-blue));
+}
+
+.ln-ext-intro-salute__edge {
+  fill: var(--ln-ext-white);
+}
+
+.ln-ext-intro-salute__guard {
+  fill: var(--ln-ext-yellow);
+}
+
+.ln-ext-intro-salute__grip {
+  fill: var(--ln-ext-purple-dark);
+}
+
+@keyframes ln-ext-intro-salute-sword {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--ln-ext-intro-dir) * -55deg)) scale(0.5);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  14% {
+    opacity: 1;
+    transform: rotate(calc(var(--ln-ext-intro-dir) * -20deg));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45);
+  }
+  26% {
+    transform: rotate(calc(var(--ln-ext-intro-dir) * 52deg));
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  32% {
+    transform: rotate(calc(var(--ln-ext-intro-dir) * 38deg));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  40% {
+    transform: rotate(calc(var(--ln-ext-intro-dir) * 45deg));
+  }
+  82% {
+    opacity: 1;
+    transform: rotate(calc(var(--ln-ext-intro-dir) * 45deg));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--ln-ext-intro-dir) * -10deg)) scale(0.7);
+  }
+}
+
+/* The clash's flash, where the blades meet. */
+.ln-ext-intro-salute__clash {
+  position: absolute;
+  left: -6cqw;
+  top: -6cqw;
+  width: 12cqw;
+  height: 12cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ln-ext-white) 0 18%, #ffffff8c 30%, transparent 68%);
+  opacity: 0;
+  animation: ln-ext-intro-salute-clash 420ms cubic-bezier(0.2, 0.8, 0.3, 1) 920ms both !important;
+}
+
+@keyframes ln-ext-intro-salute-clash {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* The sparks, from the point the blades meet, each at its `--ln-ext-intro-angle`. */
+.ln-ext-intro-salute__spark {
+  position: absolute;
+  left: -2cqw;
+  top: -0.65cqw;
+  width: 4cqw;
+  height: 1.3cqw;
+  border-radius: 1cqw;
+  background: var(--ln-ext-yellow);
+  opacity: 0;
+  --ln-ext-intro-reach: 10cqw;
+  animation: ln-ext-intro-spark 540ms cubic-bezier(0.2, 0.8, 0.3, 1) 920ms forwards !important;
+}
+
+.ln-ext-intro-salute__spark:nth-child(even) {
+  --ln-ext-intro-reach: 14cqw;
+}
+
+.ln-ext-intro-salute__spark:nth-child(4n + 2) {
+  background: var(--ln-ext-purple);
+}
+
+.ln-ext-intro-salute__spark:nth-child(4n + 3) {
+  background: var(--ln-ext-green);
+}
+
+.ln-ext-intro-salute__spark:nth-child(4n) {
+  background: var(--ln-ext-pink);
+}
+
+@keyframes ln-ext-intro-spark {
+  from {
+    opacity: 1;
+    transform: rotate(var(--ln-ext-intro-angle)) translateX(2.7cqw) scaleX(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--ln-ext-intro-angle)) translateX(var(--ln-ext-intro-reach)) scaleX(1);
+  }
+}

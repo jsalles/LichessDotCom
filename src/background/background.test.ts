@@ -40,12 +40,11 @@ interface Fake {
 
 interface FakeOptions {
   readonly manifest: object;
-  readonly storage?: boolean;
   /** The files on disk; a missing one fails to fetch. */
   readonly files: Record<string, string | undefined>;
 }
 
-function fakeChrome({ manifest, storage = true, files }: FakeOptions): Fake {
+function fakeChrome({ manifest, files }: FakeOptions): Fake {
   const fake: Fake = {
     listeners: { installed: [], startup: [], message: [] },
     log: [],
@@ -69,7 +68,7 @@ function fakeChrome({ manifest, storage = true, files }: FakeOptions): Fake {
       },
     },
   };
-  vi.stubGlobal('chrome', storage ? { runtime, storage: storageArea } : { runtime });
+  vi.stubGlobal('chrome', { runtime, storage: storageArea });
   vi.stubGlobal('fetch', async (url: string, options: unknown) => {
     fake.log.push({ event: 'fetch', url, options });
     const text = files[url.replace('chrome-extension://abc/', '')];
@@ -111,9 +110,10 @@ async function ask(
 const count = (fake: Fake): Record<string, number> =>
   Object.fromEntries(Object.entries(fake.listeners).map(([name, list]) => [name, list.length]));
 
-// Every build now listens for pack downloads too (background/packs.ts), which
-// the original had none of: one message listener more than it recorded.
-const PACK_LISTENERS = 1;
+// Every build now listens for pack downloads (background/packs.ts) and the
+// recorded sounds (background/recorded-sounds.ts) too, which the original had
+// none of: two message listeners more than it recorded.
+const PACK_LISTENERS = 2;
 
 function withPackListener<T extends { readonly listeners: Record<string, number> }>(
   recorded: T,
@@ -133,7 +133,7 @@ const files = (): Record<string, string> => ({
 async function startWorker(options: FakeOptions): Promise<Fake> {
   const fake = fakeChrome(options);
   // The original told a store install by its update_url; a release build now.
-  vi.stubGlobal('CDC_DEV_BUILD', !('update_url' in options.manifest));
+  vi.stubGlobal('LN_EXT_DEV_BUILD', !('update_url' in options.manifest));
   vi.resetModules();
   await import('./index.ts');
   return fake;
@@ -143,13 +143,14 @@ beforeEach(() => vi.useFakeTimers({ now: 0, toFake: ['setTimeout', 'clearTimeout
 afterEach(() => vi.useRealTimers());
 
 describe('the background worker', () => {
-  it.each([
-    ['store install', { manifest: { ...CHROME_MANIFEST, update_url: 'https://x' } }],
-    ['store package loaded unpacked', { manifest: CHROME_MANIFEST, storage: false }],
-  ])('%s: only drops the old cache, as the original', async (name, options) => {
-    const fake = await startWorker({ ...options, files: files() });
+  // Every package asks for storage now (the settings live there): the original's store
+  // package loaded unpacked, without it, is gone.
+  it('store install: only drops the old cache, as the original', async () => {
+    const name = 'store install';
+    const manifest = { ...CHROME_MANIFEST, update_url: 'https://x' };
+    const fake = await startWorker({ manifest, files: files() });
     for (const listener of fake.listeners.installed) await listener({ reason: 'install' });
-    const answer = await ask(fake, { type: 'cdc:dev-check' });
+    const answer = await ask(fake, { type: 'ln-ext:dev-check' });
     const expected = legacy.scenarios.find(scenario => scenario.name === name);
     expect({ name, listeners: count(fake), answer, log: fake.log }).toEqual(
       expected && withPackListener(expected),
@@ -161,7 +162,7 @@ describe('the background worker', () => {
     vi.resetModules();
     await import('./index.ts');
     expect(count(fake)).toEqual({ installed: 1, startup: 0, message: PACK_LISTENERS });
-    expect(await ask(fake, { type: 'cdc:dev-check' })).toEqual({ responses: [] });
+    expect(await ask(fake, { type: 'ln-ext:dev-check' })).toEqual({ responses: [] });
   });
 
   it('unpacked: reloads once the files change, as the original', async () => {
@@ -175,14 +176,14 @@ describe('the background worker', () => {
     const reloads = (): number => fake.log.filter(entry => entry.event === 'reload').length;
     steps.push({ step: 'other message', ...(await ask(fake, { type: 'other' })) });
     steps.push({ step: 'no message', ...(await ask(fake, undefined)) });
-    steps.push({ step: 'unchanged', ...(await ask(fake, { type: 'cdc:dev-check' })) });
+    steps.push({ step: 'unchanged', ...(await ask(fake, { type: 'ln-ext:dev-check' })) });
     disk['content.js'] = 'js v2';
-    steps.push({ step: 'changed', ...(await ask(fake, { type: 'cdc:dev-check' })) });
+    steps.push({ step: 'changed', ...(await ask(fake, { type: 'ln-ext:dev-check' })) });
     vi.advanceTimersByTime(49);
     steps.push({ step: 'reloads after 49 ms', reloads: reloads() });
     vi.advanceTimersByTime(1);
     steps.push({ step: 'reloads after 50 ms', reloads: reloads() });
-    steps.push({ step: 'while reloading', ...(await ask(fake, { type: 'cdc:dev-check' })) });
+    steps.push({ step: 'while reloading', ...(await ask(fake, { type: 'ln-ext:dev-check' })) });
     vi.advanceTimersByTime(100);
     expect({ listeners, loaded, steps, log: fake.log }).toEqual(withPackListener(legacy.unpacked));
   });
@@ -196,14 +197,14 @@ describe('the background worker', () => {
     // Half-way through the swap: the manifest is gone, a script has changed.
     disk['manifest.json'] = undefined;
     disk['content.js'] = 'js v2';
-    const midSwap = await ask(fake, { type: 'cdc:dev-check' });
+    const midSwap = await ask(fake, { type: 'ln-ext:dev-check' });
     vi.advanceTimersByTime(100);
     expect({ midSwap, reloads: reloads() }).toEqual({
       midSwap: { kept: true, responses: [{ reload: false }] },
       reloads: 0,
     });
     disk['manifest.json'] = '{}';
-    const swapped = await ask(fake, { type: 'cdc:dev-check' });
+    const swapped = await ask(fake, { type: 'ln-ext:dev-check' });
     vi.advanceTimersByTime(100);
     expect({ swapped, reloads: reloads() }).toEqual({
       swapped: { kept: true, responses: [{ reload: true }] },
@@ -219,7 +220,7 @@ describe('the background worker', () => {
     const steps = [
       {
         step: 'stale stored fingerprint',
-        ...(await ask(fake, { type: 'cdc:dev-check', extra: 1 })),
+        ...(await ask(fake, { type: 'ln-ext:dev-check', extra: 1 })),
       },
     ];
     vi.advanceTimersByTime(100);

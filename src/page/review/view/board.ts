@@ -1,13 +1,28 @@
+import { coachOptions } from '#shared/coach.ts';
+import { drawsTopic } from '#shared/coach-drawings.ts';
 import { setData } from '#shared/dom.ts';
-import { setHtml } from '#shared/html.ts';
+import { html, setHtml } from '#shared/html.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
-import { type ReviewArrow, reviewArrows, setReviewArrows } from '#page/board/review-arrows.ts';
+import { parentPath } from '#page/lichess/tree.ts';
+import {
+  reviewArrows,
+  reviewDrawing,
+  setReviewArrows,
+  setReviewDrawing,
+} from '#page/board/review-arrows.ts';
+import type { Mark, ReviewArrow } from '#shared/board/marks.ts';
+import { hasTheory } from '#page/review/coach/theory.ts';
+import { gameDivision } from '#page/review/game/division.ts';
+import { isGameNode, plyIndex } from '#page/review/game/work.ts';
 import { judgeAt } from '#page/review/live/judging.ts';
-import type { JudgedMove, Session } from '#page/review/session.ts';
-import { badgeMarkup, reviewArrowsFor } from './board-badge.ts';
+import { type JudgedMove, onFreeBoard, type Session } from '#page/review/session.ts';
+import { badgeMarkup, landingCell, reviewArrowsFor } from './board-badge.ts';
+import { burstMarkup } from './brilliant-burst.ts';
 import { barPosition, drawBar } from './eval-bar.ts';
 import { liveBadges, reviewBadges, treeMoves } from './move-list.ts';
+import { markPhaseRows } from './move-list-phases.ts';
 import { bestShown, reviewMove } from './navigation.ts';
+import { practiceBoardMove, practiceMarks } from './practice-bubble.ts';
 import { renderOpening } from './opening.ts';
 
 // What the review adds on and around the board: the eval bar, the verdict's
@@ -16,31 +31,37 @@ import { renderOpening } from './opening.ts';
 function renderBar(session: Session, analysis: Analysis, shown: JudgedMove | null): void {
   const { view, live } = session;
   const reviewing = view.mode !== 'normal';
-  const position = barPosition({
-    review: view.review,
-    reviewing,
-    live: view.mode === 'live',
-    onMainline: analysis.onMainline,
-    ply: analysis.node.ply,
-    bestBefore: shown?.before ?? null,
-    offGame: live.evals.get(analysis.node.fen),
-    last: view.barPosition,
-  });
+  // Lichess's settings can hide the gauge: ours follows.
+  const position = analysis.gaugeAllowed
+    ? barPosition({
+        review: view.review,
+        reviewing,
+        live: onFreeBoard(view.mode),
+        onGame: isGameNode(session.work, analysis.node),
+        ply: plyIndex(session.work, analysis.node),
+        bestBefore: shown?.before ?? null,
+        offGame: live.evals.get(analysis.node.fen),
+        last: view.barPosition,
+      })
+    : null;
   view.barPosition = reviewing ? position : null;
-  document.documentElement.classList.toggle('cdc-evalbar-on', position !== null);
+  document.documentElement.classList.toggle('ln-ext-evalbar-on', position !== null);
   if (position) drawBar(session.elements, position, analysis.orientation());
 }
 
-// Below 1020px Lichess's mobile layout has no room for the panel (review.css
-// hides it), and so no way to close the review: the board stays Lichess's.
 function boardMove(
   session: Session,
   analysis: Analysis,
   shown: JudgedMove | null,
 ): JudgedMove | null {
-  const { mode } = session.view;
-  if (!session.wide.matches) return null;
+  const { mode, retry } = session.view;
+  if (mode === 'openings') return practiceBoardMove(session, analysis);
   if (mode === 'live') return judgeAt(session.live, analysis, analysis.path);
+  // Retrying, only the move tried gets a badge.
+  if (retry)
+    return analysis.path === parentPath(retry.path)
+      ? null
+      : judgeAt(session.live, analysis, analysis.path);
   if (shown) return { ...shown, moveClass: 'best' };
   return mode === 'normal' ? null : reviewMove(session, analysis);
 }
@@ -51,13 +72,10 @@ const sameArrows = (drawn: readonly ReviewArrow[], next: readonly ReviewArrow[])
 function renderBadge(session: Session, analysis: Analysis, move: JudgedMove | null): void {
   const { view, elements } = session;
   const { node } = analysis;
+  const square = { uci: node.uci ?? '', san: node.san ?? '', orientation: analysis.orientation() };
+  const burst = move?.moveClass === 'brilliant' ? burstMarkup(landingCell(square)) : null;
   const badge = move
-    ? badgeMarkup({
-        moveClass: move.moveClass,
-        uci: node.uci ?? '',
-        san: node.san ?? '',
-        orientation: analysis.orientation(),
-      })
+    ? html`${burst}${badgeMarkup({ moveClass: move.moveClass, ...square })}`
     : null;
   const markup = badge?.value ?? '';
   if (view.overlay === markup) return;
@@ -66,30 +84,68 @@ function renderBadge(session: Session, analysis: Analysis, move: JudgedMove | nu
   else elements.overlay.replaceChildren();
 }
 
-// Draws the best move with the board's other arrows. Off the game's moves it
-// also draws the engine's move from here, as Lichess does on the free board.
-function renderArrows(session: Session, analysis: Analysis, move: JudgedMove | null): void {
+// The comment's drawing on the move at `path`, whatever the settings show of it.
+const commentMarks = ({ drawing }: Session['view'], path: string): readonly Mark[] =>
+  drawing.path === path ? drawing.marks : [];
+
+// Draws the best move and the reply an error lets in with the board's other
+// arrows. Off the game's moves it also draws the engine's move from here, as
+// Lichess does on the free board. A retry and practice draw none: they'd give
+// the answer away.
+function boardArrows(session: Session, analysis: Analysis, move: JudgedMove | null): ReviewArrow[] {
   const { view, live } = session;
+  if (view.retry || view.mode === 'openings') return [];
   const offGame =
-    session.wide.matches && view.mode !== 'normal' && view.review !== null && !analysis.onMainline;
+    view.mode !== 'normal' && view.review !== null && !isGameNode(session.work, analysis.node);
   const arrows = reviewArrowsFor({
     moveClass: move?.moveClass ?? null,
     best: move?.best ?? null,
+    threat: move?.after.best ?? null,
+    drawing: commentMarks(view, analysis.path),
     engine: offGame ? (live.evals.get(analysis.node.fen)?.best ?? null) : null,
   });
+  // The comment's move under the pointer (chips.ts).
+  return view.hover ? [...arrows, view.hover] : arrows;
+}
+
+function renderArrows(session: Session, analysis: Analysis, move: JudgedMove | null): void {
+  const arrows = boardArrows(session, analysis, move);
   if (!sameArrows(reviewArrows(), arrows)) setReviewArrows(arrows);
+}
+
+// What the comment speaks of, drawn while its move is on the board, unless the
+// settings keep the coach's drawings, or that kind of them, off. A retry and practice put no comment
+// there, only the square of a hint asked for, which those settings don't hold back.
+function drawnMarks(session: Session, analysis: Analysis): readonly Mark[] {
+  const { drawing, mode, retry } = session.view;
+  if (mode === 'openings') return practiceMarks(session, analysis);
+  if (mode === 'live') return [];
+  const shown = mode === 'moves' && drawing.path === analysis.path;
+  const { topic } = drawing;
+  const drawn = retry !== null || topic === null || drawsTopic(coachOptions(), topic);
+  return shown && drawn ? drawing.marks : [];
+}
+
+function renderDrawing(session: Session, analysis: Analysis): void {
+  const marks = drawnMarks(session, analysis);
+  if (JSON.stringify(marks) !== JSON.stringify(reviewDrawing())) setReviewDrawing(marks);
 }
 
 export function renderBoard(session: Session, analysis: Analysis): void {
   const { view, live } = session;
-  const shown = view.mode === 'live' ? null : bestShown(session, analysis);
+  const shown = onFreeBoard(view.mode) ? null : bestShown(session, analysis);
   renderBar(session, analysis, shown);
   const move = boardMove(session, analysis, shown);
-  setData(document.documentElement, 'cdcCls', move ? move.moveClass : '');
+  setData(document.documentElement, 'lnExtCls', move ? move.moveClass : '');
+  // A move whose theory the coach explains gets a taller card (styles/review/layout.css).
+  setData(document.documentElement, 'lnExtTheory', move && hasTheory(move) ? 'on' : null);
   renderBadge(session, analysis, move);
   renderArrows(session, analysis, move);
-  if (view.mode === 'live') {
-    liveBadges(live, analysis, treeMoves());
-    renderOpening(session, analysis);
-  } else if (view.review) reviewBadges(live, analysis, view.review);
+  renderDrawing(session, analysis);
+  if (onFreeBoard(view.mode)) liveBadges(live, analysis, treeMoves());
+  else if (view.review) {
+    reviewBadges(live, analysis, view.review);
+    markPhaseRows(gameDivision(session.work));
+  }
+  if (view.mode === 'live' || view.mode === 'moves') renderOpening(session, analysis);
 }

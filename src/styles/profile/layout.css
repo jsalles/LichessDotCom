@@ -4,15 +4,16 @@
  * Logged out, Lichess serves no rating chart and no activity feed. */
 
 :root {
-  /* Icons for "member since" and "time spent", drawn on a 24x24 grid. */
-  --cdc-pf-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 1h2v3H7zm8 0h2v3h-2zM4.5 4h15A2.5 2.5 0 0 1 22 6.5V9H2V6.5A2.5 2.5 0 0 1 4.5 4zM2 11h20v8.5A2.5 2.5 0 0 1 19.5 22h-15A2.5 2.5 0 0 1 2 19.5z'/%3E%3C/svg%3E");
-  --cdc-pf-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.6a7.4 7.4 0 1 1 0 14.8 7.4 7.4 0 0 1 0-14.8zM11 6.5h2V12h4.5v2H11z'/%3E%3C/svg%3E");
+  /* Icons for "member since", "time spent" and "time on TV", drawn on a 24x24 grid. */
+  --ln-ext-pf-calendar: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/calendar-03.svg');
+  --ln-ext-pf-clock: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/clock-01.svg');
+  --ln-ext-pf-tv: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/tv-01.svg');
 }
 
 /* ---- Layout --- */
 
 @media (min-width: 1020px) {
-  html[data-cdc-has~='user-show'] #main-wrap {
+  html[data-ln-ext-has~='user-show'] #main-wrap {
     ---main-max-width: 1300px !important;
   }
 
@@ -63,29 +64,46 @@
     order: 9;
   }
 
+  main.page-menu:has(.user-show) .user-show > .user-show__social,
   main.page-menu:has(.user-show) .page-menu__menu > .sub-ratings {
     margin-bottom: 16px;
   }
 }
 
-/* Lichess's mobile layout runs edge to edge: the cards need a margin. min-width: 0
- * keeps an unwrapped forum excerpt from widening the page now the box doesn't clip. */
+/* Lichess's mobile layout runs edge to edge: the cards need the page's margins, and 12px
+ * between them (the hero's two parts are one card). min-width: 0 keeps an unwrapped forum
+ * excerpt from widening the page now the box doesn't clip. */
 @media (max-width: 1019.98px) {
-  main.page-menu:has(.user-show) {
-    padding: 0 12px 24px;
+  html[data-ln-ext-has~='user-show'] main.page-menu {
+    row-gap: 0;
+    padding: 0 8px 24px;
   }
 
   main.page-menu > .page-menu__content.user-show {
     min-width: 0;
+  }
+
+  .user-show
+    > :is(
+      .user-show__social,
+      .note-zone,
+      #us_profile,
+      .user-show__blog,
+      .angles,
+      .flash,
+      .mod-zone,
+      .claim-title
+    ) {
+    margin-bottom: 12px !important;
   }
 }
 
 /* The box is only a wrapper, each block is its own card. It holds the hero's
  * sizes, shared by the header and the social bar. */
 .page-menu__content.box.user-show {
-  --cdc-pf-avatar: 96px;
-  --cdc-pf-pad: 24px;
-  --cdc-pf-gap: 20px;
+  --ln-ext-pf-avatar: 96px;
+  --ln-ext-pf-pad: 24px;
+  --ln-ext-pf-gap: 20px;
 
   min-height: 0 !important;
   padding: 0 !important;

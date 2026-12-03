@@ -1,0 +1,311 @@
+/* ---- Overview --- */
+
+/* The dashboard's overview (content/puzzle-dashboard): the period's numbers in one card, the
+ * coach's word, the themes to work on and the strong ones, then every theme as a bar
+ * (overview-chart.css). Lichess's tiles and radar are hidden from the start, while its numbers
+ * are asked for, and stay so once it's in (`data-ln-ext-pdash` on <html>). Its layout follows
+ * its own width, which the sidebar and the menu cut into, not the window's. */
+
+html[data-ln-ext-pdash]
+  .puzzle-dashboard
+  > :is(.puzzle-dashboard__global, .puzzle-dashboard__theme) {
+  display: none !important;
+}
+
+.ln-ext-pdash {
+  --ln-ext-pdash-up: var(--ln-ext-green);
+  --ln-ext-pdash-down: var(--ln-ext-red);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  container-type: inline-size;
+}
+
+.ln-ext-pdash [data-ln-ext-sign='up'] {
+  --ln-ext-pdash-sign: var(--ln-ext-pdash-up);
+}
+.ln-ext-pdash [data-ln-ext-sign='down'] {
+  --ln-ext-pdash-sign: var(--ln-ext-pdash-down);
+}
+.ln-ext-pdash [data-ln-ext-sign='even'] {
+  --ln-ext-pdash-sign: var(--ln-ext-text-dim);
+}
+
+.ln-ext-pdash :is(b[data-ln-ext-sign], [data-ln-ext-sign] em) {
+  color: var(--ln-ext-pdash-sign);
+}
+
+.ln-ext-pdash
+  :is(.ln-ext-pdash__numbers, .ln-ext-pdash__coach, .ln-ext-pdash__list, .ln-ext-pdash__chart) {
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel);
+}
+
+/* ---- The period --- */
+
+/* Where the title and the periods don't fit on a line, the periods go under it. */
+html[data-ln-ext-pdash] .puzzle-dashboard .box__top {
+  flex-wrap: wrap;
+}
+
+html[data-ln-ext-pdash] .puzzle-dashboard .box__top h1 {
+  flex: 0 0 auto;
+}
+
+.puzzle-dashboard .box__top .ln-ext-pdash__days {
+  display: flex;
+  gap: 2px;
+  margin-inline-start: auto;
+  padding: 3px;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 10px;
+  background: var(--ln-ext-card-bg);
+}
+
+.ln-ext-pdash__days a {
+  padding: 6px 12px;
+  border-radius: 7px;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+.ln-ext-pdash__days a:hover {
+  color: var(--ln-ext-text-strong) !important;
+}
+
+.ln-ext-pdash__days a[aria-current] {
+  background: var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* ---- The coach --- */
+
+/* Its mascot, large, then what it says over a pager: arrows either side of a dot per tip.
+ * A tip turned slides out the way it goes, then the next slides in (puzzle-dashboard/coach.ts). */
+.ln-ext-pdash__coach {
+  /* How far the mascot's arms reach past its still, either side: 14px past a 124px still. */
+  --ln-ext-pdash-arms: 21px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 22px 14px calc(14px + var(--ln-ext-pdash-arms));
+}
+
+/* Large, rising from the card's floor: the bust's cut sits on its bottom edge. */
+.ln-ext-pdash__coach .ln-ext-pdash__mascot {
+  width: 186px;
+  align-self: flex-end;
+  margin-bottom: -14px;
+}
+
+.ln-ext-pdash__mascot {
+  position: relative;
+  flex: none;
+  width: 124px;
+  /* The stills' own (img/coaches): the live mascot lands on its still only in this box. */
+  aspect-ratio: 124 / 114;
+  background: var(--ln-ext-avatar-coach) center bottom / auto 100% no-repeat;
+  cursor: pointer;
+}
+
+/* The live mascot over its still, which goes once it's drawn. */
+.ln-ext-pdash__mascot[data-ln-ext-live] {
+  background: none;
+}
+
+/* The still's box, so the live mascot lands on its still. Its canvas spills past the sides,
+   for the arms the still cuts, but comes in cut as the still is, then opens out. */
+.ln-ext-pdash__mascot .ln-ext-pdash__live {
+  position: absolute;
+  inset: 0;
+}
+
+.ln-ext-pdash__mascot .ln-ext-pdash__live canvas {
+  left: calc(-1 * var(--ln-ext-pdash-arms));
+  width: calc(100% + 2 * var(--ln-ext-pdash-arms));
+  clip-path: inset(0 var(--ln-ext-pdash-arms));
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s !important;
+}
+
+.ln-ext-pdash__mascot[data-ln-ext-live] .ln-ext-pdash__live canvas {
+  clip-path: inset(0);
+}
+
+.ln-ext-pdash__talk {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* The tips said and to say share one cell, so one slides over the other. The cell reaches
+   20px past the text on both sides, the gap to the mascot, and fades out there: a tip
+   sliding away fades rather than being cut, and one at rest stays whole. */
+.ln-ext-pdash__tip {
+  --ln-ext-pdash-fade: 20px;
+  display: grid;
+  margin: 0 calc(-1 * var(--ln-ext-pdash-fade));
+  padding: 0 var(--ln-ext-pdash-fade);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--ln-ext-pdash-fade),
+    #000 calc(100% - var(--ln-ext-pdash-fade)),
+    transparent
+  );
+  color: var(--ln-ext-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ln-ext-pdash__say {
+  grid-area: 1 / 1;
+}
+
+.ln-ext-pdash__say b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ln-ext-text-strong);
+  font-size: 17px;
+}
+
+.ln-ext-pdash__say[data-ln-ext-enter='next'] {
+  animation: ln-ext-pdash-from-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.ln-ext-pdash__say[data-ln-ext-enter='back'] {
+  animation: ln-ext-pdash-from-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.ln-ext-pdash__say[data-ln-ext-leave='next'] {
+  animation: ln-ext-pdash-to-left 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+}
+.ln-ext-pdash__say[data-ln-ext-leave='back'] {
+  animation: ln-ext-pdash-to-right 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes ln-ext-pdash-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@keyframes ln-ext-pdash-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+@keyframes ln-ext-pdash-to-left {
+  to {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+@keyframes ln-ext-pdash-to-right {
+  to {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+.ln-ext-pdash__pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ln-ext-pdash__turn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--ln-ext-btn-grey);
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text-dim);
+  cursor: pointer;
+}
+
+.ln-ext-pdash__turn::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/arrow-right-01.svg') center /
+    contain no-repeat;
+}
+
+.ln-ext-pdash__turn[data-ln-ext-turn='back']::before {
+  transform: scaleX(-1);
+}
+
+.ln-ext-pdash__turn:hover {
+  background: var(--ln-ext-btn-grey-hover);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-pdash__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.ln-ext-pdash__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ln-ext-lift-15);
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s !important;
+}
+
+.ln-ext-pdash__dots i[data-ln-ext-on] {
+  width: 18px;
+  background: var(--ln-ext-text-strong);
+}
+
+/* ---- The lists --- */
+
+.ln-ext-pdash__lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ln-ext-pdash__lists:empty {
+  display: none;
+}
+
+.ln-ext-pdash__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 16px 20px 10px;
+}
+
+.ln-ext-pdash__head h2 {
+  margin: 0;
+  color: var(--ln-ext-text-strong);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ln-ext-pdash__head small {
+  color: var(--ln-ext-text-dim);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* With no coach (coach-avatar.css), no arms to leave room for: the tips take the card. */
+html[data-ln-ext-coach='none'] .ln-ext-pdash__coach {
+  --ln-ext-pdash-arms: 8px;
+}

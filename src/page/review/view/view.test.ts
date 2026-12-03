@@ -1,22 +1,25 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { flush } from '#shared/testing/timers.ts';
 import { z } from 'zod/mini';
 import type { Color } from '#shared/chess/types.ts';
 import type { PositionRecord } from '#page/review/evaluation/score.ts';
 import { StoredRecordCodec } from '#page/review/evaluation/stored.ts';
+import { CLASS_COLORS } from '#page/review/classes/classes.ts';
 import { en } from '#page/review/i18n/en.ts';
 import { UNIT_CASES } from '#page/review/fixtures/unit-cases.ts';
-import { builtSession } from '#page/review/fixtures/unit-review.ts';
-import { MODES, ModeSchema } from '#page/review/session.ts';
+import { builtSession, newSession } from '#page/review/fixtures/unit-review.ts';
+import { MODES } from '#page/review/session.ts';
 import { PanelActionSchema } from './actions.ts';
 import { badgeMarkup, landingSquare, reviewArrowsFor } from './board-badge.ts';
 import { type AvatarInput, avatarMarkup, takeReaction } from './coach-avatar.ts';
 import { barPosition, type BarInput } from './eval-bar.ts';
 import { indexAt } from './graph.ts';
 import { graphMarkup, knownRuns } from './graph-markup.ts';
-import { evalChip, header } from './markup.ts';
+import { evalChip } from './markup.ts';
 import { openingMarkup } from './opening.ts';
 import { overflows } from './stream.ts';
-import { playerName } from './summary-panel.ts';
+import { keepMarked } from './render.ts';
+import { playerName } from './summary-players.ts';
 import { tipPlacement } from './tooltip.ts';
 // What the original script drew for the same inputs.
 import legacy from './fixtures/legacy.json' with { type: 'json' };
@@ -69,22 +72,6 @@ describe('markup', () => {
     },
   );
 
-  // The original wrote no back button as ''.
-  const BackSchema = z.union([
-    ModeSchema,
-    z.pipe(
-      z.literal(''),
-      z.transform(() => null),
-    ),
-  ]);
-
-  it.each(UNIT_CASES.headers.map(([title = '', back = ''], i) => [title, back, legacy.headers[i]]))(
-    'draws the header “%s” (back to %s) as the original did',
-    (title, back, expected) => {
-      expect(header(title, BackSchema.parse(back), en).value).toBe(expected);
-    },
-  );
-
   const PlayerSchema = z.nullable(
     z.object({
       user: z.optional(z.object({ username: z.optional(z.string()) })),
@@ -103,10 +90,10 @@ describe('markup', () => {
 
   it('names the opening’s family in bold, then its variation', () => {
     expect(openingMarkup({ name: 'Ruy Lopez: Morphy Defense: Norwegian', eco: 'C70' }).value).toBe(
-      '<i class="cdc-opening__icon"></i><span class="cdc-opening__eco">C70</span><span class="cdc-opening__name"><b>Ruy Lopez</b>: Morphy Defense: Norwegian</span>',
+      '<i class="ln-ext-opening__icon"></i><span class="ln-ext-opening__eco">C70</span><span class="ln-ext-opening__name"><b>Ruy Lopez</b>: Morphy Defense: Norwegian</span>',
     );
     expect(openingMarkup({ name: 'Start <position>', eco: '' }).value).toBe(
-      '<i class="cdc-opening__icon"></i><span class="cdc-opening__name"><b>Start &lt;position&gt;</b></span>',
+      '<i class="ln-ext-opening__icon"></i><span class="ln-ext-opening__name"><b>Start &lt;position&gt;</b></span>',
     );
   });
 });
@@ -123,7 +110,7 @@ const bar = (input: Partial<BarInput>): ReturnType<typeof barPosition> =>
     review: { positions: [record(50), record(60)] },
     reviewing: true,
     live: false,
-    onMainline: true,
+    onGame: true,
     ply: 1,
     bestBefore: null,
     offGame: undefined,
@@ -134,6 +121,10 @@ const bar = (input: Partial<BarInput>): ReturnType<typeof barPosition> =>
 const badgeStyle = (uci: string, orientation: Color): string | undefined =>
   /style="([^"]*)"/.exec(badgeMarkup({ moveClass: 'best', uci, san: '', orientation }).value)?.[1];
 
+/** Where the badge's style puts it, without its color. */
+const position = (uci: string, orientation: Color): string | undefined =>
+  badgeStyle(uci, orientation)?.split(';--')[0];
+
 describe('the board', () => {
   it('puts the badge on the square the piece landed on, the king’s for a castle', () => {
     expect(landingSquare('e2e4', 'e4')).toBe('e4');
@@ -141,36 +132,70 @@ describe('the board', () => {
     expect(landingSquare('e8a8', 'O-O-O+')).toBe('c8');
     expect(
       badgeMarkup({ moveClass: 'best', uci: 'g1f3', san: 'Nf3', orientation: 'white' }).value,
-    ).toMatch(/^<div class="cdc-badge" style="left:75%;top:62\.5%">/);
+    ).toMatch(/^<div class="ln-ext-badge" style="left:75%;top:62\.5%;[^"]*">/);
+  });
+
+  it('gives the badge its class’s color, for the base under the icon', () => {
+    expect(badgeStyle('e2e4', 'white')).toMatch(
+      new RegExp(`;--ln-ext-badge-c:${CLASS_COLORS.best}$`),
+    );
   });
 
   it('puts the badge at the top right of the square as shown', () => {
-    expect(badgeStyle('b2a1', 'white')).toBe('left:12.5%;top:87.5%');
-    expect(badgeStyle('b2a1', 'black')).toBe('left:100%;top:0%');
-    expect(badgeStyle('g2h8', 'black')).toBe('left:12.5%;top:87.5%');
+    expect(position('b2a1', 'white')).toBe('left:12.5%;top:87.5%');
+    expect(position('b2a1', 'black')).toBe('left:100%;top:0%');
+    expect(position('g2h8', 'black')).toBe('left:12.5%;top:87.5%');
     // A move with no square to land on puts the badge nowhere, as before.
-    expect(badgeStyle('', 'white')).toBe('left:0%;top:NaN%');
-    expect(badgeStyle('', 'black')).toBe('left:112.5%;top:NaN%');
+    expect(position('', 'white')).toBe('left:0%;top:NaN%');
+    expect(position('', 'black')).toBe('left:112.5%;top:NaN%');
   });
 
   it('draws the best move for a move that needed it, and the engine’s off the game', () => {
-    expect(reviewArrowsFor({ moveClass: 'mistake', best: 'e2e4', engine: null })).toEqual([
-      { orig: 'e2', dest: 'e4', brush: 'best' },
-    ]);
-    expect(reviewArrowsFor({ moveClass: 'best', best: 'e2e4', engine: 'g8f6' })).toEqual([
-      { orig: 'g8', dest: 'f6', brush: 'engine' },
-    ]);
-    expect(reviewArrowsFor({ moveClass: null, best: null, engine: 'zz' })).toEqual([]);
+    expect(
+      reviewArrowsFor({
+        moveClass: 'mistake',
+        best: 'e2e4',
+        threat: null,
+        drawing: [],
+        engine: null,
+      }),
+    ).toEqual([{ orig: 'e2', dest: 'e4', brush: 'best' }]);
+    expect(
+      reviewArrowsFor({
+        moveClass: 'best',
+        best: 'e2e4',
+        threat: null,
+        drawing: [],
+        engine: 'g8f6',
+      }),
+    ).toEqual([{ orig: 'g8', dest: 'f6', brush: 'engine' }]);
+    expect(
+      reviewArrowsFor({ moveClass: null, best: null, threat: null, drawing: [], engine: 'zz' }),
+    ).toEqual([]);
+  });
+
+  it('draws an inaccuracy’s threat only when the coach says what it does', () => {
+    const inaccuracy = {
+      moveClass: 'inaccuracy',
+      best: null,
+      threat: 'c3b5',
+      engine: null,
+    } as const;
+    const threat = [{ orig: 'c3', dest: 'b5', brush: 'threat' }];
+    expect(reviewArrowsFor({ ...inaccuracy, drawing: [] })).toEqual([]);
+    const said = [{ kind: 'link', from: 'c3', to: 'b5', tone: 'attack' }] as const;
+    expect(reviewArrowsFor({ ...inaccuracy, drawing: said })).toEqual(threat);
+    expect(reviewArrowsFor({ ...inaccuracy, moveClass: 'mistake', drawing: [] })).toEqual(threat);
   });
 
   it('shows the eval bar’s score for the position on the board', () => {
     expect(bar({})?.whiteWinChance).toBe(60);
     expect(bar({ bestBefore: record(10) })?.whiteWinChance).toBe(10);
-    expect(bar({ onMainline: false, offGame: record(70) })?.whiteWinChance).toBe(70);
+    expect(bar({ onGame: false, offGame: record(70) })?.whiteWinChance).toBe(70);
     // A move off the game waits for its engine with the last score.
-    expect(bar({ onMainline: false, last: record(33) })?.whiteWinChance).toBe(33);
+    expect(bar({ onGame: false, last: record(33) })?.whiteWinChance).toBe(33);
     expect(
-      bar({ reviewing: false, onMainline: false, offGame: record(70), last: record(33) }),
+      bar({ reviewing: false, onGame: false, offGame: record(70), last: record(33) }),
     ).toBeNull();
     expect(bar({ live: true })).toBeNull();
     expect(bar({ review: null, last: record(33) })).toBeNull();
@@ -181,7 +206,7 @@ describe('the panel', () => {
   it('places the tooltip over its anchor, inside the window', () => {
     expect(
       tipPlacement({
-        anchor: { left: 100, top: 200, width: 40 },
+        anchor: { left: 100, top: 200, width: 40, height: 20 },
         width: 120,
         height: 30,
         viewportWidth: 1000,
@@ -190,10 +215,11 @@ describe('the panel', () => {
       left: 60,
       top: 160,
       tail: 60,
+      below: false,
     });
     expect(
       tipPlacement({
-        anchor: { left: 0, top: 50, width: 20 },
+        anchor: { left: 0, top: 50, width: 20, height: 20 },
         width: 120,
         height: 30,
         viewportWidth: 1000,
@@ -201,7 +227,7 @@ describe('the panel', () => {
     ).toBe(8);
     expect(
       tipPlacement({
-        anchor: { left: 990, top: 50, width: 20 },
+        anchor: { left: 990, top: 50, width: 20, height: 20 },
         width: 120,
         height: 30,
         viewportWidth: 1000,
@@ -210,6 +236,23 @@ describe('the panel', () => {
       left: 872,
       top: 10,
       tail: 128,
+      below: false,
+    });
+  });
+
+  it('places the tooltip under its anchor when there’s no room above', () => {
+    expect(
+      tipPlacement({
+        anchor: { left: 100, top: 30, width: 40, height: 20 },
+        width: 120,
+        height: 30,
+        viewportWidth: 1000,
+      }),
+    ).toEqual({
+      left: 60,
+      top: 60,
+      tail: 60,
+      below: true,
     });
   });
 
@@ -235,17 +278,41 @@ describe('the coach', () => {
     const input: AvatarInput = { coachId: 2, moveClass: 'blunder', react: true, label: 'Coach' };
     const markup = avatarMarkup(input).value;
     expect(avatarMarkup(input).value).toBe(markup);
-    expect(markup).toContain('cdc-coach__avatar--react');
-    expect(markup).toContain('data-cdc-coach-id="2" data-cdc-mood="shock"');
+    expect(markup).toContain('ln-ext-coach__avatar--react');
+    expect(markup).toContain('data-ln-ext-coach-id="2" data-ln-ext-mood="angry"');
+  });
+
+  it('takes the mood it’s given while there’s no verdict, the verdict’s once there is', () => {
+    const waiting: AvatarInput = { coachId: 2, moveClass: null, react: false, label: 'Coach' };
+    expect(avatarMarkup(waiting).value).toContain('data-ln-ext-mood="neutral"');
+    expect(avatarMarkup({ ...waiting, idle: 'thinking' }).value).toContain(
+      'data-ln-ext-mood="thinking"',
+    );
+    expect(avatarMarkup({ ...waiting, moveClass: 'blunder', idle: 'thinking' }).value).toContain(
+      'data-ln-ext-mood="angry"',
+    );
   });
 });
 
 describe('the buttons', () => {
   it('read their actions, and nothing else', () => {
-    expect(MODES).toEqual(['normal', 'summary', 'moves', 'live']);
+    expect(MODES).toEqual(['normal', 'summary', 'moves', 'live', 'openings']);
     for (const action of [...MODES, 'play', 'best', 'coach'])
       expect(PanelActionSchema.safeParse(action).success).toBe(true);
     expect(PanelActionSchema.safeParse('replay').success).toBe(false);
     expect(PanelActionSchema.safeParse(undefined).success).toBe(false);
+  });
+});
+
+describe('the page’s marks', () => {
+  it('come back as soon as Lichess rewrites <html>’s class', async () => {
+    const root = document.documentElement;
+    const session = newSession();
+    session.view.mode = 'moves';
+    keepMarked(session);
+    root.className = 'light';
+    await flush();
+    expect([...root.classList]).toEqual(['light', 'ln-ext-review', 'ln-ext-review-moves']);
+    root.className = '';
   });
 });

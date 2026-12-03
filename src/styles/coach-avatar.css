@@ -1,0 +1,256 @@
+/* ---- Coach's portrait --- */
+
+/* The coach's avatar wherever it shows (the review's bubble, a game's end card, the puzzles'
+ * coach, the Learn stages'), at every width: its still, its live mascot over it, and the
+ * marks of its mood. Each place sets --ln-ext-coach-h. */
+
+/* The stills load from manifest CSS, which gets the extension id (the page world can't
+   call chrome.runtime.getURL). A button: clicking it changes coach. */
+.ln-ext-coach__avatar {
+  position: relative;
+  flex: none;
+  width: calc(var(--ln-ext-coach-h) * 1.09);
+  height: var(--ln-ext-coach-h);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s !important;
+}
+
+/* With no coach (the settings' pick, on <html>: content/bootstrap/coach-choice.ts), each place
+   goes without one, its words taking the room it left (each place's stylesheet). */
+html[data-ln-ext-coach='none'] .ln-ext-coach__avatar {
+  display: none !important;
+}
+
+.ln-ext-coach__avatar:hover {
+  transform: scale(1.04);
+}
+
+.ln-ext-coach__face {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: ln-ext-breathe 3.5s ease-in-out infinite;
+}
+
+/* The still (img/coaches), a quarter of the avatar's width wider on each side for the arms,
+   which the live canvas shows too. */
+.ln-ext-coach__face::before {
+  content: '';
+  position: absolute;
+  inset: 0 -25%;
+  background: bottom center / auto 100% no-repeat;
+}
+
+@keyframes ln-ext-breathe {
+  50% {
+    transform: scaleY(1.012);
+  }
+}
+
+.ln-ext-coach__avatar[data-ln-ext-coach-id='1'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-1.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='2'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-2.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='3'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-3.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='4'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-4.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='5'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-5.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='6'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-6.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='7'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-7.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='8'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-8.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='9'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-9.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='10'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-10.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='11'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-11.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='12'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-12.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='13'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-13.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='14'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-14.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='15'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-15.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='16'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-16.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='17'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-17.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='18'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-18.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='19'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-19.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='20'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-20.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='21'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-21.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='22'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-22.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='23'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-23.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='24'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-24.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='25'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-25.webp');
+}
+.ln-ext-coach__avatar[data-ln-ext-coach-id='26'] .ln-ext-coach__face::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-26.webp');
+}
+
+/* The live mascot (content/coach/): its canvas over the still, which it hides once drawn.
+   It breathes on its own. */
+.ln-ext-coach__face canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ln-ext-coach__avatar--live .ln-ext-coach__face {
+  animation: none;
+}
+
+.ln-ext-coach__avatar--live .ln-ext-coach__face::before {
+  content: none;
+}
+
+/* The marks over the head (sparkles, "?", "!", a drop) in the class's color, popping in
+   and fading. */
+.ln-ext-coach__avatar::before,
+.ln-ext-coach__avatar::after {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ln-ext-coach__avatar--react:is(
+    [data-ln-ext-mood='delight'],
+    [data-ln-ext-mood='doubt'],
+    [data-ln-ext-mood='shock'],
+    [data-ln-ext-mood='worry'],
+    [data-ln-ext-mood='sad']
+  )::after {
+  content: '';
+  top: 2%;
+  right: 6%;
+  animation: ln-ext-mark 1.4s ease-out;
+}
+
+.ln-ext-coach__avatar--react[data-ln-ext-mood='delight']::before {
+  content: '';
+  top: 22%;
+  left: 8%;
+  animation: ln-ext-mark 1.2s 0.15s ease-out;
+}
+
+.ln-ext-coach__avatar--react[data-ln-ext-mood='delight']::before,
+.ln-ext-coach__avatar--react[data-ln-ext-mood='delight']::after {
+  width: 18%;
+  aspect-ratio: 1;
+  background: var(--ln-ext-mood-c);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.ln-ext-coach__avatar--react[data-ln-ext-mood='delight']::before {
+  width: 12%;
+}
+
+.ln-ext-coach__avatar--react:is([data-ln-ext-mood='doubt'], [data-ln-ext-mood='shock'])::after {
+  color: var(--ln-ext-mood-c);
+  font: 900 calc(var(--ln-ext-coach-h) * 0.26) / 1 var(--ln-ext-font);
+  text-shadow: 0 2px 0 var(--ln-ext-shade-35);
+}
+
+.ln-ext-coach__avatar--react[data-ln-ext-mood='doubt']::after {
+  content: '?';
+}
+.ln-ext-coach__avatar--react[data-ln-ext-mood='shock']::after {
+  content: '!';
+  right: 10%;
+  font-size: calc(var(--ln-ext-coach-h) * 0.3);
+}
+
+.ln-ext-coach__avatar--react:is([data-ln-ext-mood='worry'], [data-ln-ext-mood='sad'])::after {
+  top: 24%;
+  right: 20%;
+  width: 7%;
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: linear-gradient(var(--ln-ext-cyan-light), var(--ln-ext-cyan-dark));
+  clip-path: polygon(50% 0, 100% 55%, 100% 100%, 0 100%, 0 55%);
+  animation: ln-ext-drop 1.5s 0.3s ease-in;
+}
+
+@keyframes ln-ext-mark {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 20%;
+  }
+  20% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  32% {
+    scale: 1;
+    translate: 0 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -20%;
+  }
+}
+
+@keyframes ln-ext-drop {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 90%;
+  }
+}

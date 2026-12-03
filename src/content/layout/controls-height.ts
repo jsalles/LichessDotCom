@@ -5,7 +5,7 @@ import { createSizeWatch } from './size-watch.ts';
 
 // The right-hand panel stacks the moves, the controls and the chat in fixed
 // grid rows (styles/game/layout.css, styles/analysis/layout.css), so the
-// controls' row needs a definite height: `--cdc-controls-h`.
+// controls' row needs a definite height: `--ln-ext-controls-h`.
 
 interface Panel {
   readonly main: HTMLElement;
@@ -19,23 +19,23 @@ function findPanel(): Panel | null {
 
 function setHeight({ main, controls }: Panel): void {
   const height = controls ? Math.ceil(controls.getBoundingClientRect().height) : 0;
-  setStyleProperty(main, '--cdc-controls-h', `${height}px`);
+  setStyleProperty(main, '--ln-ext-controls-h', `${height}px`);
 }
 
-export function syncControlsHeight(): void {
-  const panel = findPanel();
-  if (panel) setHeight(panel);
+/** A tick that measures the controls when they're new or resized, never otherwise. */
+export function watchControlsHeight(): () => void {
+  let panel: Panel | null = null;
+  const watch = createSizeWatch(() => {
+    if (panel) setHeight(panel);
+  });
+  return () => {
+    panel = findPanel();
+    if (!panel) return;
+    watch.watch(panel.controls ? [panel.main, panel.controls] : [panel.main]);
+  };
 }
 
 export const controlsHeight: Feature = {
   name: 'controls height',
-  start: () => {
-    const watch = createSizeWatch();
-    onEveryTick('controls height', () => {
-      const panel = findPanel();
-      if (!panel) return;
-      const watched = panel.controls ? [panel.main, panel.controls] : [panel.main];
-      if (watch.changed(watched)) setHeight(panel);
-    });
-  },
+  start: () => onEveryTick('controls height', watchControlsHeight()),
 };

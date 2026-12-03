@@ -134,36 +134,59 @@ export const remarksFr: RemarkPools = {
     'Bon moment pour mettre le roi à l’abri.',
     'La sécurité d’abord. Bien roqué.',
     'Les tours vont pouvoir se connecter.',
+    'Le roi est à l’abri.',
+    'Le roque, au bon moment.',
   ],
   promote: [
     'Une nouvelle dame entre en jeu !',
     'Promotion ! Ce pion est allé jusqu’au bout.',
     'Le long voyage du pion paie enfin.',
+    'Une nouvelle pièce sur l’échiquier !',
+    'Jusqu’à la dernière rangée.',
   ],
   check: [
     'Un échec qui garde l’initiative.',
     'Échec ! L’adversaire doit répondre.',
     'Du jeu forcé : les échecs sont puissants.',
+    'Un échec qui donne le tempo.',
+    'Le roi doit d’abord s’en occuper.',
   ],
-  capture: [
-    'Prendre est la bonne décision ici.',
-    'Une bonne prise.',
-    'Du matériel encaissé. Bien vu.',
-  ],
+  capture: ['Prendre est la bonne décision ici.', 'Une bonne prise.', 'La bonne pièce à prendre.'],
   badCapture: [
     'Cette prise a un inconvénient caché.',
     'Toutes les prises ne sont pas bonnes.',
     'Prendre du matériel ici est risqué.',
+    'Prendre ici ouvre la porte à l’adversaire.',
+    'Une prise qui cache un piège.',
   ],
+  // A won game: how to win it.
   winning: [
-    'C’est gagnant. Reste concentré.',
-    'La position est gagnante maintenant.',
-    'Il ne reste qu’à conclure calmement.',
+    'C’est gagnant : reste simple, sans prendre de risques.',
+    'Position gagnante : la sécurité d’abord, ne laisse aucun contre-jeu.',
+    'Avec une telle avance, la ligne d’arrivée est en vue.',
+    'Ça gagne : garde tes pièces à l’abri et avance.',
+    'Pas de précipitation : une partie gagnée se gagne coup après coup.',
   ],
   losing: ['La position est maintenant très dure à tenir.', 'Ça laisse une position perdante.'],
+  // A lost game, a good move: how to fight on.
+  defending: [
+    'Position difficile, mais continue à poser des problèmes.',
+    'Quand on est derrière, on cherche le contre-jeu : l’adversaire peut encore se tromper.',
+    'Rien n’est fini : complique la tâche de l’adversaire.',
+    'Chaque bon coup complique la victoire de l’adversaire.',
+    'Tiens bon : chaque coup compte.',
+  ],
   earlyQueen: [
     'Sortir la dame si tôt est risqué.',
     'La dame sort trop tôt : elle va se faire chasser.',
   ],
   earlyKing: ['Bouger le roi si tôt coûte le roque.', 'Le roi ferait mieux de rester à l’abri.'],
+  // Le premier coup d'un camp, la réponse comprise : rien ici ne doit se
+  // présenter comme le premier coup de la partie.
+  firstMove: [
+    'Une façon classique de commencer.',
+    'Un choix très joué ici.',
+    'Un début solide.',
+    'Les grands maîtres le jouent aussi.',
+  ],
 };

@@ -1,9 +1,9 @@
 /* Player lists (following, blocks, favourite opponents) as friend cards. Lichess renders a
  * table: user link, best rating (absent when ratings are hidden), games, last seen. */
 
-/* content/layout/marks.ts tags these lists (`data-cdc-list`): a `:has()` over rules ending on
+/* content/layout/marks.ts tags these lists (`data-ln-ext-list`): a `:has()` over rules ending on
  * `tr` and `td` slowed every board move. Covers the empty list too (one "None" cell). */
-main.box.page-small[data-cdc-list='players'] {
+main.box.page-small[data-ln-ext-list='players'] {
   /* ---- Header --- */
 
   & > .box__top {
@@ -18,26 +18,27 @@ main.box.page-small[data-cdc-list='players'] {
     font-size: 26px !important;
   }
 
-  /* The back arrow becomes a round grey button. */
-  & > .box__top h1 > a[data-icon] {
+  /* The back arrow (an empty link; a team's members name the team instead) becomes a round
+   * grey button. */
+  & > .box__top h1 > a[data-icon]:empty {
     display: grid;
     flex: none;
     place-items: center;
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--cdc-btn-grey);
-    box-shadow: var(--cdc-btn-grey-shadow);
-    color: #fff !important;
+    background: var(--ln-ext-btn-grey);
+    box-shadow: var(--ln-ext-btn-grey-shadow);
+    color: var(--ln-ext-text-strong) !important;
     font-size: 15px;
     transition: background 0.15s !important;
   }
 
-  & > .box__top h1 > a[data-icon]:hover {
-    background: var(--cdc-btn-grey-hover);
+  & > .box__top h1 > a[data-icon]:empty:hover {
+    background: var(--ln-ext-btn-grey-hover);
   }
 
-  & > .box__top h1 > a[data-icon]::before {
+  & > .box__top h1 > a[data-icon]:empty::before {
     margin: 0 !important;
     opacity: 1;
   }
@@ -69,22 +70,20 @@ main.box.page-small[data-cdc-list='players'] {
     box-sizing: border-box;
     min-height: 72px;
     padding: 12px 16px 12px 76px;
-    border: 1px solid #ffffff14;
+    border: 1px solid var(--ln-ext-lift-8);
     border-radius: 10px;
-    background: #ffffff06 !important;
+    background: var(--ln-ext-lift-3) !important;
     transition:
       background-color 0.15s,
-      border-color 0.15s,
       box-shadow 0.15s !important;
   }
 
   & > table.slist > tbody > tr:hover {
-    border-color: var(--cdc-card-border-hover);
-    background: var(--cdc-card-hover) !important;
-    box-shadow: var(--cdc-card-shadow-hover);
+    background: var(--ln-ext-card-hover) !important;
+    box-shadow: var(--ln-ext-card-shadow-hover);
   }
 
-  /* Lichess has no profile pictures: a default avatar. */
+  /* Lichess has no profile pictures: each player's avatar (content/ui/avatars.ts). */
   & > table.slist > tbody > tr::before {
     content: '';
     position: absolute;
@@ -93,7 +92,7 @@ main.box.page-small[data-cdc-list='players'] {
     width: 44px;
     height: 44px;
     border-radius: 6px;
-    background: var(--cdc-avatar);
+    background: var(--ln-ext-avatar);
     transform: translateY(-50%);
   }
 
@@ -103,7 +102,7 @@ main.box.page-small[data-cdc-list='players'] {
     min-width: 0;
     padding: 0 !important;
     border: none !important;
-    color: var(--cdc-text-dim) !important;
+    color: var(--ln-ext-text-dim) !important;
     font-size: 13px;
     white-space: nowrap;
     overflow: hidden;
@@ -135,12 +134,12 @@ main.box.page-small[data-cdc-list='players'] {
   }
 
   & .user-link {
-    color: #fff !important;
+    color: var(--ln-ext-text-strong) !important;
     font-weight: 700;
   }
 
   & .user-link:hover {
-    color: var(--cdc-green-hover) !important;
+    color: var(--ln-ext-accent-hover) !important;
   }
 
   & .user-link .utitle {
@@ -148,8 +147,8 @@ main.box.page-small[data-cdc-list='players'] {
     margin-inline-end: 2px;
     padding: 0 4px;
     border-radius: 3px;
-    background: var(--cdc-title-bg);
-    color: #fff !important;
+    background: var(--ln-ext-title-bg);
+    color: var(--ln-ext-white) !important;
     font-size: 11px;
     font-weight: 800;
     line-height: 16px;
@@ -177,9 +176,9 @@ main.box.page-small[data-cdc-list='players'] {
     width: 14px;
     height: 14px;
     margin: 0 !important;
-    border: 2px solid var(--cdc-bg-panel);
+    border: 2px solid var(--ln-ext-bg-page);
     border-radius: 50%;
-    background: var(--cdc-green);
+    background: var(--ln-ext-good);
     font-size: 0;
   }
 
@@ -189,13 +188,13 @@ main.box.page-small[data-cdc-list='players'] {
 
   /* Best rating: brighter than the rest of the line, after its perf icon. */
   & td > span.text[data-icon] {
-    color: var(--cdc-text);
+    color: var(--ln-ext-text);
     font-weight: 700;
   }
 
   & td > span.text[data-icon]::before {
     margin-inline-end: 4px;
-    color: var(--cdc-text-dim);
+    color: var(--ln-ext-text-dim);
     font-size: 15px;
     opacity: 1;
   }
@@ -228,5 +227,39 @@ main.box.page-small[data-cdc-list='players'] {
   & > table.slist > tbody > tr:only-child > td:only-child {
     font-size: 15px;
     text-align: center;
+  }
+}
+
+/* The title stays put while the list scrolls (desktop only: below, Lichess's top bar would
+ * cover it), its shadow showing once stuck. */
+@media (min-width: 1020px) {
+  main.box.page-small[data-ln-ext-list='players'] > .box__top {
+    container-type: scroll-state;
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    background: var(--ln-ext-bg-page);
+    box-shadow:
+      var(--ln-ext-pin-cover-wide),
+      -12px 0 var(--ln-ext-bg-page),
+      12px 0 var(--ln-ext-bg-page);
+  }
+
+  main.box.page-small[data-ln-ext-list='players'] > .box__top::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 14px;
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
+    opacity: 0;
+    transition: opacity 0.2s !important;
+    pointer-events: none;
+  }
+
+  @container scroll-state(stuck: top) {
+    main.box.page-small[data-ln-ext-list='players'] > .box__top::after {
+      opacity: 1;
+    }
   }
 }

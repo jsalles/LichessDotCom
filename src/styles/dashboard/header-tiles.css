@@ -1,9 +1,9 @@
 /* Puzzle dashboard (/training/dashboard): a header with the range picker, stat tiles, and
  * the theme radar, redrawn by content/charts/radar/. */
 
-/* The replay tile's triangle; its check reuses `--cdc-check` (dropdowns). */
+/* The replay tile's triangle; its check reuses `--ln-ext-check` (dropdowns). */
 :root {
-  --cdc-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2.5 13 8l-9 5.5z'/%3E%3C/svg%3E");
+  --ln-ext-play: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/play.svg');
 }
 
 /* The tiles are the cards now, so the box is bare. And unclipped: the radar's labels reach
@@ -33,18 +33,23 @@ main.page-menu .page-menu__content.puzzle-dashboard {
   line-height: 1.15;
 }
 
+/* The open menu link's tile, as on the other pages with a menu (pages/menu-titles.css). */
 .puzzle-dashboard .box__top h1::before {
   content: '';
   grid-row: 1 / span 2;
-  width: 40px;
-  height: 40px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/chart-increasing.svg') center
-    / contain no-repeat;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  /* The glyph at full strength over the tile at a quarter: both in the link's color. */
+  background: var(--ln-ext-nav-color, var(--ln-ext-text-dim));
+  mask:
+    var(--ln-ext-nav-glyph, linear-gradient(#0000, #0000)) center / 30px 30px no-repeat,
+    linear-gradient(#0000003d, #0000003d);
 }
 
 .puzzle-dashboard .box__top h1 strong {
   grid-column: 2;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
 }
@@ -88,9 +93,9 @@ main.page-menu .page-menu__content.puzzle-dashboard {
   justify-content: flex-start !important;
   padding: 18px 14px 22px !important;
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
-  box-shadow: inset 0 1px 0 #ffffff0f !important;
-  color: #ffffffa6 !important;
+  background: var(--ln-ext-bg-panel) !important;
+  box-shadow: inset 0 1px 0 var(--ln-ext-lift-6) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.04em !important;
@@ -99,7 +104,7 @@ main.page-menu .page-menu__content.puzzle-dashboard {
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric strong {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 40px !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
@@ -116,22 +121,22 @@ main.page-menu .page-menu__content.puzzle-dashboard {
 
 /* Tint the number, not the tile: three solid gold and green tiles were far too loud. */
 .puzzle-dashboard .puzzle-dashboard__metric--perf {
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--perf strong {
-  color: #f2b544 !important;
+  color: var(--ln-ext-orange-dark) !important;
 }
 
 /* Lichess paints the tile with ---first (solved first try) and ---win (solved at all): shown
  * as a bar along the bottom edge instead. */
 .puzzle-dashboard .puzzle-dashboard__metric--win {
   position: relative;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--win strong {
-  color: var(--cdc-green-hover) !important;
+  color: var(--ln-ext-good-hover) !important;
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--win::after {
@@ -142,18 +147,18 @@ main.page-menu .page-menu__content.puzzle-dashboard {
   border-radius: 2px;
   background: linear-gradient(
     to right,
-    var(--cdc-green) 0% var(---first),
-    var(--cdc-green-shadow) var(---first) var(---win),
-    #e02828 var(---win) 100%
+    var(--ln-ext-good) 0% var(---first),
+    var(--ln-ext-green-darker) var(---first) var(---win),
+    var(--ln-ext-red-dark) var(---win) 100%
   );
 }
 
 html[dir='rtl'] .puzzle-dashboard .puzzle-dashboard__metric--win::after {
   background: linear-gradient(
     to left,
-    var(--cdc-green) 0% var(---first),
-    var(--cdc-green-shadow) var(---first) var(---win),
-    #e02828 var(---win) 100%
+    var(--ln-ext-good) 0% var(---first),
+    var(--ln-ext-green-darker) var(---first) var(---win),
+    var(--ln-ext-red-dark) var(---win) 100%
   );
 }
 
@@ -169,13 +174,17 @@ html[dir='rtl'] .puzzle-dashboard .puzzle-dashboard__metric--win::after {
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--fix[href] {
-  background: var(--cdc-btn-green) !important;
-  box-shadow: var(--cdc-btn-green-shadow) !important;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
   color: #ffffffcc !important;
 }
 
+.puzzle-dashboard .puzzle-dashboard__metric--fix[href] strong {
+  color: var(--ln-ext-white) !important;
+}
+
 .puzzle-dashboard .puzzle-dashboard__metric--fix[href]:hover {
-  background: var(--cdc-btn-green-hover) !important;
+  background: var(--ln-ext-btn-primary-hover) !important;
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--fix__text {
@@ -197,12 +206,12 @@ html[dir='rtl'] .puzzle-dashboard .puzzle-dashboard__metric--win::after {
   width: 22px;
   height: 22px;
   background: currentcolor;
-  -webkit-mask: var(--cdc-play) center / contain no-repeat;
-  mask: var(--cdc-play) center / contain no-repeat;
+  -webkit-mask: var(--ln-ext-play) center / contain no-repeat;
+  mask: var(--ln-ext-play) center / contain no-repeat;
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--fix[href] icon::before {
-  background: #fff;
+  background: var(--ln-ext-white);
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--fix:not([href]) {
@@ -217,13 +226,67 @@ html[dir='rtl'] .puzzle-dashboard .puzzle-dashboard__metric--win::after {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #81b64c26;
+  background: color-mix(in srgb, var(--ln-ext-accent) 15%, transparent);
 }
 
 .puzzle-dashboard .puzzle-dashboard__metric--fix:not([href]) icon::before {
   width: 28px;
   height: 28px;
-  background: var(--cdc-green-hover);
-  -webkit-mask-image: var(--cdc-check);
-  mask-image: var(--cdc-check);
+  background: var(--ln-ext-accent-hover);
+  -webkit-mask-image: var(--ln-ext-check);
+  mask-image: var(--ln-ext-check);
+}
+
+/* ---- On scroll --- */
+
+/* Only the content scrolls: the menu stays put and the title row (with the periods) stays
+   pinned, as on the puzzle themes (puzzles/openings.css). Desktop only: below 1020px
+   Lichess's top bar holds the top edge. */
+@media (min-width: 1020px) {
+  .page-menu__content.puzzle-dashboard > .box__top {
+    container-type: scroll-state;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin-inline: -8px !important;
+    padding-inline: 8px !important;
+    margin-bottom: 6px !important;
+    padding-bottom: 12px !important;
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
+  }
+
+  html[dir='rtl'] .page-menu__content.puzzle-dashboard > .box__top {
+    margin-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+  }
+
+  /* Once stuck, a fade under it, over the cards passing beneath. */
+  .page-menu__content.puzzle-dashboard > .box__top::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 14px;
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
+    opacity: 0;
+    transition: opacity 0.2s !important;
+    pointer-events: none;
+  }
+
+  @container scroll-state(stuck: top) {
+    .page-menu__content.puzzle-dashboard > .box__top::after {
+      opacity: 1;
+    }
+  }
+
+  /* Open, the period picker's click-away mask must clear the sidebar (z-index 106). */
+  .page-menu__content.puzzle-dashboard > .box__top:has(.mselect__toggle:checked) {
+    z-index: 107;
+  }
+
+  main.page-menu[data-ln-ext-nav-active*='/training/dashboard/'] .page-menu__menu {
+    position: sticky;
+    top: 16px;
+  }
 }

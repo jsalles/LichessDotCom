@@ -1,0 +1,27 @@
+/* The board textures (content/packs/textures.ts): one relief per material, from
+ * tools/board-materials. An extension URL can only be written here, so the content script names
+ * a texture by its variable. */
+
+:root {
+  --ln-ext-texture-burl-gloss: url('chrome-extension://__MSG_@@extension_id__/img/boards/burl-gloss.webp');
+  --ln-ext-texture-burl: url('chrome-extension://__MSG_@@extension_id__/img/boards/burl.webp');
+  --ln-ext-texture-vavona: url('chrome-extension://__MSG_@@extension_id__/img/boards/vavona.webp');
+  --ln-ext-texture-cocobolo: url('chrome-extension://__MSG_@@extension_id__/img/boards/cocobolo.webp');
+  --ln-ext-texture-amboyna: url('chrome-extension://__MSG_@@extension_id__/img/boards/amboyna.webp');
+  --ln-ext-texture-olmo: url('chrome-extension://__MSG_@@extension_id__/img/boards/olmo.webp');
+  --ln-ext-texture-padauk: url('chrome-extension://__MSG_@@extension_id__/img/boards/padauk.webp');
+  --ln-ext-texture-palisander: url('chrome-extension://__MSG_@@extension_id__/img/boards/palisander.webp');
+  --ln-ext-texture-pomelle: url('chrome-extension://__MSG_@@extension_id__/img/boards/pomelle.webp');
+  --ln-ext-texture-portoro: url('chrome-extension://__MSG_@@extension_id__/img/boards/portoro.webp');
+  --ln-ext-texture-marble: url('chrome-extension://__MSG_@@extension_id__/img/boards/marble.webp');
+  --ln-ext-texture-terrazzo: url('chrome-extension://__MSG_@@extension_id__/img/boards/terrazzo.webp');
+  --ln-ext-texture-slate: url('chrome-extension://__MSG_@@extension_id__/img/boards/slate.webp');
+  --ln-ext-texture-brushed: url('chrome-extension://__MSG_@@extension_id__/img/boards/brushed.webp');
+  --ln-ext-texture-spun: url('chrome-extension://__MSG_@@extension_id__/img/boards/spun.webp');
+  --ln-ext-texture-zellige: url('chrome-extension://__MSG_@@extension_id__/img/boards/zellige.webp');
+  --ln-ext-texture-felt: url('chrome-extension://__MSG_@@extension_id__/img/boards/felt.webp');
+  --ln-ext-texture-leather: url('chrome-extension://__MSG_@@extension_id__/img/boards/leather.webp');
+  --ln-ext-texture-blueprint: url('chrome-extension://__MSG_@@extension_id__/img/boards/blueprint.webp');
+  --ln-ext-texture-halftone: url('chrome-extension://__MSG_@@extension_id__/img/boards/halftone.webp');
+  --ln-ext-texture-cork: url('chrome-extension://__MSG_@@extension_id__/img/boards/cork.webp');
+}

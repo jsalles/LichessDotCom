@@ -1,9 +1,15 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 // Opening Lichess's pages, and reading what the extension sets on them.
 
 /** A finished game with no server analysis, seen from Black: its review is ours alone. */
-export const FINISHED_GAME = { id: 'tKlG0mrQ', path: '/tKlG0mrQ/black' };
+export const FINISHED_GAME = { id: 'tKlG0mrQ', path: '/game/tKlG0mrQ/black' };
+
+/**
+ * Why a test is skipped while Lichess serves its page Cloudflare's bot check
+ * (a 403 "Just a moment…"), which a headless browser fails, extension or not.
+ */
+export const BOT_CHECKED = 'Lichess puts the page behind a bot check headless browsers fail';
 
 /**
  * Opens a page of lichess.org (relative to the config's baseURL) once it has
@@ -13,7 +19,10 @@ export const FINISHED_GAME = { id: 'tKlG0mrQ', path: '/tKlG0mrQ/black' };
  */
 export async function openLichess(page: Page, path: string): Promise<void> {
   await goToLichess(page, path);
-  await expect(page.locator('html')).toHaveAttribute('data-cdc-assets', /^chrome-extension:\/\//);
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-ln-ext-assets',
+    /^chrome-extension:\/\//,
+  );
 }
 
 // Lichess answers 429 with its "Too many requests" page when one network asks
@@ -36,49 +45,4 @@ export function rootVariable(page: Page, name: string): Promise<string> {
     variable => getComputedStyle(document.documentElement).getPropertyValue(variable).trim(),
     name,
   );
-}
-
-/** A CSS variable as set inline on <html> by the extension, '' when it isn't. */
-export function inlineRootVariable(page: Page, name: string): Promise<string> {
-  return page.evaluate(
-    variable => document.documentElement.style.getPropertyValue(variable).trim(),
-    name,
-  );
-}
-
-/** A computed style property of an element or one of its pseudo-elements. */
-export function computedStyle(
-  locator: Locator,
-  property: string,
-  pseudo?: '::before' | '::after',
-): Promise<string> {
-  return locator.evaluate(
-    (element, { name, pseudoElement }) =>
-      getComputedStyle(element, pseudoElement).getPropertyValue(name),
-    { name: property, pseudoElement: pseudo ?? null },
-  );
-}
-
-/**
- * Reads a value off the page's own objects (`['site', 'sound', 'paths']`), in
- * the page's world. A Map comes back as its entries. Validate the result: it
- * is whatever Lichess holds there.
- */
-export function readPageGlobal(page: Page, path: readonly string[]): Promise<unknown> {
-  return page.evaluate(
-    (keys): unknown => {
-      let value: unknown = window;
-      for (const key of keys) {
-        if (typeof value !== 'object' || value === null) return undefined;
-        value = Reflect.get(value, key);
-      }
-      return value instanceof Map ? Array.from(value.entries()) : value;
-    },
-    [...path],
-  );
-}
-
-/** The page's stored value under `key`, or null. */
-export function storedValue(page: Page, key: string): Promise<string | null> {
-  return page.evaluate(storageKey => localStorage.getItem(storageKey), key);
 }

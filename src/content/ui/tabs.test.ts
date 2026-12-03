@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { queryAll } from '#shared/dom.ts';
 import { fakeLayout, rectAt } from '#shared/testing/layout.ts';
+import { nextFrame } from '#shared/testing/timers.ts';
 import { leavesPage, tabOffset } from './tab-bars.ts';
 import { createTabBars } from './tabs.ts';
 // Where the original put a chat bar's highlight, step by step.
@@ -29,23 +30,18 @@ function readBar(bar: HTMLElement, step: string): Record<string, string | null> 
   const variable = (name: string): string | null => bar.style.getPropertyValue(name) || null;
   return {
     step,
-    tabs: bar.dataset.cdcTabs ?? null,
-    still: bar.dataset.cdcTabsStill ?? null,
-    x: variable('--cdc-tab-x'),
-    y: variable('--cdc-tab-y'),
-    w: variable('--cdc-tab-w'),
-    h: variable('--cdc-tab-h'),
+    tabs: bar.dataset.lnExtTabs ?? null,
+    still: bar.dataset.lnExtTabsStill ?? null,
+    x: variable('--ln-ext-tab-x'),
+    y: variable('--ln-ext-tab-y'),
+    w: variable('--ln-ext-tab-w'),
+    h: variable('--ln-ext-tab-h'),
   };
 }
 
 const elements = (selector: string): HTMLElement[] => queryAll(document, selector, HTMLElement);
 
 /** Lets the observers' callbacks run, then the frame they queue a placement for. */
-async function nextFrame(): Promise<void> {
-  await Promise.resolve();
-  await new Promise(resolve => requestAnimationFrame(resolve));
-}
-
 afterEach(() => {
   document.body.innerHTML = '';
 });
@@ -116,18 +112,19 @@ describe('sliding tabs', () => {
     layOut(signUp, () => ({ top: 0, left: 100, width: 100, height: 40 }));
     const bars = createTabBars();
     bars.sync();
-    expect(bar.style.getPropertyValue('--cdc-tab-x')).toBe('0px');
+    expect(bar.dataset.lnExtTabs).toBe('pill');
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('0px');
     const click = new MouseEvent('click', { bubbles: true, cancelable: true });
     Object.defineProperty(click, 'target', { value: signUp });
     bars.onClick(click);
     await nextFrame();
-    expect(bar.style.getPropertyValue('--cdc-tab-x')).toBe('100px');
-    expect(bar.dataset.cdcTabsStill).toBeUndefined();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('100px');
+    expect(bar.dataset.lnExtTabsStill).toBeUndefined();
     const back = new PageTransitionEvent('pageshow');
     Object.defineProperty(back, 'persisted', { value: true });
     bars.onPageShow(back);
     await nextFrame();
-    expect(bar.style.getPropertyValue('--cdc-tab-x')).toBe('0px');
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('0px');
   });
 
   it('forgets a bar Lichess removed, and starts afresh if it comes back', () => {
@@ -148,8 +145,83 @@ describe('sliding tabs', () => {
     document.body.append(bar);
     bars.sync();
     // A first placement: nothing to slide from.
-    expect(bar.dataset.cdcTabsStill).toBe('');
-    expect(bar.style.getPropertyValue('--cdc-tab-x')).toBe('100px');
+    expect(bar.dataset.lnExtTabsStill).toBe('');
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('100px');
+  });
+
+  it('slides to the tab an opening’s panels mark selected', async () => {
+    document.body.innerHTML =
+      '<main class="opening"><div class="opening__panels"><div class="tab-list" role="tablist">' +
+      '<span class="tab-list__tab" role="tab" aria-selected="true">Games</span>' +
+      '<span class="tab-list__tab" role="tab" aria-selected="false">Moves</span></div></div></main>';
+    const [bar] = elements('.tab-list');
+    const [games, moves] = elements('.tab-list__tab');
+    if (!bar || !games || !moves) throw new Error('no bar');
+    layOut(bar, () => ({ top: 0, left: 0, width: 200, height: 40 }));
+    layOut(games, () => ({ top: 0, left: 0, width: 100, height: 40 }));
+    layOut(moves, () => ({ top: 0, left: 100, width: 100, height: 40 }));
+    createTabBars().sync();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('0px');
+    games.setAttribute('aria-selected', 'false');
+    moves.setAttribute('aria-selected', 'true');
+    await nextFrame();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('100px');
+  });
+
+  it('slides to the option a theme’s setting picks in the user menu', async () => {
+    document.body.innerHTML =
+      '<div id="dasher_app"><div class="ln-ext-src-options">' +
+      '<button class="active">Short</button><button>Wide</button></div></div>';
+    const [bar] = elements('.ln-ext-src-options');
+    const [short, wide] = elements('.ln-ext-src-options > button');
+    if (!bar || !short || !wide) throw new Error('no bar');
+    layOut(bar, () => ({ top: 0, left: 0, width: 160, height: 30 }));
+    layOut(short, () => ({ top: 0, left: 0, width: 80, height: 30 }));
+    layOut(wide, () => ({ top: 0, left: 80, width: 80, height: 30 }));
+    createTabBars().sync();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('0px');
+    short.classList.remove('active');
+    wide.classList.add('active');
+    await nextFrame();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('80px');
+  });
+
+  it('slides to the color the simul form checks', async () => {
+    document.body.innerHTML =
+      '<main class="simul-form"><div class="ln-ext-simul-form__colors" role="radiogroup">' +
+      '<button role="radio" aria-checked="true">White</button>' +
+      '<button role="radio" aria-checked="false">Black</button></div></main>';
+    const [bar] = elements('.ln-ext-simul-form__colors');
+    const [white, black] = elements('.ln-ext-simul-form__colors > button');
+    if (!bar || !white || !black) throw new Error('no bar');
+    layOut(bar, () => ({ top: 0, left: 0, width: 180, height: 40 }));
+    layOut(white, () => ({ top: 0, left: 0, width: 90, height: 40 }));
+    layOut(black, () => ({ top: 0, left: 90, width: 90, height: 40 }));
+    createTabBars().sync();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('0px');
+    white.setAttribute('aria-checked', 'false');
+    black.setAttribute('aria-checked', 'true');
+    await nextFrame();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('90px');
+  });
+
+  it('slides to the choice the practice page picks', async () => {
+    document.body.innerHTML =
+      '<div id="ln-ext-review"><div class="ln-ext-seg" role="group">' +
+      '<button class="ln-ext-seg__opt active">White</button>' +
+      '<button class="ln-ext-seg__opt">Black</button></div></div>';
+    const [bar] = elements('.ln-ext-seg');
+    const [white, black] = elements('.ln-ext-seg__opt');
+    if (!bar || !white || !black) throw new Error('no bar');
+    layOut(bar, () => ({ top: 0, left: 0, width: 180, height: 32 }));
+    layOut(white, () => ({ top: 0, left: 0, width: 90, height: 32 }));
+    layOut(black, () => ({ top: 0, left: 90, width: 90, height: 32 }));
+    createTabBars().sync();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('0px');
+    white.classList.remove('active');
+    black.classList.add('active');
+    await nextFrame();
+    expect(bar.style.getPropertyValue('--ln-ext-tab-x')).toBe('90px');
   });
 });
 

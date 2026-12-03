@@ -1,7 +1,7 @@
 import { z } from 'zod/mini';
 import { ModeSchema } from '#page/review/session.ts';
 
-// What the panel's and the controls' buttons do, named by their `data-cdc`:
+// What the panel's and the controls' buttons do, named by their `data-ln-ext`:
 // a mode to show, or a command on the review.
 
 const CommandSchema = z.enum([
@@ -16,7 +16,56 @@ const CommandSchema = z.enum([
   'line',
   'coach',
   'jump',
+  'moment',
   'learn',
+  'chip',
+  'retry',
+  'hint',
+  'reveal',
+  'graph',
+  'share',
+  'engine',
+  'fold',
+  'unfold',
+  'practice-start',
+  'practice-line',
+  'practice-color',
+  'practice-book',
+  'practice-side',
+  'practice-back',
+  'practice-reveal',
+  'practice-lines',
+  'practice-length',
+  'practice-moves',
+  'practice-level',
+  'practice-goal',
+  'practice-mode-review',
+  'practice-mode-traps',
+  'practice-mode-blitz',
+  'practice-mode-quiz',
+  'practice-mode-games',
+  'practice-mode-repertoire',
+  'practice-home',
+  'practice-next',
+  'practice-adopt',
+  'practice-trap',
+  'practice-drill',
+  'practice-drills',
+  'practice-tab',
+  'practice-tree-toggle',
+  'practice-tree-line',
+  'practice-star',
+  'practice-prune',
+  'practice-study',
+  'practice-chapter',
+  'practice-quiz',
+  'practice-quiz-next',
+  'practice-settings',
+  'practice-sync',
+  'practice-unsync',
+  'practice-again',
+  'practice-computer',
+  'practice-stop',
 ]);
 
 export const PanelActionSchema = z.union([ModeSchema, CommandSchema]);

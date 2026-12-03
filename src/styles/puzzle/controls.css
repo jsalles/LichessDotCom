@@ -1,7 +1,7 @@
 /* ---- Controls --- */
 
 main.puzzle {
-  --cdc-jumps-h: 48px;
+  --ln-ext-jumps-h: 48px;
 }
 
 /* Lichess puts the move buttons in a row under the panel, which made the page scroll.
@@ -11,7 +11,7 @@ main.puzzle {
      Filling the cell keeps the buttons' 10px inset equal to the banner's. */
   main.puzzle .puzzle__tools {
     height: auto !important;
-    padding-bottom: calc(var(--cdc-jumps-h) + 10px) !important;
+    padding-bottom: calc(var(--ln-ext-jumps-h) + 10px) !important;
   }
 
   main.puzzle .puzzle__controls {
@@ -34,56 +34,36 @@ main.puzzle .puzzle__controls .jumps {
 
 main.puzzle .puzzle__controls .jumps .fbt {
   flex: 1 1 0 !important;
-  height: var(--cdc-jumps-h);
+  height: var(--ln-ext-jumps-h);
   border-radius: 8px !important;
-  background: var(--cdc-btn-grey) !important;
-  box-shadow: var(--cdc-btn-grey-shadow);
-  color: #c5c5c4 !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-neutral-12) !important;
   text-shadow: none !important;
 }
 
 main.puzzle .puzzle__controls .jumps .fbt:hover:not(.disabled, [disabled]) {
-  background: var(--cdc-btn-grey-hover) !important;
-  color: #fff !important;
+  background: var(--ln-ext-btn-grey-hover) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 main.puzzle .puzzle__controls .jumps .fbt:is(.disabled, [disabled]) {
-  background: linear-gradient(#2c2b29, #272624) !important;
-  box-shadow: 0 1px 2px #00000033;
-  color: #747372 !important;
+  background: linear-gradient(var(--ln-ext-neutral-3), var(--ln-ext-neutral-3)) !important;
+  box-shadow: 0 1px 2px var(--ln-ext-shade-20);
+  color: var(--ln-ext-neutral-9) !important;
   opacity: 1 !important;
 }
 
 main.puzzle .puzzle__controls .jumps .fbt.glowing {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   box-shadow:
-    var(--cdc-btn-grey-shadow),
-    0 0 0 2px var(--cdc-green);
+    var(--ln-ext-btn-grey-shadow),
+    0 0 0 2px var(--ln-ext-accent);
 }
 
-/* ---- Moves, engine --- */
+/* ---- Eval bar --- */
 
-/* The current move: a soft highlight, not Lichess's flat green block. */
-main.puzzle .tview2 move.active {
-  border-radius: 4px;
-  background: #ffffff24 !important;
-  color: #fff !important;
-  font-weight: 700;
-}
-
-/* Move numbers in the analysis page's grey: Lichess's dimmer one was barely readable. */
-main.puzzle .tview2-column > index {
-  color: var(--cdc-text-dim) !important;
-}
-
-/* The engine line after the puzzle. Horizontal padding only: the row has a fixed height. */
-main.puzzle .ceval {
-  padding-inline: 8px !important;
-  border-bottom: 1px solid #ffffff14;
-  background: none !important;
-}
-
-/* The eval bar is drawn in board/; its width is --cdc-gauge-w from the layout. */
+/* The eval bar is drawn in board/; its width is --ln-ext-gauge-w from the layout. */
 main.puzzle .eval-gauge {
-  margin-left: var(--cdc-gap, 0px);
+  margin-left: var(--ln-ext-gap, 0px);
 }

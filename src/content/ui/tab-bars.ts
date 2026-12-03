@@ -7,7 +7,7 @@ import type { Box } from '#shared/geometry.ts';
 // tabs and the explorer's databases.
 
 /** The highlight's look: a raised pill or an underline. */
-export type TabLook = 'pill' | 'line';
+type TabLook = 'pill' | 'line';
 
 export interface TabBarKind {
   readonly bar: string;
@@ -27,13 +27,41 @@ export const TAB_BARS: readonly TabBarKind[] = [
   kind('.user-show > .angles', '.nm-item', '.active', 'pill'),
   kind('.game-setup .time-control-tabs .tabs-horiz', 'button', '.active', 'pill'),
   kind('.ublog-index .btn-rack', '.btn-rack__btn', '.active', 'pill'),
-  kind('main.forum-topic .markdown-editor .header', '.header-tab', '.active', 'pill'),
+  kind('.form3 .markdown-editor .header', '.header-tab', '.active', 'pill'),
+  kind('main.simul-form .ln-ext-simul-form__colors', 'button', "[aria-checked='true']", 'pill'),
+  kind('.mchat__tabs', '.mchat__tab', '.mchat__tab-active', 'pill'),
+  kind('.ln-ext-panel-tabs__bar', '.ln-ext-panel-tabs__tab', '.active', 'pill'),
   kind('.tabs-horiz:not(.lobby__app > .tabs-horiz)', '*', '.active', 'line'),
-  kind('.mchat__tabs', '.mchat__tab', '.mchat__tab-active', 'line'),
   kind('.analyse__underboard__menu', 'button', '.active', 'line'),
-  kind('.auth .auth-tabs', 'a', '.active', 'line'),
+  kind('.auth .auth-tabs', 'a', '.active', 'pill'),
   kind('.relay-tour__tabs', 'button', '.active', 'pill'),
-  kind('#dasher_app .cdc-src-tabs', 'button', '.active', 'pill'),
+  kind(
+    'main.opening .opening__panels > .tab-list',
+    '.tab-list__tab',
+    "[aria-selected='true']",
+    'pill',
+  ),
+  // The questions' panels, and on a phone the three views Lichess shows one of.
+  kind('main#insight :is(.panel-tabs, .view-tabs)', '.tab', '.active', 'line'),
+  kind('#dasher_app .ln-ext-src-tabs', 'button', '.active', 'pill'),
+  kind('#dasher_app .ln-ext-src-options', 'button', '.active', 'pill'),
+  kind('.ln-ext-looks .ln-ext-src-options', 'button', '.active', 'pill'),
+  kind('.ln-ext-avatar-pick__modes', 'button', '.active', 'pill'),
+  kind('.ln-ext-intro-picker__tabs', 'button', '.active', 'pill'),
+  kind('.ln-ext-home-games__filters', 'button', '.active', 'pill'),
+  kind('#ln-ext-review .ln-ext-graph-views', 'button', '.active', 'pill'),
+  kind('#ln-ext-review-modes .ln-ext-review-modes__tabs', 'button', '.active', 'pill'),
+  // The practice page's choices (page/review/view/openings-kept.ts).
+  kind('#ln-ext-review .ln-ext-seg', 'button', '.active', 'pill'),
+  // Lichess's radio groups (preferences, coordinate trainer): each option a div with its radio.
+  // The game setup's and the patron page's keep a look of their own; the openings' filters
+  // are checkboxes, several picked at once.
+  kind(
+    'group.radio:not(.game-setup group.radio, main.plan group.radio, .opening__config group.radio)',
+    'div',
+    ':has(> input:checked)',
+    'pill',
+  ),
 ];
 
 /** Where a bar's highlight goes: x, y, width, height, in px. */

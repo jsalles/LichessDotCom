@@ -1,0 +1,159 @@
+/* ---- Game setup: the panels --- */
+
+/* Under the tiles (setup-picks.css): the time control's or the side's control, the game mode
+ * over them, and the variant's menu. */
+
+.game-setup
+  .setup-content
+  > .ln-ext-setup:not([data-ln-ext-open='time'])
+  ~ [data-ln-ext-setup-part='time'],
+.game-setup
+  .setup-content
+  > .ln-ext-setup:not([data-ln-ext-open='side'])
+  ~ [data-ln-ext-setup-part='side'] {
+  display: none !important;
+}
+
+.game-setup
+  .setup-content
+  > .ln-ext-setup
+  ~ :is([data-ln-ext-setup-part='time'], [data-ln-ext-setup-part='side']) {
+  padding: 14px;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 14px;
+  background: var(--ln-ext-lift-3);
+  overflow-x: clip;
+}
+
+/* As the panel eases to its new height (content/game-setup/panel-motion.ts). */
+.game-setup .setup-content > .ln-ext-setup ~ [data-ln-ext-setup-part][data-ln-ext-resizing] {
+  box-sizing: border-box;
+  overflow: clip;
+}
+
+/* The tile says what the section is. */
+.game-setup
+  .setup-content
+  > .ln-ext-setup
+  ~ :is([data-ln-ext-setup-part='mode'], [data-ln-ext-setup-part='side'])
+  > .label {
+  display: none !important;
+}
+
+/* The game mode: its two segments, each with its icon. */
+.game-setup .ln-ext-setup ~ [data-ln-ext-setup-part='mode'] group.radio label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-setup .ln-ext-setup ~ [data-ln-ext-setup-part='mode'] group.radio label::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--ln-ext-setup-mode-hue);
+  -webkit-mask: var(--ln-ext-setup-mode-icon) center / contain no-repeat;
+  mask: var(--ln-ext-setup-mode-icon) center / contain no-repeat;
+}
+
+.game-setup .ln-ext-setup ~ [data-ln-ext-setup-part='mode'] label[for='game-mode-casual'] {
+  --ln-ext-setup-mode-hue: var(--ln-ext-cyan);
+  --ln-ext-setup-mode-icon: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/coffee-02.svg');
+}
+
+.game-setup .ln-ext-setup ~ [data-ln-ext-setup-part='mode'] label[for='game-mode-rated'] {
+  --ln-ext-setup-mode-hue: var(--ln-ext-yellow);
+  --ln-ext-setup-mode-icon: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/champion.svg');
+}
+
+/* The variant's menu is anchored to an empty box under the tiles, its gap taken back. */
+.game-setup .setup-content > .ln-ext-setup ~ [data-ln-ext-setup-part='variant'] {
+  height: 0;
+  margin-top: -16px !important;
+}
+
+.game-setup .setup-content > .ln-ext-setup ~ [data-ln-ext-setup-part='variant'] .mselect__label {
+  display: none !important;
+}
+
+/* The clock: its presets first, a row per speed after its glyph, then the sliders. */
+.game-setup .ln-ext-setup ~ .time-control-tabs .tabs-horiz {
+  margin-bottom: 14px !important;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .tabs-horiz button {
+  height: 32px;
+  font-size: 13.5px;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .time-panel {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .time-panel .presets {
+  order: -1;
+  display: grid !important;
+  grid-template-columns: 28px repeat(4, max-content);
+  justify-content: start;
+  align-items: center;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .time-panel .presets .preset-btn {
+  --ln-ext-setup-hue: var(--ln-ext-accent);
+  position: relative;
+  overflow: visible;
+  height: 32px;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn[data-ln-ext-first] {
+  grid-column-start: 2;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn[data-ln-ext-first]::before {
+  content: var(--ln-ext-setup-glyph);
+  position: absolute;
+  top: 2px;
+  inset-inline-end: calc(100% + 6px);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ln-ext-setup-hue) 18%, transparent);
+  color: var(--ln-ext-setup-hue);
+  font-family: lichess;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn.active {
+  background: color-mix(in srgb, var(--ln-ext-setup-hue) 20%, transparent) !important;
+  box-shadow: inset 0 0 0 2px var(--ln-ext-setup-hue);
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn[data-ln-ext-speed$='bullet'] {
+  --ln-ext-setup-hue: var(--ln-ext-mode-bullet-color);
+  --ln-ext-setup-glyph: var(--ln-ext-mode-bullet);
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn[data-ln-ext-speed='blitz'] {
+  --ln-ext-setup-hue: var(--ln-ext-mode-blitz-color);
+  --ln-ext-setup-glyph: var(--ln-ext-mode-blitz);
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn[data-ln-ext-speed='rapid'] {
+  --ln-ext-setup-hue: var(--ln-ext-mode-rapid-color);
+  --ln-ext-setup-glyph: var(--ln-ext-mode-rapid);
+}
+
+.game-setup .ln-ext-setup ~ .time-control-tabs .presets .preset-btn[data-ln-ext-speed='classical'] {
+  --ln-ext-setup-hue: var(--ln-ext-mode-classical-color);
+  --ln-ext-setup-glyph: var(--ln-ext-mode-classical);
+}

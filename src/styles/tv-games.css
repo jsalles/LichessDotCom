@@ -1,0 +1,124 @@
+/* Current games (/games): each mini-game a card, the cards spaced out under a title. Lichess
+ * packs the boards edge to edge. */
+
+main.tv-games .now-playing {
+  gap: 12px;
+  /* Lichess's clip would catch the pinned title; it also kept a scroller's zero min-width,
+   * without which the columns run past the window. */
+  min-width: 0;
+  overflow: visible !important;
+}
+
+/* Lichess gives the page no title: content/pages/menu-page-titles.ts adds the open channel's
+ * name, which starts with the page's sidebar picture and stays put while the games scroll. */
+main.tv-games .now-playing > .ln-ext-menu-page-title {
+  grid-column: 1 / -1;
+  padding: 16px 0 4px;
+}
+
+main.tv-games .now-playing > .ln-ext-menu-page-title > h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: var(--ln-ext-text-strong);
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+main.tv-games .now-playing > .ln-ext-menu-page-title > h1::before {
+  content: '';
+  flex: none;
+  width: 52px;
+  height: 52px;
+  background: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/current-games.webp')
+    center / contain no-repeat;
+}
+
+@media (min-width: 1020px) {
+  /* Widened to cover the shadows of the cards passing under it, within the page's gutter. */
+  main.tv-games .now-playing > .ln-ext-menu-page-title {
+    container-type: scroll-state;
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    margin-inline: -8px;
+    padding-inline: 8px;
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
+  }
+
+  main.tv-games .now-playing > .ln-ext-menu-page-title::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 14px;
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
+    opacity: 0;
+    transition: opacity 0.2s !important;
+    pointer-events: none;
+  }
+
+  @container scroll-state(stuck: top) {
+    main.tv-games .now-playing > .ln-ext-menu-page-title::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* Isolated: chessground's z-indexes would paint the pieces over the pinned title. */
+main.tv-games .now-playing .mini-game {
+  isolation: isolate;
+  padding: 8px !important;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 12px;
+  background: var(--ln-ext-bg-panel);
+  transition: background-color 0.15s !important;
+}
+
+main.tv-games .now-playing .mini-game:hover {
+  background: var(--ln-ext-card-hover);
+}
+
+main.tv-games .now-playing .mini-game__player {
+  padding: 4px 2px !important;
+}
+
+/* Below 1020px the list runs to the screen's edges. */
+@media (max-width: 1019.98px) {
+  main.tv-games .now-playing {
+    padding: 12px !important;
+  }
+}
+
+/* Two by two on a phone, as Lichess has them: its column minimum leaves no room for a gap. */
+@media (max-width: 559.98px) {
+  main.tv-games .now-playing {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  main.tv-games .now-playing .mini-game {
+    padding: 6px !important;
+  }
+
+  /* No room for the ratings beside the clocks: the names take it, cut short with an
+   * ellipsis rather than under the clock. */
+  main.tv-games .now-playing .mini-game__user {
+    display: block !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  main.tv-games .now-playing .mini-game__user .utitle {
+    display: inline !important;
+  }
+
+  main.tv-games .now-playing .mini-game__user .rating {
+    display: none !important;
+  }
+}

@@ -15,7 +15,7 @@ export interface FakeNode {
   children: FakeNode[];
 }
 
-export interface FakePosition {
+interface FakePosition {
   readonly ply: number;
   readonly fen: string;
   readonly uci?: string | undefined;
@@ -44,6 +44,8 @@ export interface FakeController {
   nodeList: FakeNode[];
   mainline: FakeNode[];
   onMainline: boolean;
+  /** The game's own moves, none on the free board. */
+  gamePath: string | undefined;
   synthetic: boolean;
   orientation: 'white' | 'black';
   practice: unknown;
@@ -53,6 +55,8 @@ export interface FakeController {
   treeVersion: number;
   drawnVersion: number;
   jumpToMain: (ply: number) => void;
+  /** What Lichess's arrow keys call, and the review hooks (page/lichess/jumps.ts). */
+  jump: (path: string) => void;
   userJump: (path: string) => void;
   playUci: (uci: string) => void;
   redraw: () => void;
@@ -104,13 +108,18 @@ function findFen(node: FakeNode, fen: string): FakeNode | undefined {
   return undefined;
 }
 
-/** The FEN `moves` (in the engine's notation) reach from the tree's position `fen`, for the fake engine. */
+/**
+ * The FEN `moves` (in the engine's notation) reach from the tree's position
+ * `fen`, for the fake engine. A position sent alone needs no tree: the
+ * threats' searches send positions of the game with the turn passed.
+ */
 export function fenAfter(root: FakeNode, fen: string, moves: readonly string[]): string {
   let node = findFen(root, fen);
+  if (!node && moves.length === 0) return fen;
   for (const uci of moves)
     // Chess960 keeps Lichess's king-takes-rook castling: either notation matches.
     node = node?.children.find(
-      child => child.uci === uci || normalizeUci(child.uci, false) === uci,
+      child => child.uci === uci || normalizeUci(child.uci, node?.fen ?? '', false) === uci,
     );
   if (!node) throw new Error(`No such line in the fake tree: ${fen} moves ${moves.join(' ')}`);
   return node.fen;
@@ -121,6 +130,9 @@ function mainlineOf(root: FakeNode): FakeNode[] {
   for (let node = root.children[0]; node; node = node.children[0]) line.push(node);
   return line;
 }
+
+// The root's id is empty: a path is its nodes' ids.
+const pathOf = (nodes: readonly FakeNode[]): string => nodes.map(node => node.id).join('');
 
 const lastOf = (list: readonly FakeNode[], fallback: FakeNode): FakeNode => list.at(-1) ?? fallback;
 
@@ -166,6 +178,7 @@ export function fakeController(options: FakeOptions): FakeController {
     nodeList: [root],
     mainline: mainlineOf(root),
     onMainline: true,
+    gamePath: options.synthetic ? undefined : pathOf(mainlineOf(root)),
     synthetic: options.synthetic ?? false,
     orientation: 'white',
     practice: undefined,
@@ -173,6 +186,7 @@ export function fakeController(options: FakeOptions): FakeController {
     menuOpen: false,
     treeVersion: 0,
     drawnVersion: -1,
+    jump: path => jumpTo(ctrl, path),
     userJump: path => jumpTo(ctrl, path),
     jumpToMain: ply => {
       const path = ctrl.mainline

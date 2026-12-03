@@ -1,25 +1,29 @@
 /* ---- Static pages --- */
 
-/* About, FAQ, terms, variants, streamers, videos, current games…: Lichess's plain pages,
- * fixed only where they break the layout or clash with our look. */
+/* About, FAQ, the updates, terms, variants, streamers, videos…: Lichess's
+ * plain pages, fixed only where they break the layout or clash with our look. */
 
 /* Side menus and titles stay put while the content scrolls (desktop only: below, Lichess's
  * top bar would cover them). Boxes use `clip`, as `hidden` would catch the sticky title. */
 @media (min-width: 1020px) {
   main.page-menu
-    > .subnav:is([data-cdc-nav~='about'], [data-cdc-nav~='variants'], [data-cdc-nav~='streamers']),
-  main.page-menu:is(.video, .tv-games) > .page-menu__menu {
+    > .subnav:is(
+      [data-ln-ext-nav~='about'],
+      [data-ln-ext-nav~='variants'],
+      [data-ln-ext-nav~='streamers']
+    ),
+  main.page-menu.video > .page-menu__menu {
     position: sticky;
     top: 16px;
     align-self: start;
-    max-height: calc(100dvh - 32px);
+    max-height: calc(var(--ln-ext-main-h, 100dvh) - 32px);
     overflow-y: auto;
     scrollbar-width: thin;
   }
 
   /* `overflow: clip` loses a scroller's zero min-width: set it back so the box can shrink. */
   main.page-menu > .page-menu__content:is(.page.box-pad, .variants, .streamer-list),
-  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad,
+  main.page-menu > .page-menu__content > :is(.faq, .lag, .daily-feed).box-pad,
   main.page-menu.video > .page-menu__content.box {
     min-width: 0;
     overflow: clip !important;
@@ -31,16 +35,19 @@
   main.page-menu.video > .page-menu__content.box > .box__top,
   /* ...these sit in their card's padding: pulled out to its edges, same 4vh. */
   main.page-menu > .page-menu__content.page.box-pad > .box__top,
-  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top {
+  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top,
+  main.page-menu > .page-menu__content > .daily-feed.box-pad > .box__top {
     container-type: scroll-state;
     position: sticky;
     z-index: 2;
     top: 0;
-    background: var(--cdc-bg-panel);
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
   }
 
   main.page-menu > .page-menu__content.page.box-pad > .box__top,
-  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top {
+  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top,
+  main.page-menu > .page-menu__content > .daily-feed.box-pad > .box__top {
     margin: -4vh calc(-1 * var(---box-padding)) 0 !important;
     padding: 4vh var(---box-padding) !important;
   }
@@ -49,13 +56,14 @@
   main.page-menu > .page-menu__content:is(.variants, .page.box-pad) > .box__top::after,
   main.page-menu > .page-menu__content.streamer-list > .box__top::after,
   main.page-menu.video > .page-menu__content.box > .box__top::after,
-  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top::after {
+  main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top::after,
+  main.page-menu > .page-menu__content > .daily-feed.box-pad > .box__top::after {
     content: '';
     position: absolute;
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-panel), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;
@@ -65,9 +73,49 @@
     main.page-menu > .page-menu__content:is(.variants, .page.box-pad) > .box__top::after,
     main.page-menu > .page-menu__content.streamer-list > .box__top::after,
     main.page-menu.video > .page-menu__content.box > .box__top::after,
-    main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top::after {
+    main.page-menu > .page-menu__content > :is(.faq, .lag).box-pad > h1.box__top::after,
+    main.page-menu > .page-menu__content > .daily-feed.box-pad > .box__top::after {
       opacity: 1;
     }
+  }
+
+  /* Source code and Webmasters are a stack of boxes, the title in the first: that box lets it
+   * out (`display: contents`), so it stays put over them all. */
+  main.page-menu > .page-menu__content.page > section.box:first-child {
+    display: contents;
+  }
+
+  main.page-menu > .page-menu__content.page > section.box:first-child > h1.box__top {
+    container-type: scroll-state;
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    margin: 0 !important;
+    padding: 16px 0 !important;
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
+  }
+
+  main.page-menu > .page-menu__content.page > section.box:first-child > h1.box__top::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 14px;
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
+    opacity: 0;
+    transition: opacity 0.2s !important;
+    pointer-events: none;
+  }
+
+  @container scroll-state(stuck: top) {
+    main.page-menu > .page-menu__content.page > section.box:first-child > h1.box__top::after {
+      opacity: 1;
+    }
+  }
+
+  main.page-menu > .page-menu__content.page > section.box:first-child > :not(h1) {
+    margin-bottom: var(---block-gap, 16px);
   }
 
   /* Anchor links (#tldr, a FAQ question) land below the title, not under it. */
@@ -77,21 +125,53 @@
   }
 }
 
+/* Titles' icons: the videos' as in the sidebar's Videos entry; the variants' overview has
+ * none to borrow, so a die's Hugeicon on a tile. */
+main.page-menu.video > .page-menu__content > .box__top > h1,
+main.page-menu > .page-menu__content.variants > h1.box__top {
+  display: flex;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 12px;
+}
+
+main.page-menu.video > .page-menu__content > .box__top > h1::before,
+main.page-menu > .page-menu__content.variants > h1.box__top::before {
+  content: '';
+  flex: none;
+  width: 38px;
+  height: 38px;
+  background: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/video-library.webp')
+    center / contain no-repeat;
+}
+
+main.page-menu > .page-menu__content.variants > h1.box__top::before {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  /* The glyph at full strength over the tile at a quarter, as menu-titles.css draws them. */
+  background: var(--ln-ext-purple);
+  mask:
+    url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/dice.svg') center / 30px 30px
+      no-repeat,
+    linear-gradient(#0000003d, #0000003d);
+}
+
 /* Lichess rules each section off in its gold: a quiet line instead. */
 .page .body h2,
 .cms-preview h2 {
-  border-bottom-color: var(--cdc-border) !important;
+  border-bottom-color: var(--ln-ext-border) !important;
 }
 
 /* Variants: bold headings instead of thin spaced-out capitals, and a grey hover
  * instead of Lichess's green tint on the whole row. */
 .page-menu__content.variants .variant:hover {
-  background: #ffffff0a !important;
+  background: var(--ln-ext-lift-4) !important;
 }
 
 .page-menu__content.variants .variant h2 {
-  color: #fff;
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-strong);
+  font-family: var(--ln-ext-font) !important;
   font-size: 20px !important;
   font-weight: 800 !important;
   letter-spacing: normal !important;
@@ -100,47 +180,20 @@
 
 .page-menu__content.variants .variant h3 {
   margin-top: 2px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 14px;
   font-style: normal !important;
   font-weight: 600 !important;
 }
 
 .page-menu__content.variant .headline {
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-style: normal !important;
   font-weight: 600 !important;
 }
 
-/* Streamers: Lichess sizes the name from the window's width, so on a narrow desktop it ran
- * out of the card. A smaller name there, and a grey hover. */
-.streamer-list .streamer .overview {
-  min-width: 0;
-}
-
-.streamer-list .streamer h1 {
-  overflow-wrap: anywhere;
-}
-
-.streamer-list .streamer:hover {
-  background: #ffffff0a !important;
-}
-
-@media (min-width: 1020px) and (max-width: 1259.98px) {
-  .streamer-list .streamer h1 {
-    font-size: 26px !important;
-  }
-}
-
-/* The LIVE ribbon hangs over the text's top-right corner: the name stops short of it.
- * Its folds take our green's shade, not Lichess's blue. */
-@media (min-width: 1020px) {
-  .streamer-list .streamer:has(> .live-ribbon) .streamer-title h1 {
-    margin-right: 70px !important;
-  }
-}
-
-.streamer-list .live-ribbon::before,
-.streamer-list .live-ribbon::after {
-  border-color: transparent transparent var(--cdc-green-shadow) var(--cdc-green-shadow) !important;
+/* Contact: the open question is the URL's anchor (#help-root first), shown alone where the
+ * first was. The browser scrolled to it, the title out of view: it stays where it is. */
+main.page-menu .nav-tree .node {
+  scroll-margin-top: 100dvh;
 }

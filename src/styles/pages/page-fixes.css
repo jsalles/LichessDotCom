@@ -1,29 +1,13 @@
 /* ---- Leaderboards --- */
 
 .community__leaders .leaderboards h2 {
-  background: var(--cdc-bg-panel-dark) !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
   font-weight: 800 !important;
   letter-spacing: 0 !important;
 }
 
 .community__leaders .leaderboards .user-top {
-  border-color: var(--cdc-border) !important;
-}
-
-/* ---- Sign in --- */
-
-.auth .auth-tabs a {
-  color: var(--cdc-text-dim) !important;
-  font-weight: 700 !important;
-}
-
-.auth .auth-tabs a.active {
-  color: #fff !important;
-  border-bottom-color: #fff !important;
-}
-
-.auth .auth-tabs[data-cdc-tabs] a.active {
-  border-bottom-color: transparent !important;
+  border-color: var(--ln-ext-border) !important;
 }
 
 /* ---- Puzzle modes --- */
@@ -34,69 +18,72 @@
   font-weight: 700;
 }
 
-/* Coordinate trainer: its board capped as storm.css caps Storm's, or the explanation and
- * Start button ran past the window. The ranks get a gutter only when shown. */
-@media (min-width: 1020px) {
-  main#trainer > .trainer {
-    --cdc-coords-l: 0px;
-  }
-
-  main#trainer > .trainer:has(coords.ranks) {
-    --cdc-coords-l: calc(0.6 * var(--cdc-coords-size, 13px) + 10px);
-  }
-}
-
-@media (min-width: 1020px) and (max-width: 1259.29px) {
-  main#trainer > .trainer {
-    grid-template-columns:
-      min(
-        var(---col2-uniboard-width),
-        calc(
-          100vw - var(--cdc-sidebar-w, 0px) - 2 * var(---main-margin, 0px) - var(--cdc-coords-l) -
-            275px
-        )
-      )
-      var(---block-gap)
-      minmax(240px, 400px) !important;
-    margin-left: var(--cdc-coords-l);
-  }
-}
-
-@media (min-width: 1259.3px) {
-  main#trainer > .trainer {
-    grid-template-columns:
-      minmax(var(---col3-uniboard-side-min, 250px), 350px)
-      calc(var(---block-gap) + var(--cdc-coords-l))
-      min(
-        var(---col3-uniboard-width),
-        calc(
-          100vw - var(--cdc-sidebar-w, 0px) - 2 * var(---main-margin, 0px) - var(--cdc-coords-l) -
-            540px
-        )
-      )
-      var(---block-gap)
-      minmax(240px, 400px) !important;
-  }
-}
-
 /* A private race's invite link: the field shrinks rather than push its copy button out. */
 .racer .copy-me__target {
   min-width: 0;
 }
 
-/* ---- Board editor --- */
+/* ---- Game search --- */
 
-/* The action buttons were stacked flush, each shadow over the next: space them out. */
-.board-editor__tools .actions {
-  gap: 10px;
+/* On a phone each label sits over its fields, which take the whole row: beside them, the
+ * fields had a third of it. */
+@media (max-width: 559.98px) {
+  main.search .search__form :is(table, tbody) {
+    display: block;
+    width: 100%;
+  }
+
+  main.search .search__form tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  main.search .search__form tr > :is(th, td) {
+    display: block;
+    width: auto !important;
+    padding: 0 !important;
+    text-align: start !important;
+  }
+
+  main.search .search__form td.two-columns {
+    display: flex;
+    gap: 8px;
+  }
+
+  main.search .search__form td.two-columns > * {
+    flex: 1;
+    min-width: 0;
+  }
 }
 
-.board-editor__tools .actions form .button {
-  width: 100%;
-}
+/* ---- Account sessions --- */
 
-.board-editor__tools .castling label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* Lichess hides each session's device icon on a phone: smaller, it fits beside the details. */
+@media (max-width: 799.98px) {
+  main.account .slist {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  main.account .slist td:last-child {
+    width: 60px;
+    padding-inline: 4px 12px !important;
+  }
+
+  main.account .slist td.info {
+    overflow-wrap: anywhere;
+  }
+
+  main.account .slist td.icon {
+    display: table-cell !important;
+    width: 36px;
+    padding-inline: 12px 4px !important;
+    vertical-align: top;
+  }
+
+  main.account .slist td.icon > span {
+    font-size: 28px !important;
+  }
 }

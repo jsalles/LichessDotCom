@@ -1,26 +1,30 @@
-# Each push to main runs the CI, zips the extension (for Chrome, the Chrome
-# Web Store and Firefox) and publishes the zips as a GitHub release. The
+# Started by hand on main (`gh workflow run release.yml --ref main`, or `/ci`
+# in Claude Code), it runs the CI, zips the extension (for
+# Chrome, the Chrome Web Store and Firefox) and publishes the zips as a GitHub
+# release. A push alone runs nothing, to spare the Actions minutes. The
 # manifest keeps only `<major>.<minor>`: the version adds the number of
-# commits since that last changed, so each push gets a new, higher one and
+# commits since that last changed, so each release gets a new, higher one and
 # nobody changes it by hand.
 #
 # A `store-<version>` tag on a commit of main (`store-0.1.295`: the version
-# this commit gets) packages that commit the same way and sends it, for
-# review, to both stores: the store zip to the Chrome Web Store, the Firefox
-# zip and its sources to Firefox Add-ons (AMO). Each store has its own job:
-# one failing doesn't hold the other.
+# this commit gets) packages that commit the same way, makes its release too,
+# and sends it, for review, to both stores: the store zip to the Chrome Web
+# Store, the Firefox zip and its sources to Firefox Add-ons (AMO). The release
+# and each store have their own job: one failing doesn't hold the others.
+# `/ci-publish` in Claude Code pushes the tag. The Chrome Web Store reviews one
+# version at a time: a version still in review there is cancelled, and this one
+# takes its place.
 name: Release
 
 on:
   push:
-    branches: [main]
     tags: ['store-*']
   workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  # A tag gets its own group: a push to main would otherwise cancel it while
+  # A tag gets its own group: a release of main would otherwise cancel it while
   # it waits.
   group: ${{ github.ref_type == 'tag' && github.ref || 'release' }}
   cancel-in-progress: false
@@ -46,9 +50,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # The version counts the commits on main, so it only means something there.
+      # The version counts the commits on main, so it only means something
+      # there: a release started from another branch stops here.
       - name: On main
-        if: github.ref_type == 'tag'
         run: |
           if ! git merge-base --is-ancestor HEAD origin/main; then
             echo "::error::$GITHUB_REF_NAME is not on main: push the commit to main first."
@@ -69,10 +73,9 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-  # A tag only goes to the stores: the push to main makes the release.
+  # Every version sent to the stores has its release, so a run of a tag makes it too.
   release:
     needs: version
-    if: github.ref_type != 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -93,11 +96,11 @@ jobs:
             exit 0
           fi
           gh release create "v$VERSION" \
-            "LichessDotCom-v$VERSION.zip" \
-            "LichessDotCom-v$VERSION-store.zip" \
-            "LichessDotCom-v$VERSION-firefox.zip" \
+            "LichessNeo-v$VERSION.zip" \
+            "LichessNeo-v$VERSION-store.zip" \
+            "LichessNeo-v$VERSION-firefox.zip" \
             --target "$GITHUB_SHA" \
-            --title "LichessDotCom $VERSION" \
+            --title "Lichess Neo $VERSION" \
             --generate-notes
 
   store:
@@ -122,7 +125,7 @@ jobs:
           CWS_SERVICE_ACCOUNT: ${{ secrets.CWS_SERVICE_ACCOUNT }}
           CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           VERSION: ${{ needs.version.outputs.version }}
-        run: node scripts/store/publish-chrome.ts "dist/LichessDotCom-v$VERSION-store.zip" "$VERSION"
+        run: node scripts/store/publish-chrome.ts "dist/LichessNeo-v$VERSION-store.zip" "$VERSION"
 
   amo:
     needs: version
@@ -154,11 +157,11 @@ jobs:
             exit 1
           fi
           mkdir firefox
-          unzip -q "LichessDotCom-v$VERSION-firefox.zip" -d firefox
+          unzip -q "LichessNeo-v$VERSION-firefox.zip" -d firefox
           npx --yes web-ext@10 sign \
             --source-dir firefox \
             --channel listed \
             --api-key "$AMO_JWT_ISSUER" \
             --api-secret "$AMO_JWT_SECRET" \
             --approval-timeout 0 \
-            --upload-source-code "LichessDotCom-v$VERSION-source.zip"
+            --upload-source-code "LichessNeo-v$VERSION-source.zip"

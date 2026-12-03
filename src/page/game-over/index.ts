@@ -1,29 +1,32 @@
-import { pickCoach } from '#shared/coach.ts';
+import { DEV_BUILD } from '#shared/build-mode.ts';
+import { speakingCoach } from '#shared/coach.ts';
 import { isParsing, queryOne } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
+import { gameIdFrom } from '#shared/game-path.ts';
 import { readPageInitData } from '#shared/page-init-data.ts';
 import { playedGame, type PlayedGame } from '#shared/round-init.ts';
 import type { Stockfish } from '#page/review/engine/stockfish.ts';
 import { bootEngine } from '#page/review/engine-pool.ts';
 import { fetchExport } from '#page/review/game/export.ts';
+import { afterBoardWave } from './after-wave.ts';
 import { opponentName } from './board.ts';
-import { fetchFinishedGame, type FinishedGame } from './game-data.ts';
-import { readOutcome } from './outcome.ts';
+import { fetchFinishedGame, type FinishedGame, roundFinishedGame } from './game-data.ts';
+import { playEndAnimation, shownResult } from './end-animation.ts';
+import { finalMate } from './mate.ts';
+import { type Outcome, readOutcome } from './outcome.ts';
 import { precomputeReview, worthReviewing } from './precompute.ts';
+import { startPreview } from './preview.ts';
 import { type PlayerSummary, quickReview, quickSearch, summarize } from './quick-review.ts';
 import { gameOverTexts } from './texts.ts';
 import { mountGameOver } from './view.ts';
 
-// The end of a game the player watches end: the kings' badges, confetti for
-// the winner, and a card where the coach counts the player's best moves and
-// errors before sending them to Game Review, whose analysis then runs here,
-// so the review is ready when opened, and its figures replace the count's.
-// Only for a game that ends while the page is open: a finished game's page
-// opens on its review instead.
-
-const WATCH_MS = 250;
-// Our layout's: below, the board isn't in the grid the game over is placed in.
-const DESKTOP = '(min-width: 1020px)';
+// The end of a game the player watches end: the kings' badges, the end's
+// animation the settings pick (confetti or the board's wave, after the results they pick), and
+// a card in the right-hand panel where the coach counts the player's best
+// moves and errors before sending them to Game Review, whose
+// analysis then runs here, so the review is ready when opened, and its
+// figures replace the count's. A player's game opened once over gets it too,
+// without the animation, and at once. A dev build can show it at will (preview.ts).
 
 async function bookPly(gameId: string, positions: number): Promise<number> {
   try {
@@ -46,7 +49,7 @@ async function quickLook(game: PlayedGame, finished: FinishedGame): Promise<Quic
   let engine: Stockfish | null = null;
   try {
     const [booted, book] = await Promise.all([
-      bootEngine(chess960),
+      afterBoardWave().then(() => bootEngine(chess960)),
       bookPly(game.gameId, positions.length),
     ]);
     engine = booted;
@@ -60,7 +63,7 @@ async function quickLook(game: PlayedGame, finished: FinishedGame): Promise<Quic
     });
     return { summary, engine: booted };
   } catch (error) {
-    console.warn('[LichessDotCom] game over analysis', error);
+    console.warn('[LichessNeo] game over analysis', error);
     engine?.quit();
     return null;
   }
@@ -70,26 +73,47 @@ async function quickLook(game: PlayedGame, finished: FinishedGame): Promise<Quic
 const showsOver = (main: HTMLElement, gameId: string): boolean =>
   main.isConnected &&
   main.querySelector('.result-wrap') !== null &&
-  location.pathname.startsWith(`/${gameId}`);
+  gameIdFrom(location.pathname) === gameId;
 
-export async function onGameEnd(game: PlayedGame, main: HTMLElement): Promise<void> {
-  const outcomeOf = (finished: FinishedGame): ReturnType<typeof readOutcome> =>
+interface Ended {
+  readonly finished: FinishedGame;
+  readonly outcome: Outcome;
+}
+
+/**
+ * The game as it ended, for its player. A game opened once over brings all of
+ * it in the page's own data (`opened`), so the card comes in at once; one that
+ * ends as it's watched waits for its finished page.
+ */
+async function endOf(game: PlayedGame, opened: FinishedGame | null): Promise<Ended | null> {
+  const outcomeOf = (finished: FinishedGame): Outcome | null =>
     readOutcome({
       status: finished.game.status.name,
       winner: finished.game.winner,
       player: game.color,
     });
-  const finished = await fetchFinishedGame(game.gameId, data => outcomeOf(data) !== null);
+  const isOver = (data: FinishedGame): boolean => outcomeOf(data) !== null;
+  const finished = opened && isOver(opened) ? opened : await fetchFinishedGame(game.gameId, isOver);
   const outcome = finished && outcomeOf(finished);
-  if (!finished || !outcome || !main.isConnected) return;
+  return finished && outcome ? { finished, outcome } : null;
+}
+
+export async function onGameEnd(
+  game: PlayedGame,
+  main: HTMLElement,
+  opened: FinishedGame | null = null,
+): Promise<void> {
+  const ended = await endOf(game, opened);
+  if (!ended || !main.isConnected) return;
+  const { finished, outcome } = ended;
   const texts = gameOverTexts();
   const view = mountGameOver({
     main,
     outcome,
     texts,
-    coachId: pickCoach(),
+    coachId: speakingCoach(),
     opponent: opponentName(main, game.color, texts.anonymous),
-    reviewHref: `/${game.gameId}/${game.color}`,
+    mate: outcome.reason === 'mate' ? finalMate(finished) : null,
   });
   const positions = finished.treeParts;
   if (!worthReviewing(finished.game.variant.key, positions.length)) {
@@ -141,25 +165,39 @@ async function reviewSummary(
   return summarize({ positions, records, color: game.color, bookPly: book, chess960 });
 }
 
-/** Waits for the game's result to show, then plays its end once. */
-function watchEnd(game: PlayedGame): void {
-  const timer = setInterval(() => {
-    const main = queryOne(document, 'main.round', HTMLElement);
-    if (!main?.querySelector('.result-wrap')) return;
-    clearInterval(timer);
-    if (window.matchMedia(DESKTOP).matches) void onGameEnd(game, main);
-  }, WATCH_MS);
+/** Plays the game's end once its result shows; false while it doesn't. */
+function endIfShown(game: PlayedGame, opened: FinishedGame | null): boolean {
+  const main = queryOne(document, 'main.round', HTMLElement);
+  if (!main?.querySelector('.result-wrap')) return false;
+  // Watched as it ended, its animation plays off the score at once, before the finished game comes.
+  const result = opened ? null : shownResult(main, game.color);
+  if (result) playEndAnimation({ main, result });
+  void onGameEnd(game, main, opened);
+  return true;
+}
+
+/**
+ * Waits for the game's result to show, then plays its end once, in the frame
+ * Lichess draws it: a game opened once over gets its card with the buttons,
+ * one watched as it ends its animation with the mating move.
+ */
+function watchEnd(game: PlayedGame, opened: FinishedGame | null): void {
+  const observer = new MutationObserver(() => {
+    if (endIfShown(game, opened)) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
 }
 
 export const gameOver: Feature = {
   name: 'game over',
   start: () => {
+    if (DEV_BUILD) startPreview();
     // Lichess removes its init data once read: only a script running while
     // the page parses sees it.
     if (!isParsing()) return;
     readPageInitData(text => {
       const game = playedGame(text);
-      if (game) watchEnd(game);
+      if (game) watchEnd(game, game.live ? null : roundFinishedGame(text));
     });
   },
 };

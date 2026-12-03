@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   applyOptions,
+  centerInScroller,
   closestTo,
   createCustomElement,
   createElement,
@@ -46,12 +47,12 @@ describe('lookups', () => {
 describe('createElement', () => {
   it('sets the class, the id, the text, then the attributes', () => {
     const link = createElement('a', {
-      className: 'cdc-x',
-      id: 'cdc-y',
+      className: 'ln-ext-x',
+      id: 'ln-ext-y',
       text: '<b>',
       attrs: { href: '/z' },
     });
-    expect(link.outerHTML).toBe('<a class="cdc-x" id="cdc-y" href="/z">&lt;b&gt;</a>');
+    expect(link.outerHTML).toBe('<a class="ln-ext-x" id="ln-ext-y" href="/z">&lt;b&gt;</a>');
   });
 
   it('builds a tag of the type it names', () => {
@@ -62,10 +63,10 @@ describe('createElement', () => {
 
 describe('createCustomElement', () => {
   it('builds a tag lib.dom doesn’t know, with the same options', () => {
-    const rating = createCustomElement('rating', { className: 'cdc-x', text: '1500' });
+    const rating = createCustomElement('rating', { className: 'ln-ext-x', text: '1500' });
     expect(rating).toBeInstanceOf(HTMLElement);
     expect(rating.tagName).toBe('RATING');
-    expect(rating.outerHTML).toBe('<rating class="cdc-x">1500</rating>');
+    expect(rating.outerHTML).toBe('<rating class="ln-ext-x">1500</rating>');
     const piece = createCustomElement('piece', { attrs: { 'data-x': '1' } });
     expect(piece.outerHTML).toBe('<piece data-x="1"></piece>');
   });
@@ -82,10 +83,10 @@ describe('applyOptions', () => {
 describe('setData', () => {
   it('writes only a change, and removes for null', () => {
     const element = createElement('div');
-    expect(writesOf(element, () => setData(element, 'cdcX', 'a'))).toBe(1);
-    expect(writesOf(element, () => setData(element, 'cdcX', 'a'))).toBe(0);
-    expect(writesOf(element, () => setData(element, 'cdcX', null))).toBe(1);
-    expect(writesOf(element, () => setData(element, 'cdcX', null))).toBe(0);
+    expect(writesOf(element, () => setData(element, 'lnExtX', 'a'))).toBe(1);
+    expect(writesOf(element, () => setData(element, 'lnExtX', 'a'))).toBe(0);
+    expect(writesOf(element, () => setData(element, 'lnExtX', null))).toBe(1);
+    expect(writesOf(element, () => setData(element, 'lnExtX', null))).toBe(0);
     expect(element.outerHTML).toBe('<div></div>');
   });
 });
@@ -93,24 +94,55 @@ describe('setData', () => {
 describe('setDataText', () => {
   it('reads a missing attribute as empty: an empty value clears, but doesn’t add', () => {
     const element = createElement('div');
-    expect(writesOf(element, () => setDataText(element, 'cdcFlag', ''))).toBe(0);
-    setDataText(element, 'cdcFlag', '🇫🇷');
-    expect(element.dataset.cdcFlag).toBe('🇫🇷');
-    setDataText(element, 'cdcFlag', '');
-    expect(element.outerHTML).toBe('<div data-cdc-flag=""></div>');
+    expect(writesOf(element, () => setDataText(element, 'lnExtFlag', ''))).toBe(0);
+    setDataText(element, 'lnExtFlag', 'FR');
+    expect(element.dataset.lnExtFlag).toBe('FR');
+    setDataText(element, 'lnExtFlag', '');
+    expect(element.outerHTML).toBe('<div data-ln-ext-flag=""></div>');
   });
 });
 
 describe('setStyleProperty', () => {
   it('writes only a change, on HTML and SVG elements alike', () => {
     for (const element of [createElement('div'), createSvgElement('path')]) {
-      expect(writesOf(element, () => setStyleProperty(element, '--cdc-x', '1px'))).toBe(1);
-      expect(writesOf(element, () => setStyleProperty(element, '--cdc-x', '1px'))).toBe(0);
-      expect(element.style.getPropertyValue('--cdc-x')).toBe('1px');
-      setStyleProperty(element, '--cdc-x', null);
-      expect(writesOf(element, () => setStyleProperty(element, '--cdc-x', null))).toBe(0);
-      expect(element.style.getPropertyValue('--cdc-x')).toBe('');
+      expect(writesOf(element, () => setStyleProperty(element, '--ln-ext-x', '1px'))).toBe(1);
+      expect(writesOf(element, () => setStyleProperty(element, '--ln-ext-x', '1px'))).toBe(0);
+      expect(element.style.getPropertyValue('--ln-ext-x')).toBe('1px');
+      setStyleProperty(element, '--ln-ext-x', null);
+      expect(writesOf(element, () => setStyleProperty(element, '--ln-ext-x', null))).toBe(0);
+      expect(element.style.getPropertyValue('--ln-ext-x')).toBe('');
     }
+  });
+});
+
+describe('centerInScroller', () => {
+  interface Box {
+    readonly top: number;
+    readonly height: number;
+    readonly content: number;
+  }
+
+  /** A box `height` px tall from `top`, holding `content` px. */
+  function box(element: HTMLElement, { top, height, content }: Box): void {
+    Object.defineProperty(element, 'clientHeight', { value: height });
+    Object.defineProperty(element, 'scrollHeight', { value: content });
+    element.getBoundingClientRect = () => new DOMRect(0, top - element.scrollTop, 100, height);
+  }
+
+  it('scrolls the list only, not the page held still around it', () => {
+    document.body.innerHTML =
+      '<div id="page" style="overflow: hidden"><div id="list" style="overflow-y: auto"><i></i></div></div>';
+    const [page, list, move] = ['#page', '#list', 'i'].map(selector =>
+      queryOne(document, selector, HTMLElement),
+    );
+    if (!page || !list || !move) throw new Error('no page');
+    box(page, { top: 0, height: 800, content: 816 });
+    box(list, { top: 100, height: 400, content: 2000 });
+    // 1000px down the list: its middle once the list has scrolled 820px.
+    move.getBoundingClientRect = () => new DOMRect(0, 1100 - list.scrollTop, 100, 40);
+    centerInScroller(move);
+    expect(list.scrollTop).toBe(820);
+    expect(page.scrollTop).toBe(0);
   });
 });
 
@@ -128,8 +160,8 @@ describe('onDomReady', () => {
 });
 
 describe('createOwnedElement', () => {
-  it('keeps one element at the end of its container, and builds another for a new one', () => {
-    const own = createOwnedElement(() => createElement('div', { className: 'cdc-owned' }));
+  it('keeps one element at the end of its container, and moves to a new one as a new element', () => {
+    const own = createOwnedElement(() => createElement('div', { className: 'ln-ext-owned' }));
     const first = createElement('main');
     first.append(createElement('p'));
     const made = own(first);
@@ -140,7 +172,8 @@ describe('createOwnedElement', () => {
     const remade = own(second);
     expect(remade.isNew).toBe(true);
     expect(remade.element).not.toBe(made.element);
-    expect(first.querySelectorAll('.cdc-owned')).toHaveLength(1);
+    expect(first.querySelectorAll('.ln-ext-owned')).toHaveLength(0);
     expect(own(first).isNew).toBe(true);
+    expect(second.querySelectorAll('.ln-ext-owned')).toHaveLength(0);
   });
 });

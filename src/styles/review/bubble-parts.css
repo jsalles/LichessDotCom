@@ -1,0 +1,272 @@
+/* ---- Coach bubble: score, moves, tags, actions --- */
+
+/* The bubble's parts around the comment (view/verdict.ts, view/retry-bubble.ts). */
+
+/* The comment, its tags and buttons, under the verdict: they scroll when they don't fit. */
+.ln-ext-bubble__row {
+  flex: none;
+}
+
+/* Its top edge sits under the verdict, so a scrolled comment doesn't touch it. Under the
+   comment, its tags and its buttons share a row while they fit, the buttons on the right,
+   to keep the comment's room. */
+.ln-ext-bubble__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 8px;
+  min-height: 0;
+  margin-top: 6px;
+  padding-bottom: 10px;
+  /* Only down: a chip or a word a hair too wide drew a scrollbar across the card's foot. */
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+}
+
+.ln-ext-bubble__body > .ln-ext-bubble__sub {
+  flex: 1 0 100%;
+  margin-top: 0;
+}
+
+.ln-ext-bubble__body > .ln-ext-bubble__tags,
+.ln-ext-bubble__sub ~ .ln-ext-bubble__actions .ln-ext-bubble__line {
+  margin-top: 0;
+}
+
+.ln-ext-bubble__sub ~ .ln-ext-bubble__actions {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+/* A black piece named in the text vanishes on a dark card: a dim edge outlines it, as
+   the captured pieces' (playerbar.css). A chip's grey keeps its own visible. */
+#ln-ext-review
+  .ln-ext-bubble__sub
+  :is(.ln-ext-w, .ln-ext-on)
+  > .ln-ext-pc:is(
+    .ln-ext-pc-bp,
+    .ln-ext-pc-bn,
+    .ln-ext-pc-bb,
+    .ln-ext-pc-br,
+    .ln-ext-pc-bq,
+    .ln-ext-pc-bk
+  ) {
+  filter: drop-shadow(1px 0 0 var(--ln-ext-text-dim)) drop-shadow(-1px 0 0 var(--ln-ext-text-dim))
+    drop-shadow(0 1px 0 var(--ln-ext-text-dim)) drop-shadow(0 -1px 0 var(--ln-ext-text-dim));
+}
+
+/* The score after the move; the one before is in its tooltip (view/verdict.ts). */
+.ln-ext-bubble__evals {
+  flex: none;
+  display: inline-flex;
+  cursor: help;
+}
+
+/* A move of the comment that can be played: its arrow on hover, played on click. */
+#ln-ext-review .ln-ext-bubble .ln-ext-mv--play {
+  margin: 0;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s !important;
+}
+
+#ln-ext-review .ln-ext-bubble .ln-ext-mv--play:hover {
+  background: var(--ln-ext-neutral-9);
+}
+
+/* The buttons stay whole when the comment overflows: pinned to the foot of its scroll,
+   the words going under them. French's two-line "S’entraîner aux ouvertures" was cut. */
+.ln-ext-bubble__actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#ln-ext-review .ln-ext-bubble__actions {
+  background: var(--ln-ext-bg-raised);
+  box-shadow: 0 -4px 4px var(--ln-ext-bg-raised);
+}
+
+.ln-ext-bubble__actions:empty {
+  display: none;
+}
+
+.ln-ext-bubble__actions .ln-ext-bubble__line {
+  margin-top: 8px;
+}
+
+/* Practice stands out from Explain's line button: the player's own turn. */
+#ln-ext-review .ln-ext-bubble__practice,
+#ln-ext-review .ln-ext-bubble__practice:hover {
+  background: var(--ln-ext-btn-primary);
+  color: var(--ln-ext-white);
+}
+
+/* In a narrow panel's column (122px from 1020px) its name breaks in two even lines, not
+   three, so the pinned button leaves the comment a line. */
+@container ln-ext-review (max-width: 440px) {
+  #ln-ext-review .ln-ext-bubble__practice {
+    gap: 3px;
+    padding-inline: 5px 9px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .ln-ext-bubble__practice .ln-ext-i {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.ln-ext-bubble__row--retry .ln-ext-bubble__title {
+  font-size: 15px;
+}
+
+/* The tags: the tactic, the chances an error gave away; and the move's time, which the card
+ * shows over the coach (bubble.css). */
+.ln-ext-bubble__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.ln-ext-tag {
+  --ln-ext-tag: var(--ln-ext-text-dim);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ln-ext-tag) 16%, transparent);
+  color: var(--ln-ext-tag);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ln-ext-tag--fork,
+.ln-ext-tag--pin,
+.ln-ext-tag--skewer,
+.ln-ext-tag--discovered,
+.ln-ext-tag--doubleCheck,
+.ln-ext-tag--defender,
+.ln-ext-tag--xray,
+.ln-ext-tag--attraction,
+.ln-ext-tag--interference,
+.ln-ext-tag--clearance,
+.ln-ext-tag--sacrifice {
+  --ln-ext-tag: color-mix(in srgb, var(--ln-ext-purple) 80%, var(--ln-ext-text-strong));
+}
+
+.ln-ext-tag--hanging,
+.ln-ext-tag--trapped {
+  --ln-ext-tag: color-mix(in srgb, var(--ln-ext-red) 80%, var(--ln-ext-text-strong));
+}
+
+.ln-ext-tag--mate {
+  --ln-ext-tag: var(--ln-ext-orange);
+}
+
+/* The time, after a stopwatch; orange when rushed or short of time, green when it paid off. */
+.ln-ext-tag--time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ln-ext-tag--time::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/stop-watch.svg') center /
+    contain no-repeat;
+}
+
+.ln-ext-tag--rushed,
+.ln-ext-tag--timeTrouble {
+  --ln-ext-tag: var(--ln-ext-orange);
+}
+
+.ln-ext-tag--paidOff {
+  --ln-ext-tag: var(--ln-ext-green);
+}
+
+/* ---- Brief --- */
+
+/* The move the game turned on, in the brief's sentence: its number and chip, a link to it. */
+#ln-ext-review .ln-ext-brief__turn {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#ln-ext-review .ln-ext-brief__turn .ln-ext-mv {
+  margin-left: 0.25em;
+  transition: background-color 0.15s !important;
+}
+
+#ln-ext-review .ln-ext-brief__turn:hover .ln-ext-mv {
+  background: var(--ln-ext-neutral-9);
+}
+
+/* The coach waiting for the engine (view/markup.ts): a spinner where the class's icon goes (not
+   dots, the best move's), faint lines where the comment will, about its two lines' height, so
+   the verdict lands in place. */
+.ln-ext-bubble__spin {
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--ln-ext-lift-8);
+}
+
+.ln-ext-bubble__spin::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ln-ext-lift-15);
+  border-top-color: var(--ln-ext-text-dim);
+  border-radius: 50%;
+  animation: ln-ext-spin 0.8s linear infinite;
+}
+
+.ln-ext-bubble__wait {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 11px;
+}
+
+.ln-ext-bubble__wait > span {
+  height: 9px;
+  border-radius: 5px;
+  background: var(--ln-ext-lift-8);
+  animation: ln-ext-wait 0.9s ease-in-out infinite alternate;
+}
+
+.ln-ext-bubble__wait > span:last-child {
+  width: 62%;
+}
+
+@keyframes ln-ext-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ln-ext-wait {
+  to {
+    opacity: 0.45;
+  }
+}

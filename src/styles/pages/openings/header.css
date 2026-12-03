@@ -1,0 +1,211 @@
+/* ---- Openings: the search and its filters --- */
+
+main.opening.box {
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+main.opening .opening__search-config {
+  display: flex !important;
+  align-items: center;
+  gap: 10px !important;
+  margin-bottom: 22px !important;
+}
+
+main.opening .opening__search-form {
+  position: relative;
+  display: flex !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+main.opening .opening__search-form__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px !important;
+  padding: 0 16px 0 46px !important;
+  border: 1px solid var(--ln-ext-card-border) !important;
+  border-radius: 14px !important;
+  background: var(--ln-ext-card-bg) !important;
+  color: var(--ln-ext-text-strong) !important;
+  font-size: 15px !important;
+}
+
+main.opening .opening__search-form__input:focus {
+  border-color: var(--ln-ext-accent) !important;
+}
+
+/* The search button is the field's magnifier, on its left. */
+main.opening .opening__search-form > button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 40px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--ln-ext-text-dim) !important;
+}
+
+/* The filters: a pill that drops its form below. */
+main.opening .opening__config {
+  position: relative;
+  display: block !important;
+  flex: none;
+  min-width: 0;
+  border: 0 !important;
+  background: none !important;
+}
+
+main.opening .opening__config__summary {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 16px !important;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 14px;
+  background: var(--ln-ext-card-bg);
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+main.opening .opening__config__summary::-webkit-details-marker {
+  display: none;
+}
+
+main.opening .opening__config[open] > .opening__config__summary {
+  border-color: var(--ln-ext-card-border-hover);
+}
+
+main.opening .opening__config__summary::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/filter.svg') center /
+    contain no-repeat;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/filter.svg') center / contain
+    no-repeat;
+}
+
+/* Lichess swaps the summary for its icon alone on phones: ours fits, cut short. */
+main.opening .opening__config__summary__short {
+  display: none !important;
+}
+
+main.opening .opening__config__summary__large {
+  display: block !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+main.opening .opening__config__summary__large span {
+  color: var(--ln-ext-text-strong) !important;
+}
+
+main.opening .opening__config__summary__speed::after {
+  content: '·';
+  margin: 0 8px;
+  color: var(--ln-ext-text-dim);
+}
+
+main.opening .opening__config__form {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 16px !important;
+  border: 1px solid var(--ln-ext-menu-border);
+  border-radius: 16px;
+  background: var(--ln-ext-menu-bg);
+  box-shadow: var(--ln-ext-menu-shadow);
+}
+
+/* The speeds and the ratings are ranges, several picked at once: chips, each lit when in. */
+main.opening .opening__config__form group.radio {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+main.opening .opening__config__form group.radio > div {
+  flex: none !important;
+}
+
+main.opening .opening__config__form group.radio label {
+  display: block;
+  padding: 7px 12px !important;
+  border-radius: 999px !important;
+  background: var(--ln-ext-lift-6) !important;
+  color: var(--ln-ext-text) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+main.opening .opening__config__form group.radio label:hover {
+  background: var(--ln-ext-lift-12) !important;
+}
+
+main.opening .opening__config__form group.radio input:checked + label {
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow);
+  color: var(--ln-ext-white) !important;
+}
+
+main.opening .opening__config__form group.radio input:checked + label:hover {
+  background: var(--ln-ext-btn-primary-hover) !important;
+}
+
+main.opening .opening__config__form__submit .button {
+  width: 100%;
+  height: 42px;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
+  color: var(--ln-ext-white) !important;
+}
+
+@media (max-width: 599.98px) {
+  main.opening .opening__search-config {
+    flex-wrap: wrap;
+  }
+
+  /* Its own width, or its summary's would widen the page. */
+  main.opening .opening__config {
+    flex: 1 1 100%;
+    contain: inline-size;
+  }
+
+  main.opening .opening__config__summary {
+    font-size: 12.5px;
+  }
+
+  main.opening .opening__config__form {
+    left: 0;
+    width: auto;
+  }
+}

@@ -1,168 +1,296 @@
-/* Game page (main.round) from 1020px. `.round__app` and `.round__side` become `display:
- * contents`, so their children join one grid without moving Lichess's nodes. */
+/* Game page (main.round). `.round__app` and `.round__side` become `display: contents`, so their
+ * children join one grid without moving Lichess's nodes. From 1020px the grid is the board
+ * beside a panel, whose parts share one area and are picked in a tab bar (panel-tabs.css);
+ * below, a column (layout-narrow.css). */
 
 @media (min-width: 1020px) {
   main.round {
-    --cdc-bar: 56px;
-    --cdc-coords-off: 0px;
-    --cdc-gap: 24px;
+    --ln-ext-bar: 56px;
+    --ln-ext-coords-off: 0px;
+    --ln-ext-gap: 24px;
     /* The board is sized as if the panel were at its minimum; the panel then takes the
      * rest, up to 500px (as in analysis/). */
-    --cdc-panel-min: 300px;
+    --ln-ext-panel-min: 300px;
     /* As big as the window allows, times the resize handle's scale (board/). `dvh`, as
-     * `100vh` overshoots on phones and the Meta Quest. `--cdc-lead-w` is TV's left column. */
-    --cdc-board: max(
+     * `100vh` overshoots on phones and the Meta Quest. `--ln-ext-lead-w` is TV's left column. */
+    --ln-ext-board: max(
       320px,
       calc(
         min(
-            calc(100dvh - 32px - 2 * var(--cdc-bar) - var(--cdc-coords-off)),
             calc(
-              100vw - var(--cdc-sidebar-w, 0px) - var(--cdc-lead-w, 0px) - var(--cdc-panel-min) -
-                var(--cdc-gap) - 48px
+              (
+                  var(--ln-ext-main-h, 100dvh) - 32px - 2 * var(--ln-ext-bar) -
+                    var(--ln-ext-coords-off)
+                ) /
+                (var(--ln-ext-board-ratio, 1) + var(--ln-ext-board-rise, 0))
+            ),
+            calc(
+              var(--ln-ext-main-w, 100vw) - var(--ln-ext-lead-w, 0px) - var(--ln-ext-panel-min) -
+                var(--ln-ext-gap) - 48px
             )
           ) *
-          var(--cdc-board-scale, 1)
+          var(--ln-ext-board-scale, 1)
       )
     );
-    --cdc-panel-w: clamp(
-      var(--cdc-panel-min),
+    --ln-ext-panel-w: clamp(
+      var(--ln-ext-panel-min),
       calc(
-        100vw - var(--cdc-sidebar-w, 0px) - var(--cdc-lead-w, 0px) - var(--cdc-board) -
-          var(--cdc-gap) - 48px
+        var(--ln-ext-main-w, 100vw) - var(--ln-ext-lead-w, 0px) - var(--ln-ext-board) -
+          var(--ln-ext-gap) - 48px
       ),
       500px
     );
-    --cdc-bar-bot: calc(var(--cdc-bar) + var(--cdc-coords-off));
-    --cdc-chat-h: min(clamp(180px, 32vh, 340px), calc(var(--cdc-board) * 0.45));
-    --cdc-ctrl-h: var(--cdc-controls-h, 48px); /* content/layout/controls-height.ts */
+    /* Its row: a 3D board is less tall than wide. */
+    --ln-ext-board-h: calc(var(--ln-ext-board) * var(--ln-ext-board-ratio, 1));
+    --ln-ext-bar-bot: calc(var(--ln-ext-bar) + var(--ln-ext-coords-off));
+    --ln-ext-ctrl-h: var(--ln-ext-controls-h, 48px); /* content/layout/controls-height.ts */
+    /* The tab bar's row, 0 while the panel has but one part to show (panel-tabs.css). */
+    --ln-ext-tabs-h: 0px;
+    /* What sits over the panel's bottom: the controls, and the crosstable and the
+     * keyboard-move input above them (moves-extras.css). Both are measured only when
+     * Lichess has one (content/layout/moves-extras-height.ts). */
+    --ln-ext-panel-bottom: calc(
+      var(--ln-ext-ctrl-h) + var(--ln-ext-crosstable-h, 0px) + var(--ln-ext-keyboard-h, 0px)
+    );
 
     display: grid !important;
-    grid-template-columns: var(--cdc-board) var(--cdc-panel-w) !important;
+    grid-template-columns: var(--ln-ext-board) var(--ln-ext-panel-w) !important;
+    /* The panel's part takes the rows between its tab bar and the page's bottom edge: the
+     * controls are over it, so a tall one (a game's end) squeezes the part rather than the
+     * board, whose row stays its own height. */
     grid-template-rows:
-      var(--cdc-bar)
-      max(0px, calc(var(--cdc-board) + var(--cdc-bar-bot) - var(--cdc-ctrl-h) - var(--cdc-chat-h)))
-      var(--cdc-ctrl-h)
-      max(0px, calc(var(--cdc-chat-h) - var(--cdc-bar-bot)))
-      var(--cdc-bar-bot) !important;
+      var(--ln-ext-tabs-h)
+      calc(var(--ln-ext-bar) + var(--ln-ext-board-headroom) - var(--ln-ext-tabs-h))
+      var(--ln-ext-board-h)
+      var(--ln-ext-bar-bot) !important;
     grid-auto-rows: auto !important;
     grid-template-areas:
+      'user-top tabs'
       'user-top moves'
       'board    moves'
-      'board    controls'
-      'board    chat'
-      'user-bot chat' !important;
-    column-gap: var(--cdc-gap) !important;
+      'user-bot moves' !important;
+    column-gap: var(--ln-ext-gap) !important;
     row-gap: 0 !important;
     justify-content: center !important;
     align-content: start !important;
   }
 
-  body:is(.coords-in, .coords-out) main.round {
-    --cdc-coords-off: calc(1.2 * var(--cdc-coords-size, 13px) + 8px);
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) main.round {
+    --ln-ext-coords-off: calc(1.2 * var(--ln-ext-coords-size, 13px) + 8px);
   }
 
-  main.round .round__app,
-  main.round .round__side {
-    display: contents !important;
+  /* The page never scrolls: the board and the panel fit the window, and each part of the
+   * panel scrolls on its own. */
+  html[data-ln-ext-has~='round'],
+  html[data-ln-ext-has~='round'] body,
+  html[data-ln-ext-has~='round'] #main-wrap {
+    overflow: hidden !important;
   }
 
-  main.round .round__app__table,
-  main.round .col1-rmoves-preload,
-  main.round .round__underchat {
-    display: none !important;
-  }
-
-  main.round .round__app__board {
-    grid-area: board !important;
+  html[data-ln-ext-has~='round'] body {
+    height: 100dvh;
     margin: 0 !important;
+    padding: 0 !important;
   }
+}
 
-  /* ---- Player bars --- */
+/* ---- Parts --- */
 
-  /* Which bar each part goes in, and its offset from the bar's top (`--cdc-off`).
-   * playerbar.css draws them. */
-  main.round .ruser-top,
-  main.round .rclock-top,
-  main.round .material-top,
-  main.round .expiration-top {
-    grid-area: user-top !important;
-    --cdc-off: var(--cdc-inset-t, 0px);
+/* The same at every width. The top bar's row ends with the room its 3D pieces stand in
+ * (board/pieces.css), so they don't run under the bar's clock. */
+main.round {
+  --ln-ext-board-headroom: calc(var(--ln-ext-board) * var(--ln-ext-board-rise, 0));
+}
+
+main.round .round__app,
+main.round .round__side {
+  display: contents !important;
+}
+
+main.round .round__app__table,
+main.round .col1-rmoves-preload,
+main.round .round__underchat {
+  display: none !important;
+}
+
+main.round .round__app__board {
+  grid-area: board !important;
+  margin: 0 !important;
+}
+
+/* ---- Player bars --- */
+
+/* Which bar each part goes in, and its offset from the bar's top (`--ln-ext-off`).
+ * playerbar.css draws them. */
+main.round .ruser-top,
+main.round .rclock-top,
+main.round .material-top,
+main.round .expiration-top {
+  grid-area: user-top !important;
+  --ln-ext-off: var(--ln-ext-inset-t, 0px);
+}
+
+main.round .ruser-bottom,
+main.round .rclock-bottom,
+main.round .material-bottom,
+main.round .expiration-bottom {
+  grid-area: user-bot !important;
+  --ln-ext-off: calc(var(--ln-ext-coords-off) - var(--ln-ext-inset-b, 0px));
+}
+
+/* The bars show captured pieces instead of Lichess's material difference. */
+main.round .material {
+  display: none !important;
+}
+
+main.round .ln-ext-captured--top {
+  grid-area: user-top;
+  --ln-ext-off: var(--ln-ext-inset-t, 0px);
+}
+main.round .ln-ext-captured--bottom {
+  grid-area: user-bot;
+  --ln-ext-off: calc(var(--ln-ext-coords-off) - var(--ln-ext-inset-b, 0px));
+}
+
+/* The first-move countdown goes under the name, where captured pieces will be:
+ * centered, it covered the rating and the clock. Lichess fills it with flat
+ * green; ours is a tinted pill with an alarm clock, red once it's urgent. */
+main.round .expiration {
+  --ln-ext-expiration: var(--ln-ext-orange);
+  /* The words' size, 0 where the bar has no room for them (phones, Zen mode): they are
+   * one text node around the count's `strong`, so only their size can drop them. */
+  --ln-ext-expiration-words: 11px;
+  box-sizing: border-box;
+  /* Lichess hides the opponent's countdown in its one-column layout; our narrow one
+   * keeps the top bar, so it has room for it. */
+  display: flex !important;
+  justify-self: start;
+  align-self: start;
+  gap: 4px;
+  height: 18px;
+  margin: calc(var(--ln-ext-off) + 30px) 0 0 calc(50px + var(--ln-ext-inset-l, 0px)) !important;
+  padding: 0 8px 0 6px;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--ln-ext-expiration) 16%, transparent) !important;
+  color: var(--ln-ext-expiration) !important;
+  font-size: var(--ln-ext-expiration-words) !important;
+  font-weight: 600;
+  line-height: 18px !important;
+  white-space: nowrap;
+}
+
+/* Under 8 seconds, on the player's own turn. */
+main.round .expiration.emerg {
+  --ln-ext-expiration: var(--ln-ext-red);
+}
+
+main.round .expiration::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--ln-ext-expiration);
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/alarm-clock.svg') center / 12px
+    no-repeat;
+}
+
+main.round .expiration strong {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 800;
+}
+
+/* Lichess sweeps a white glider over it while it's the player's turn, sized for
+ * a bar the panel's width: on a pill this small it flashes by in pixels and
+ * glares. Ours sweeps the pill's own color, across the pill itself. */
+main.round .expiration.bar-glider::after {
+  /* Lichess hides it under `prefers-reduced-motion`, which we answer for. */
+  display: block !important;
+  width: 40% !important;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--ln-ext-expiration) 25%, transparent)
+  ) !important;
+  animation: ln-ext-expiration-glide 2.4s ease-in-out infinite !important;
+}
+
+@keyframes ln-ext-expiration-glide {
+  0% {
+    transform: translateX(-100%);
   }
-
-  main.round .ruser-bottom,
-  main.round .rclock-bottom,
-  main.round .material-bottom,
-  main.round .expiration-bottom {
-    grid-area: user-bot !important;
-    --cdc-off: calc(var(--cdc-coords-off) - var(--cdc-inset-b, 0px));
+  100% {
+    transform: translateX(250%);
   }
+}
 
-  /* The bars show captured pieces instead of Lichess's material difference. */
-  main.round .material {
-    display: none !important;
-  }
+/* ---- Clocks --- */
 
-  main.round .cdc-captured--top {
-    grid-area: user-top;
-    --cdc-off: var(--cdc-inset-t, 0px);
-  }
-  main.round .cdc-captured--bottom {
-    grid-area: user-bot;
-    --cdc-off: calc(var(--cdc-coords-off) - var(--cdc-inset-b, 0px));
-  }
+/* Placement only; playerbar.css draws them. */
+main.round .rclock {
+  justify-self: end;
+  align-self: start;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  /* Level with the avatar, which is as tall as the clock. */
+  margin-top: calc(var(--ln-ext-off) + 8px) !important;
+  margin-right: var(--ln-ext-inset-r, 0px) !important;
+}
 
-  /* The first-move countdown goes under the name, where captured pieces will be:
-   * centered, it covered the rating and the clock. */
-  main.round .expiration {
-    justify-self: start;
-    align-self: start;
-    height: 18px;
-    margin: calc(var(--cdc-off) + 30px) 0 0 calc(50px + var(--cdc-inset-l, 0px)) !important;
-    padding: 0 8px;
-    border-radius: 4px !important;
-    font-size: 12px !important;
-    line-height: 18px !important;
-    white-space: nowrap;
-  }
+/* Out of sight but not `display: none`: Lichess animates the bar's transform through each
+ * move, and an element with no box can't hand that to the compositor, so Chrome restyled the
+ * page on every frame of a running clock. */
+main.round .rclock .bar {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
 
-  main.round .expiration strong {
-    font-size: 13px !important;
-  }
+/* Picked on Lichess's preferences page (content/clock-bar): a strip along the clock's bottom
+ * edge, in the clock's ink. */
+html[data-ln-ext-clock-bar] main.round .rclock .bar {
+  --ln-ext-clock-bar: var(--ln-ext-ink);
+  inset: auto 8px 4px auto !important;
+  width: 124px !important;
+  height: 3px !important;
+  border-radius: 999px;
+  background: var(--ln-ext-clock-bar) !important;
+  opacity: 0.5 !important;
+  /* The clock's box paints over what comes before it. */
+  z-index: 1;
+}
 
-  /* ---- Clocks --- */
+html[data-ln-ext-clock-bar]
+  main.round
+  :is(.rclock-black, .rclock.emerg.running, .rclock.outoftime)
+  .bar {
+  --ln-ext-clock-bar: var(--ln-ext-white);
+}
 
-  /* Placement only; playerbar.css draws them. */
-  main.round .rclock {
-    justify-self: end;
-    align-self: start;
-    display: flex !important;
-    align-items: center;
-    gap: 6px;
-    /* Level with the avatar, which is as tall as the clock. */
-    margin-top: calc(var(--cdc-off) + 8px) !important;
-    margin-right: var(--cdc-inset-r, 0px) !important;
-  }
+/* A berserk player's, as Lichess has it. */
+html[data-ln-ext-clock-bar] main.round .rclock .bar.berserk {
+  --ln-ext-clock-bar: var(--ln-ext-red);
+  opacity: 1 !important;
+}
 
-  main.round .rclock .bar {
-    display: none !important;
-  }
+/* Lichess's clock extras (tournament rank, +time, berserk) go before the clock, which
+ * stays flush with the board's edge. The name leaves them room (playerbar.css). */
+main.round .rclock > :not(.time, .bar) {
+  order: -1;
+}
 
-  /* Lichess's clock extras (tournament rank, +time, berserk) go before the clock, which
-   * stays flush with the board's edge. The name leaves them room (playerbar.css). */
-  main.round .rclock > :not(.time, .bar) {
-    order: -1;
-  }
+/* Keyed on `data-ln-ext-has` (content/layout/has-flags.ts): a `:has()` here would rerun on
+ * every move. */
+html[data-ln-ext-has~='clock-extras-top'] main.round .ruser-top,
+html[data-ln-ext-has~='clock-extras-bottom'] main.round .ruser-bottom {
+  --ln-ext-clock-room: 212px;
+}
 
-  /* Keyed on `data-cdc-has` (content/layout/has-flags.ts): a `:has()` here would rerun on
-   * every move. */
-  html[data-cdc-has~='clock-extras-top'] main.round .ruser-top,
-  html[data-cdc-has~='clock-extras-bottom'] main.round .ruser-bottom {
-    --cdc-clock-room: 212px;
-  }
-
-  /* Streamer mode shifts the bottom clock down a board's height, which here pushed it
-   * off the screen. */
-  main.round--streamer .rclock-bottom {
-    transform: none !important;
-  }
+/* Streamer mode shifts the bottom clock down a board's height, which here pushed it
+ * off the screen. */
+main.round--streamer .rclock-bottom {
+  transform: none !important;
 }

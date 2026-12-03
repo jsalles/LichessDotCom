@@ -1,31 +1,31 @@
 /* Learn (#learn-app) in Practice's look (practice.css). The map (`.learn--map`) and a stage
  * (`.learn--run`) are one snabbdom app on one URL. */
 
-/* A color per category, for the map and the stage list; "what next" (links out) in green. */
+/* A color per category, for the map and the stage list; "what next" (links out) in the accent. */
 #learn-app .categ {
-  --cdc-practice: #81b64c;
-  --cdc-practice-2: #5d9948;
+  --ln-ext-practice: var(--ln-ext-accent);
+  --ln-ext-practice-2: var(--ln-ext-accent-dim);
 }
 
 #learn-app .categ:nth-of-type(5n + 1) {
-  --cdc-practice: #f06a4a;
-  --cdc-practice-2: #c9412d;
+  --ln-ext-practice: #f06a4a;
+  --ln-ext-practice-2: var(--ln-ext-red-dark);
 }
 #learn-app .categ:nth-of-type(5n + 2) {
-  --cdc-practice: #45a3f5;
-  --cdc-practice-2: #2474c9;
+  --ln-ext-practice: #45a3f5;
+  --ln-ext-practice-2: var(--ln-ext-cyan-darker);
 }
 #learn-app .categ:nth-of-type(5n + 3) {
-  --cdc-practice: #a98bf0;
-  --cdc-practice-2: #7458c7;
+  --ln-ext-practice: #a98bf0;
+  --ln-ext-practice-2: var(--ln-ext-purple-dark);
 }
 #learn-app .categ:nth-of-type(5n + 4) {
-  --cdc-practice: #f5a93b;
-  --cdc-practice-2: #d27a1c;
+  --ln-ext-practice: #f5a93b;
+  --ln-ext-practice-2: var(--ln-ext-orange-darker);
 }
 #learn-app .categ.what_next {
-  --cdc-practice: #95c85a;
-  --cdc-practice-2: #5d9948;
+  --ln-ext-practice: var(--ln-ext-accent);
+  --ln-ext-practice-2: var(--ln-ext-accent-dim);
 }
 
 /* ---- Side --- */
@@ -33,18 +33,19 @@
 .learn__side-home {
   gap: 14px !important;
   padding: 20px !important;
-  border: 1px solid var(--cdc-card-border) !important;
+  border: 1px solid var(--ln-ext-card-border) !important;
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
-/* The Lessons illustration instead of Lichess's grey helmet, floating like Practice's. */
+/* The sidebar's Chess basics picture instead of Lichess's grey helmet, floating like
+   Practice's. */
 .learn__side-home img.decoration {
-  content: url('chrome-extension://__MSG_@@extension_id__/img/icons/graduation-cap.svg');
-  width: 120px !important;
+  content: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/chess-basics.webp');
+  width: 96px !important;
   opacity: 1 !important;
-  filter: drop-shadow(0 8px 16px #0006) !important;
-  animation: cdc-float 4s ease-in-out infinite !important;
+  filter: drop-shadow(0 8px 16px var(--ln-ext-shade-40)) !important;
+  animation: ln-ext-float 4s ease-in-out infinite !important;
 }
 
 .learn__side-home__header {
@@ -53,7 +54,7 @@
 
 .learn__side-home h1 {
   margin: 0 !important;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-size: 30px !important;
   font-weight: 800 !important;
   line-height: 1.1;
@@ -61,7 +62,7 @@
 
 .learn__side-home h2 {
   margin: 4px 0 0 !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 15px !important;
   font-weight: 600 !important;
 }
@@ -75,33 +76,33 @@
   }
 }
 
-/* Progress: a green bar on a dark track. */
+/* Progress: an accent bar on a sunk track. */
 .learn__side-home .progress {
   height: 30px !important;
   border: none !important;
   border-radius: 999px !important;
-  background: #ffffff12 !important;
-  box-shadow: inset 0 1px 2px #00000066 !important;
+  background: var(--ln-ext-lift-7) !important;
+  box-shadow: inset 0 1px 2px var(--ln-ext-shade-40) !important;
 }
 
 .learn__side-home .progress .bar {
   min-width: 30px;
   border-radius: 999px !important;
-  background: var(--cdc-btn-green) !important;
-  box-shadow: inset 0 1px 0 #9ccd5e;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: inset 0 1px 0 var(--ln-ext-accent);
 }
 
-/* No progress yet: an empty track, not a min-width green blob. */
+/* No progress yet: an empty track, not a min-width blob. */
 .learn__side-home .progress .bar[style*='width: 0%'] {
   visibility: hidden;
 }
 
 .learn__side-home .progress .text {
   line-height: 30px !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 14px;
   font-weight: 800;
-  text-shadow: 0 1px 1px #00000066;
+  text-shadow: 0 1px 1px var(--ln-ext-shade-40);
 }
 
 /* "Reset my progress": a quiet grey button, not a bare link. */
@@ -110,9 +111,9 @@
   padding: 8px 12px !important;
   border: none !important;
   border-radius: 7px !important;
-  background: var(--cdc-btn-grey) !important;
-  box-shadow: var(--cdc-btn-grey-shadow) !important;
-  color: var(--cdc-text) !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   opacity: 1 !important;
@@ -120,8 +121,8 @@
 }
 
 .learn__side-home .actions .confirm:hover {
-  background: var(--cdc-btn-grey-hover) !important;
-  color: #fff !important;
+  background: var(--ln-ext-btn-grey-hover) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 /* ---- Categories --- */
@@ -132,7 +133,7 @@
   align-items: center;
   gap: 10px;
   margin: 8px 0 0 !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 22px !important;
   font-weight: 800 !important;
   letter-spacing: normal !important;
@@ -147,8 +148,8 @@
   width: 12px;
   height: 12px;
   border-radius: 4px;
-  background: linear-gradient(135deg, var(--cdc-practice), var(--cdc-practice-2));
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cdc-practice) 22%, transparent);
+  background: linear-gradient(135deg, var(--ln-ext-practice), var(--ln-ext-practice-2));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ln-ext-practice) 22%, transparent);
 }
 
 .learn-stages .categ_stages {
@@ -159,7 +160,7 @@
 
 .learn-stages .what_next > p {
   margin: 6px 0 0 !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 15px !important;
   text-align: start !important;
   text-shadow: none !important;

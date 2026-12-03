@@ -1,20 +1,18 @@
-# Checks, packages and tests every push and pull request. On main the release
-# workflow calls it, then publishes the zips it packaged.
+# Checks, packages and tests a branch. It runs only when asked, never on a
+# push or a pull request, to spare the Actions minutes: started by hand
+# (`gh workflow run ci.yml --ref <branch>`), or called by the release
+# workflow, which then publishes the zips it packaged.
 name: CI
 
 on:
-  pull_request:
-  push:
-    branches-ignore: [main]
+  workflow_dispatch:
   workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  # One run per branch: a push to a branch with an open pull request would
-  # otherwise run twice at once, and lichess.org rate-limits the end-to-end
-  # tests. When the release calls it, github.workflow is the release's, so its
+  # One run per branch: lichess.org rate-limits the end-to-end tests. When the release calls it, github.workflow is the release's, so its
   # runs never share a group with these.
   group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
@@ -31,11 +29,13 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: node scripts/check-sources.ts
+      - run: pnpm exec open-prompts validate
       - run: pnpm test:coverage
       - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/
+          retention-days: 1
 
   build:
     runs-on: ubuntu-latest
@@ -52,6 +52,8 @@ jobs:
           name: packages
           path: dist/*.zip
           if-no-files-found: error
+          # Read only by this run's jobs: the release keeps the zips it ships.
+          retention-days: 1
 
   e2e:
     needs: build
@@ -87,16 +89,8 @@ jobs:
         with:
           name: packages
           path: packages
-      - run: mkdir -p dist && unzip -q packages/LichessDotCom-v*[0-9].zip -d dist/chrome
+      - run: mkdir -p dist && unzip -q packages/LichessNeo-v*[0-9].zip -d dist/chrome
       - run: pnpm test:e2e
-
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
 
   firefox:
     needs: build
@@ -113,7 +107,7 @@ jobs:
         with:
           name: packages
           path: packages
-      - run: mkdir -p dist && unzip -q packages/LichessDotCom-v*-firefox.zip -d dist/firefox
+      - run: mkdir -p dist && unzip -q packages/LichessNeo-v*-firefox.zip -d dist/firefox
       # Downloads Firefox's current release, then loads the extension into it.
       - run: pnpm test:firefox
 

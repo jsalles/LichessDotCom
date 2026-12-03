@@ -3,17 +3,24 @@
 /* Modals: blurred backdrop, rounded card, close button inside the corner. */
 dialog::backdrop,
 .snab-modal-mask {
-  background: #00000073 !important;
+  background: var(--ln-ext-shade-45) !important;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
 dialog {
-  border: 1px solid #ffffff14 !important;
+  border: 1px solid var(--ln-ext-lift-8) !important;
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
-  box-shadow: 0 24px 64px #0009 !important;
-  animation: cdc-dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--ln-ext-bg-panel) !important;
+  box-shadow: var(--ln-ext-float-shadow, 0 24px 64px var(--ln-ext-shade-60)) !important;
+  animation: ln-ext-dialog-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lichess's `display: flex` beats the browser's hiding of a closed dialog, and it puts
+ * one in the page before its stylesheets load: an empty one showed as a line and a cross.
+ * Hidden until open, its rise also starts when it shows. */
+dialog:not([open]) {
+  display: none !important;
 }
 
 /* Lichess moves dialogs 16px down to fit its close button above them. Ours is inside,
@@ -24,7 +31,7 @@ dialog:not(.touch-scroll) {
 
 /* A rise, not a zoom: `scale` grows from a dialog's untranslated center, so the ones
  * Lichess centers with `translate(-50%, -50%)` came in from the right. */
-@keyframes cdc-dialog-in {
+@keyframes ln-ext-dialog-in {
   from {
     opacity: 0;
     translate: 0 24px;
@@ -39,7 +46,7 @@ dialog:not(.touch-scroll) button.close-button {
   border-radius: 6px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   transform: none !important;
 }
 
@@ -49,18 +56,12 @@ html[dir='rtl'] dialog:not(.touch-scroll) button.close-button {
 }
 
 dialog:not(.touch-scroll) button.close-button:hover {
-  background: #ffffff14 !important;
-  color: #fff !important;
-}
-
-/* The dialog frame is enough: no second border on alerts. */
-dialog .dialog-content.alert,
-dialog .dialog-content.debug {
-  border: none !important;
+  background: var(--ln-ext-lift-8) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 dialog .dialog-content > h2 {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 24px !important;
   font-weight: 800 !important;
 }
@@ -69,30 +70,53 @@ dialog .dialog-content > h2 {
 dialog .help th p {
   margin: 1.2em 0 0.4em !important;
   padding: 12px 0 0 !important;
-  border-top: 1px solid var(--cdc-border);
+  border-top: 1px solid var(--ln-ext-border);
   background: transparent !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 16px;
   font-weight: 800 !important;
 }
 
+/* A study chapter's lesser destructive actions: Lichess writes them as text, side by side,
+ * where ours are filled. Grey buttons in red words, with room between them. */
+dialog .study-modal .form-actions-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0 !important;
+}
+
+dialog .study-modal .form-actions-secondary .button {
+  opacity: 1 !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow) !important;
+  color: var(--ln-ext-bad) !important;
+}
+
+dialog .study-modal .form-actions-secondary .button:not(.disabled):hover {
+  background: var(--ln-ext-btn-grey-hover) !important;
+}
+
 /* ---- Game setup --- */
 
-/* Create a game, challenge a friend, play the computer: segments on a dark track,
- * and one look for any choice (a green ring on a green tint). */
+/* Create a game, challenge a friend, play the computer: segments on a track,
+ * and one look for any choice (an accent ring on an accent tint). */
 .game-setup {
-  --cdc-setup-track: #1c1b19;
-  --cdc-setup-chosen: inset 0 0 0 2px var(--cdc-green);
-  --cdc-setup-tint: #81b64c26;
+  --ln-ext-setup-track: var(--ln-ext-neutral-1);
+  --ln-ext-setup-chosen: inset 0 0 0 2px var(--ln-ext-accent);
+  --ln-ext-setup-tint: color-mix(in srgb, var(--ln-ext-accent) 15%, transparent);
 }
 
 .game-setup h2 {
   margin: 24px 56px 20px !important;
+  /* Lichess gives the title and the footer a band of their own: ours sit on the dialog. */
+  padding: 0 !important;
+  background: none !important;
   font-size: 22px !important;
 }
 
 .game-setup .setup-content {
-  gap: 22px !important;
+  gap: 16px !important;
   border: none !important;
   background: transparent !important;
   padding: 0 24px 4px !important;
@@ -102,15 +126,9 @@ dialog .help th p {
   gap: 10px !important;
 }
 
-.game-setup .radio-pane {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.game-setup :is(.config-group, .radio-pane) > .label {
+.game-setup .config-group > .label {
   margin: 0 !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 13px;
   font-weight: 700 !important;
   text-align: start;
@@ -145,9 +163,9 @@ dialog .help th p {
   gap: 4px;
   margin: 0 0 18px !important;
   padding: 4px;
-  border: none !important;
-  border-radius: 10px;
-  background: var(--cdc-setup-track);
+  border: 1px solid var(--ln-ext-card-border) !important;
+  border-radius: 11px;
+  background: var(--ln-ext-setup-track);
 }
 
 .game-setup .time-control-tabs .tabs-horiz button {
@@ -164,17 +182,19 @@ dialog .help th p {
     color 0.15s !important;
 }
 
-.game-setup .time-control-tabs .tabs-horiz button:hover {
-  background: #ffffff0a;
+@media (hover: hover) {
+  .game-setup .time-control-tabs .tabs-horiz button:hover {
+    background: var(--ln-ext-lift-4);
+  }
 }
 
 .game-setup .time-control-tabs .tabs-horiz button.active {
-  background: var(--cdc-bg-raised) !important;
-  box-shadow: 0 1px 3px #00000080;
-  color: #fff !important;
+  background: var(--ln-ext-bg-raised) !important;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-50);
+  color: var(--ln-ext-text-strong) !important;
 }
 
-.game-setup .time-control-tabs .tabs-horiz[data-cdc-tabs] button.active {
+.game-setup .time-control-tabs .tabs-horiz[data-ln-ext-tabs] button.active {
   background: transparent !important;
   box-shadow: none;
 }
@@ -183,11 +203,11 @@ dialog .help th p {
   gap: 16px !important;
 }
 
-/* Minutes and increment read as values, not as green badges. */
+/* Minutes and increment read as values, not as accent badges. */
 .game-setup .time-control-tabs .time-panel .slider-container .label-row {
   align-items: baseline !important;
   margin-bottom: 10px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 13px;
   font-weight: 600;
 }
@@ -195,16 +215,29 @@ dialog .help th p {
 .game-setup .time-control-tabs .time-panel .slider-container .label-row .val-box {
   padding: 0 !important;
   background: transparent !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 20px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
+/* Lichess keeps a slider's label on one line, cut short on a phone: let it wrap there,
+ * and keep both sliders on one line under their labels. */
+@media (max-width: 459.29px) {
+  .game-setup .time-control-tabs .time-panel .slider-container {
+    justify-content: space-between;
+  }
+
+  .game-setup .time-control-tabs .time-panel .slider-container .label-row label {
+    white-space: normal !important;
+    line-height: 1.2;
+  }
+}
+
 .game-setup .time-control-tabs .time-panel .slider-separator {
   align-self: start;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 18px;
   font-weight: 700;
   line-height: 20px !important;
@@ -225,14 +258,16 @@ dialog .help th p {
   height: 18px !important;
   margin-top: -6px;
   border-radius: 50% !important;
-  box-shadow: 0 1px 3px #00000080;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-50);
   transition: box-shadow 0.15s !important;
 }
 
-.game-setup input.range:hover::-webkit-slider-thumb {
-  box-shadow:
-    0 1px 3px #00000080,
-    0 0 0 5px #81b64c33;
+@media (hover: hover) {
+  .game-setup input.range:hover::-webkit-slider-thumb {
+    box-shadow:
+      0 1px 3px var(--ln-ext-shade-50),
+      0 0 0 5px color-mix(in srgb, var(--ln-ext-accent) 20%, transparent);
+  }
 }
 
 /* Presets: one row of chips sharing the width. */
@@ -245,7 +280,7 @@ dialog .help th p {
   flex: 1 0 auto;
   height: 36px;
   padding: 0 6px !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   border-radius: 8px !important;
   font-size: 14px !important;
   font-variant-numeric: tabular-nums;
@@ -255,7 +290,51 @@ dialog .help th p {
 }
 
 .game-setup .time-control-tabs .time-panel .presets .preset-btn.active {
-  background: var(--cdc-setup-tint) !important;
-  box-shadow: var(--cdc-setup-chosen);
-  color: #fff !important;
+  background: var(--ln-ext-setup-tint) !important;
+  box-shadow: var(--ln-ext-setup-chosen);
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* The game setup's height changes with its panel: a scrollbar coming and going would
+ * shift it sideways. */
+dialog > .scrollable:has(> .game-setup) {
+  scrollbar-gutter: stable;
+}
+
+/* ---- Phones --- */
+
+/* The game setup rises from the screen's bottom edge as a sheet, the screen's width, as a
+ * phone's own pickers do: centered, it left the page a sliver at its sides. */
+@media (max-width: 599.98px) {
+  dialog:has(> .scrollable > .game-setup) {
+    inset: auto 0 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 16px) !important;
+    margin: 0 !important;
+    border-width: 1px 0 0 !important;
+    border-radius: 20px 20px 0 0 !important;
+    transform: none !important;
+    animation: ln-ext-sheet-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  dialog:has(> .scrollable > .game-setup) > .scrollable {
+    max-height: calc(100dvh - 16px) !important;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  dialog > .scrollable > .game-setup {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  dialog > .scrollable > .game-setup .setup-content {
+    padding-inline: 16px !important;
+  }
+}
+
+@keyframes ln-ext-sheet-in {
+  from {
+    translate: 0 100%;
+  }
 }

@@ -1,10 +1,9 @@
-import { COACH_COUNT, CoachMoodSchema } from '#shared/coach.ts';
+import { type CoachMood, CoachMoodSchema } from '#shared/coach.ts';
 import { queryOne } from '#shared/dom.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
-import { postCoachState } from '#shared/protocol.ts';
-import { StorageKey, writeStored } from '#shared/storage.ts';
+import { onCoachPicked, postCoachState } from '#shared/protocol.ts';
 import { CLASS_COLORS, classMood, type MoveClass } from '#page/review/classes/classes.ts';
-import type { AvatarState, Session } from '#page/review/session.ts';
+import { type AvatarState, onFreeBoard, type Session } from '#page/review/session.ts';
 
 // The coach's face shows the verdict, played by the content script's rig
 // (src/content/coach), which can reach the extension's files. Its marks over
@@ -25,33 +24,36 @@ export interface AvatarInput {
   /** The marks pop (see `takeReaction`). */
   readonly react: boolean;
   readonly label: string;
+  /** The mood without a verdict, neutral by default. */
+  readonly idle?: CoachMood;
 }
 
-export function avatarMarkup({ coachId, moveClass, react, label }: AvatarInput): SafeHtml {
+export function avatarMarkup(input: AvatarInput): SafeHtml {
+  const { coachId, moveClass, react, label, idle = 'neutral' } = input;
   const mood = moveClass ? classMood(moveClass) : null;
-  const moodColor = mood && moveClass ? `--cdc-mood-c:${CLASS_COLORS[moveClass]}` : null;
+  const moodColor = mood && moveClass ? `--ln-ext-mood-c:${CLASS_COLORS[moveClass]}` : null;
   const style = moodColor === null ? '' : html` style="${moodColor}"`;
-  return html`<button class="cdc-coach__avatar${react ? ' cdc-coach__avatar--react' : ''}" data-cdc="coach" data-cdc-coach-id="${coachId}" data-cdc-mood="${mood ?? 'neutral'}"${style} data-cdc-tip="${label}" aria-label="${label}"><span class="cdc-coach__face"></span></button>`;
+  return html`<button class="ln-ext-coach__avatar${react ? ' ln-ext-coach__avatar--react' : ''}" data-ln-ext="coach" data-ln-ext-coach-id="${coachId}" data-ln-ext-mood="${mood ?? idle}"${style} data-ln-ext-tip="${label}" aria-label="${label}"><span class="ln-ext-coach__face"></span></button>`;
 }
 
 /** Tells the content script which coach shows, how it looks, and whether it talks. */
 export function tellCoach(session: Session): void {
   const { avatar } = session.coach;
   if (!avatar?.isConnected) return;
-  const mood = CoachMoodSchema.safeParse(avatar.dataset.cdcMood);
+  const mood = CoachMoodSchema.safeParse(avatar.dataset.lnExtMood);
   postCoachState({
-    coach: Number(avatar.dataset.cdcCoachId),
+    coach: Number(avatar.dataset.lnExtCoachId),
     mood: mood.success ? mood.data : 'neutral',
     talking: session.stream.timer !== 0,
   });
 }
 
-const KEPT_ATTRIBUTES = ['data-cdc-coach-id', 'data-cdc-mood', 'style'];
+const KEPT_ATTRIBUTES = ['data-ln-ext-coach-id', 'data-ln-ext-mood', 'style'];
 
 // The panel is drawn again on every change, but the coach stays one element:
 // a render hands it the new mood, so its animation carries on.
 export function keepAvatar(session: Session): void {
-  const fresh = queryOne(session.elements.panel, '.cdc-coach__avatar', HTMLElement);
+  const fresh = queryOne(session.elements.panel, '.ln-ext-coach__avatar', HTMLElement);
   if (!fresh) return;
   const kept = session.coach.avatar;
   if (kept && kept !== fresh) {
@@ -60,22 +62,27 @@ export function keepAvatar(session: Session): void {
       if (value === null) kept.removeAttribute(name);
       else kept.setAttribute(name, value);
     }
-    kept.classList.remove('cdc-coach__avatar--react');
-    if (fresh.classList.contains('cdc-coach__avatar--react')) {
+    kept.classList.remove('ln-ext-coach__avatar--react');
+    if (fresh.classList.contains('ln-ext-coach__avatar--react')) {
       // Reading the layout restarts the marks' animation.
       void kept.offsetWidth;
-      kept.classList.add('cdc-coach__avatar--react');
+      kept.classList.add('ln-ext-coach__avatar--react');
     }
     fresh.replaceWith(kept);
   } else session.coach.avatar = fresh;
   tellCoach(session);
 }
 
-/** The next coach, kept for the next review; each words the remarks their own way. */
-export function nextCoach(session: Session, avatar: HTMLElement): void {
-  const coach = (session.coach.id % COACH_COUNT) + 1;
-  session.coach.id = coach;
-  writeStored(StorageKey.coach, coach);
-  avatar.dataset.cdcCoachId = String(coach);
-  tellCoach(session);
+/** The coach picked in the content script's coach picker, already kept, shown here. */
+export function watchCoachPicks(session: Session): () => void {
+  return onCoachPicked(coach => {
+    if (coach === session.coach.id) return;
+    session.coach.id = coach;
+    const { avatar } = session.coach;
+    if (avatar) avatar.dataset.lnExtCoachId = String(coach);
+    tellCoach(session);
+    // Each coach words the remarks their own way.
+    const { mode } = session.view;
+    if (mode === 'moves' || onFreeBoard(mode)) session.redraw(true);
+  });
 }

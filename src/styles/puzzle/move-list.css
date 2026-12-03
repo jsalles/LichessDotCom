@@ -1,0 +1,220 @@
+/* ---- Move list --- */
+
+/* The analysis page's list (analysis/move-list.css): 30px rows, "8." numbers, stripes by move
+   number, a pill on the current move, the verdict as a round badge before it. A puzzle's move
+   has no `san` of its own to carry the pill, so the list is a grid where each move is as wide
+   as its text, and the stripes are drawn by the move numbers across the row. At every width:
+   Lichess hides the list on phones held upright. */
+main.puzzle .puzzle__moves {
+  overflow-x: hidden;
+  background: var(--ln-ext-bg-panel) !important;
+}
+
+main.puzzle .tview2-column {
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-bottom: 8px;
+  overflow-x: clip;
+  background: none !important;
+  font-family: var(--ln-ext-font) !important;
+}
+
+main.puzzle .tview2-column > index {
+  position: relative;
+  grid-column: 1;
+  display: flex !important;
+  align-items: center;
+  box-sizing: border-box;
+  height: 30px;
+  padding-left: 12px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px !important;
+  font-weight: 700;
+}
+
+main.puzzle .tview2-column > index::after {
+  content: '.';
+}
+
+main.puzzle .tview2-column > index:nth-of-type(even)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vw 0 0;
+  background: var(--ln-ext-neutral-3);
+}
+
+main.puzzle .tview2-column > move {
+  justify-self: start;
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 5px !important;
+  border: none !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: var(--ln-ext-text) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+}
+
+main.puzzle .tview2-column > move:hover {
+  background: var(--ln-ext-lift-8) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+main.puzzle .tview2-column > move.active {
+  background: var(--ln-ext-lift-15) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* Where the puzzle starts. */
+main.puzzle .tview2-column > move.current {
+  box-shadow: inset 0 0 0 1px var(--ln-ext-lift-25);
+}
+
+main.puzzle .tview2-column > move.empty {
+  color: var(--ln-ext-text-dim) !important;
+  font-weight: 400 !important;
+}
+
+/* Right and wrong moves take their color, the verdict a badge before them, its mark in that
+   color on a tint of it (AGENTS.md, "Tinted, not filled"). */
+main.puzzle .tview2 move:is(.good, .win) {
+  --ln-ext-glyph-c: var(--ln-ext-good-hover);
+  --ln-ext-glyph-tint: var(--ln-ext-good);
+
+  color: var(--ln-ext-good-hover) !important;
+}
+
+main.puzzle .tview2 move.fail {
+  --ln-ext-glyph-c: var(--ln-ext-red);
+  --ln-ext-glyph-tint: var(--ln-ext-red-dark);
+
+  color: var(--ln-ext-red) !important;
+}
+
+main.puzzle :is(.tview2-column > move, interrupt[data-ln-ext-tries] move) glyph {
+  order: -1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin: 0 !important;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ln-ext-glyph-tint, var(--ln-ext-text)) 18%, transparent);
+  color: var(--ln-ext-glyph-c, var(--ln-ext-text)) !important;
+  font-family: var(--ln-ext-font) !important;
+  font-size: 11px !important;
+  font-weight: 900;
+  line-height: 1 !important;
+}
+
+main.puzzle .tview2-column > move eval {
+  flex: none;
+  padding: 0 0 0 2px !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 11px !important;
+  font-weight: 400;
+}
+
+/* Variations explored after the puzzle: a card under the move, as on the analysis page. */
+main.puzzle .tview2-column > interrupt {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  max-width: none !important;
+  margin: 4px 8px 6px !important;
+  padding: 8px 10px !important;
+  border: none !important;
+  border-left: 3px solid var(--ln-ext-neutral-9) !important;
+  border-radius: 5px !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
+  box-shadow: none !important;
+}
+
+main.puzzle .tview2 interrupt lines {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+main.puzzle .tview2 interrupt line {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 1px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+main.puzzle .tview2 interrupt line::before,
+main.puzzle .tview2 interrupt branch {
+  display: none !important;
+}
+
+main.puzzle .tview2 interrupt line move {
+  margin: 0 !important;
+  padding: 0 3px !important;
+  border-radius: 3px;
+  background: none !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+}
+
+main.puzzle .tview2 interrupt line move index {
+  margin-right: 2px;
+  padding: 0 !important;
+  color: var(--ln-ext-lift-35) !important;
+  font-weight: 400;
+}
+
+main.puzzle .tview2 interrupt line move:is(:hover, .active) {
+  background: var(--ln-ext-lift-15) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* Wrong tries (content/puzzle/attempts.ts): one row under the move, each marked like a
+   right move, with a red badge. */
+main.puzzle .tview2-column > interrupt[data-ln-ext-tries] {
+  margin: 0 0 2px !important;
+  padding: 0 10px 0 44px !important;
+  border: none !important;
+  background: none !important;
+}
+
+main.puzzle .tview2 interrupt[data-ln-ext-tries] > lines {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+main.puzzle .tview2 interrupt[data-ln-ext-tries] line {
+  display: contents !important;
+}
+
+main.puzzle .tview2 interrupt[data-ln-ext-tries] move.fail {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 5px !important;
+  color: var(--ln-ext-red) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 26px !important;
+}
+
+main.puzzle .tview2 interrupt[data-ln-ext-tries] move.fail index {
+  display: none !important;
+}

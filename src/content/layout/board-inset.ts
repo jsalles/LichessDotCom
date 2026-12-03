@@ -5,7 +5,7 @@ import { onEveryTick } from '#content/sync-loop.ts';
 import { createSizeWatch } from './size-watch.ts';
 
 // Chessground shrinks the board to whole pixels per square and leaves the rest
-// as an inset inside its wrapper. `--cdc-inset-{t,r,b,l}` let the player bars
+// as an inset inside its wrapper. `--ln-ext-inset-{t,r,b,l}` let the player bars
 // and the eval bar line up with the squares rather than the wrapper.
 
 type Edges = Pick<Box, 'top' | 'right' | 'bottom' | 'left'>;
@@ -40,22 +40,23 @@ function findBoard(): BoardParts | null {
 function setInset({ main, container, wrapper }: BoardParts): void {
   const inset = squaresInset(container.getBoundingClientRect(), wrapper.getBoundingClientRect());
   for (const [side, pixels] of Object.entries(inset))
-    setStyleProperty(main, `--cdc-inset-${side}`, `${pixels}px`);
+    setStyleProperty(main, `--ln-ext-inset-${side}`, `${pixels}px`);
 }
 
-export function syncBoardInset(): void {
-  const board = findBoard();
-  if (board) setInset(board);
+/** A tick that measures the inset when the board is new or resized, never otherwise. */
+export function watchBoardInset(): () => void {
+  let board: BoardParts | null = null;
+  const watch = createSizeWatch(() => {
+    if (board) setInset(board);
+  });
+  return () => {
+    board = findBoard();
+    // The squares only move inside the wrapper when one of the two resizes.
+    if (board) watch.watch([board.main, board.container, board.wrapper]);
+  };
 }
 
 export const boardInset: Feature = {
   name: 'board inset',
-  start: () => {
-    const watch = createSizeWatch();
-    onEveryTick('board inset', () => {
-      const board = findBoard();
-      // The squares only move inside the wrapper when one of the two resizes.
-      if (board && watch.changed([board.main, board.container, board.wrapper])) setInset(board);
-    });
-  },
+  start: () => onEveryTick('board inset', watchBoardInset()),
 };

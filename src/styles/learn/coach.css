@@ -1,0 +1,93 @@
+/* ---- A stage's coach --- */
+
+/* The panel right of the board is one card (content/learn/coach.ts): the stage's title, the
+ * coach saying the level's goal in the Game Review's coach card, how the level ended, the
+ * levels. Lichess's card gives way to it, so the coach, drawn at the panel's end, sits in
+ * between. */
+.learn__table[data-ln-ext-learn-coach] {
+  container: ln-ext-learn / inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 12px;
+  background: var(--ln-ext-bg-panel);
+  box-shadow: 0 10px 28px var(--ln-ext-shade-20);
+}
+
+.learn__table[data-ln-ext-learn-coach] .wrap {
+  display: contents;
+}
+
+.learn__table[data-ln-ext-learn-coach] .title {
+  order: 1;
+}
+
+.ln-ext-learn-coach {
+  order: 2;
+}
+
+.learn__table[data-ln-ext-learn-coach] .result {
+  order: 3;
+}
+
+.learn__table[data-ln-ext-learn-coach] .progress {
+  order: 4;
+}
+
+/* The coach says the goal, and how the level ended: Lichess's own words would repeat it. */
+.learn__table[data-ln-ext-learn-coach] :is(.goal, .result h2) {
+  display: none !important;
+}
+
+/* What's left of the end: the next or retry button, or the level's stars. */
+.learn__table[data-ln-ext-learn-coach] .result {
+  min-height: 0 !important;
+  margin: 12px 12px 0;
+  padding: 10px !important;
+  border: none !important;
+  border-radius: 10px;
+}
+
+/* The card (coach-card.css), its coach larger in a wide panel. */
+.ln-ext-learn-coach {
+  margin: 12px 12px 0;
+}
+
+.learn__table[data-ln-ext-learn-coach] .progress {
+  padding-top: 12px !important;
+}
+
+/* A wide panel gets a larger coach. */
+@container ln-ext-learn (min-width: 380px) {
+  .ln-ext-learn-coach {
+    --ln-ext-coach-h: 112px;
+  }
+}
+
+/* A narrow panel (tablets): the words over the coach, who still stands on the edge. */
+@container ln-ext-learn (max-width: 279.98px) {
+  .ln-ext-learn-coach {
+    --ln-ext-coach-h: 76px;
+
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .ln-ext-learn-coach .ln-ext-bubble {
+    align-self: stretch;
+    padding: 12px 0 0;
+    text-align: center;
+  }
+
+  .ln-ext-learn-coach .ln-ext-bubble__title {
+    font-size: 14px;
+  }
+
+  /* With no coach under them, the words keep the card's room below too. */
+  html[data-ln-ext-coach='none'] .ln-ext-learn-coach .ln-ext-bubble {
+    padding: 10px 0;
+  }
+}

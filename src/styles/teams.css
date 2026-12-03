@@ -1,44 +1,36 @@
 /* Team lists (main.team-list: all, search, mine, led) as club cards. Lichess renders a table;
- * each row becomes a card, its avatar the team's flair or the group icon on a tile. */
+ * each row becomes a card, its avatar the team's flair or the group icon on a tile. The
+ * user's team events (main.team-events) share their page: the menu, the title, no box. */
 
 /* ---- Header --- */
 
-/* Transparent now, but its `overflow: hidden` would still clip the cards' hover shadows. */
-main.team-list .page-menu__content.box {
-  overflow: visible !important;
+/* No box behind the cards (pages/page-boxes.css), nor its padding. */
+main:is(.team-list, .team-events) .page-menu__content.box {
   padding: 0 !important;
-  background: transparent !important;
 }
 
-main.team-list .box__top {
+main:is(.team-list, .team-events) .box__top {
   flex-wrap: wrap;
   gap: 12px 24px;
   padding: 16px 0 20px !important;
 }
 
-main.team-list .box__top h1,
-main.team-list h1.box__top {
+main:is(.team-list, .team-events) .box__top h1,
+main:is(.team-list, .team-events) h1.box__top {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 !important;
+  margin-block: 0 !important;
 }
 
-/* The clubs icon, as in the sidebar. */
-main.team-list .box__top h1::before,
-main.team-list h1.box__top::before {
-  content: '';
-  flex: none;
-  width: 36px;
-  height: 36px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/handshake.svg') center /
-    contain no-repeat;
+main.team-list .box__top h1 {
+  margin-inline: 0 !important;
 }
 
 main.team-list .box__top .search input {
   width: 260px;
   padding-inline-start: 38px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.75' fill='none' stroke='%23989795' stroke-width='1.8'/%3E%3Cpath d='m10.5 10.5 3.5 3.5' stroke='%23989795' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/search-01--989795.svg') !important;
   background-position: 12px center !important;
   background-repeat: no-repeat !important;
   background-size: 16px !important;
@@ -48,48 +40,49 @@ html[dir='rtl'] main.team-list .box__top .search input {
   background-position: calc(100% - 12px) center !important;
 }
 
-/* Desktop only (Lichess's top bar holds the top edge below 1020px): the menu and title bar stay
- * put while the cards scroll, the bar's shadow showing once stuck (as in simul.css). */
-@media (min-width: 1020px) {
-  /* Widened to cover the shadows of cards passing under it; no more, the menu is 10px away. */
-  main.team-list .box__top {
-    container-type: scroll-state;
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    margin-inline: -8px !important;
-    padding-inline: 8px !important;
-    background: var(--cdc-bg-page);
-  }
+/* The side menu: an icon tile per link (tiles in pages/headings-menus.css); signed in, it
+ * has the user's teams, their news and events, those they lead, the requests and a new team. */
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/all'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/all'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-group.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
+}
 
-  main.team-list .box__top::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
-    height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
-    opacity: 0;
-    transition: opacity 0.2s !important;
-    pointer-events: none;
-  }
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/me'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/me'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
 
-  @container scroll-state(stuck: top) {
-    main.team-list .box__top::after {
-      opacity: 1;
-    }
-  }
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/updates'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/updates'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/news.svg');
+  --ln-ext-nav-color: var(--ln-ext-green);
+}
 
-  main.team-list .page-menu__menu {
-    position: sticky;
-    top: 16px;
-    align-self: start;
-  }
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/events'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/events'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/calendar-03.svg');
+  --ln-ext-nav-color: var(--ln-ext-pink);
+}
 
-  /* Focused elements scroll to below the bar. */
-  html[data-cdc-has~='team-list'] {
-    scroll-padding-top: 90px;
-  }
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/leader'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/leader'],
+main.page-menu.team-edit[data-ln-ext-menu~='teams'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/crown.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/requests'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/requests'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/inbox.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
+}
+
+.subnav[data-ln-ext-nav~='teams'] a[href$='/team/new'],
+main.page-menu[data-ln-ext-menu~='teams'][data-ln-ext-nav-active$='/team/new'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/add-circle.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
 }
 
 /* ---- Grid --- */
@@ -109,7 +102,7 @@ main.team-list .slist tbody {
 
 main.team-list .slist tbody tr,
 main.team-list .slist tbody tr:nth-child(2n) {
-  --cdc-team: #81b64c;
+  --ln-ext-team: var(--ln-ext-accent);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -118,12 +111,11 @@ main.team-list .slist tbody tr:nth-child(2n) {
   align-items: end;
   column-gap: 12px;
   padding: 16px 16px 14px 76px;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 10px;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
   transition:
     background-color 0.15s,
-    border-color 0.15s,
     box-shadow 0.15s !important;
 }
 
@@ -132,26 +124,25 @@ html[dir='rtl'] main.team-list .slist tbody tr {
 }
 
 main.team-list .slist tbody tr:hover {
-  border-color: var(--cdc-card-border-hover);
-  background: var(--cdc-card-hover) !important;
-  box-shadow: var(--cdc-card-shadow-hover);
+  background: var(--ln-ext-card-hover) !important;
+  box-shadow: var(--ln-ext-card-shadow-hover);
 }
 
 /* Lichess has no team pictures: vary the avatar tints down the list. */
 main.team-list .slist tbody tr:nth-child(6n + 2) {
-  --cdc-team: #3692e7;
+  --ln-ext-team: var(--ln-ext-cyan-dark);
 }
 main.team-list .slist tbody tr:nth-child(6n + 3) {
-  --cdc-team: #e58f2a;
+  --ln-ext-team: var(--ln-ext-orange-dark);
 }
 main.team-list .slist tbody tr:nth-child(6n + 4) {
-  --cdc-team: #9b7fd8;
+  --ln-ext-team: var(--ln-ext-purple-dark);
 }
 main.team-list .slist tbody tr:nth-child(6n + 5) {
-  --cdc-team: #e0513a;
+  --ln-ext-team: var(--ln-ext-red-dark);
 }
 main.team-list .slist tbody tr:nth-child(6n + 6) {
-  --cdc-team: #26b6a6;
+  --ln-ext-team: var(--ln-ext-cyan-darker);
 }
 
 main.team-list .slist td,
@@ -174,7 +165,7 @@ main.team-list .slist td.subject {
 main.team-list .slist .team-name {
   display: block !important;
   overflow: hidden;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 16px !important;
   font-weight: 800;
   line-height: 1.35;
@@ -192,24 +183,34 @@ main.team-list .slist .team-name::after {
 
 /* Teams you're in keep Lichess's gold name. */
 main.team-list .slist .team-name.mine {
-  color: var(--cdc-brag, #e3aa24) !important;
+  color: var(--ln-ext-brag, var(--ln-ext-orange-dark)) !important;
 }
 
-/* Avatar: the group icon on a tile tinted by `--cdc-team`. */
+/* Avatar: the group icon on a tile tinted by `--ln-ext-team`. The icon is the name's glyph,
+ * masked to its Hugeicon (theme/hugeicons/), which would cut a tile drawn on it down to the
+ * icon: the tile is the cell's own. */
+main.team-list .slist td.subject::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ln-ext-team) 22%, var(--ln-ext-bg-panel));
+}
+
 main.team-list .slist .team-name::before {
   position: absolute;
   top: 16px;
   inset-inline-start: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 46px;
   height: 46px;
   margin: 0 !important;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--cdc-team) 22%, var(--cdc-bg-panel));
-  color: var(--cdc-team);
+  color: var(--ln-ext-team);
   font-size: 24px !important;
+  line-height: 46px;
+  text-align: center;
   opacity: 1 !important;
 }
 
@@ -231,8 +232,8 @@ main.team-list .slist .team-name em {
   margin-inline-start: 8px !important;
   padding: 1px 6px !important;
   border-radius: 4px !important;
-  background: #81b64c33 !important;
-  color: var(--cdc-green-hover) !important;
+  background: color-mix(in srgb, var(--ln-ext-accent) 20%, transparent) !important;
+  color: var(--ln-ext-accent-hover) !important;
   font-size: 11px !important;
   font-style: normal;
   font-weight: 800;
@@ -245,7 +246,7 @@ main.team-list .slist .team-name + span {
   overflow: hidden;
   min-height: 2.8em;
   margin-top: 4px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 13px;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -263,18 +264,23 @@ main.team-list .slist td.info p {
   align-items: center;
   gap: 6px;
   margin: 0 !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 13px;
   font-weight: 600;
   text-align: start !important;
 }
 
-/* Lichess's group glyph (U+E044) before the member count. */
+/* A group's icon before the member count, in Lichess's glyph's box (U+E044). */
 main.team-list .slist td.info p::before {
   content: '\e044';
   font-family: lichess;
   font-size: 15px;
   font-weight: 400;
+  /* The glyph keeps its box, see-through; its Hugeicon is painted in it (theme/hugeicons/). */
+  -webkit-text-fill-color: transparent;
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-group.svg') center / 1em
+    1em no-repeat;
 }
 
 main.team-list .slist td.actions {
@@ -301,13 +307,18 @@ main.team-list .slist tbody tr:has(> td:only-child) {
 }
 
 main.team-list .slist tbody tr > td:only-child {
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   text-align: center;
 }
 
-/* Lichess's mobile layout runs edge to edge: give the cards a margin. */
+/* Lichess's mobile layout runs edge to edge: the page's margins, and the search across. */
 @media (max-width: 799.98px) {
-  main.team-list .page-menu__content.box {
-    padding: 0 12px 24px !important;
+  main:is(.team-list, .team-events) .page-menu__content.box {
+    padding: 0 8px 24px !important;
+  }
+
+  main.team-list .box__top :is(.search, .search input) {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }

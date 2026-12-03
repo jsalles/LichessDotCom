@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { z } from 'zod/mini';
 import {
+  onStoredElsewhere,
   readStored,
   readStoredJson,
   removeStored,
@@ -48,13 +49,13 @@ afterEach(() => {
 });
 
 describe('storage', () => {
-  it('names every key with the cdc prefix', () => {
-    expect(StorageKey.reviewCache('abcd1234', 80, 3)).toBe('cdc-review:abcd1234:80:v3');
-    expect(SessionKey.gameStarted('abcd1234')).toBe('cdc-started:abcd1234');
-    const names = [...Object.values(StorageKey), ...Object.values(SessionKey)].filter(
-      (key): key is string => typeof key === 'string',
+  it('names every key with the ln-ext prefix', () => {
+    expect(StorageKey.reviewCache('abcd1234', 80, 3)).toBe('ln-ext-review:abcd1234:80:v3');
+    expect(SessionKey.gameStarted('abcd1234')).toBe('ln-ext-started:abcd1234');
+    const names = [...Object.values(StorageKey), ...Object.values(SessionKey)].flatMap(key =>
+      typeof key === 'string' ? [key] : [],
     );
-    for (const name of names) expect(name).toMatch(/^cdc-/);
+    for (const name of names) expect(name).toMatch(/^ln-ext-/);
   });
 
   it('reads back what it wrote, in either area, through a schema', () => {
@@ -68,36 +69,54 @@ describe('storage', () => {
   });
 
   it('reads JSON, and a value that fails its schema as missing', () => {
-    writeStoredJson('cdc-test', { a: 1 });
-    expect(readStoredJson('cdc-test', z.object({ a: z.number() }))).toEqual({ a: 1 });
-    expect(readStoredJson('cdc-test', z.object({ a: z.string() }))).toBeNull();
-    localStorage.setItem('cdc-test', '{');
-    expect(readStoredJson('cdc-test', z.unknown())).toBeNull();
+    writeStoredJson('ln-ext-test', { a: 1 });
+    expect(readStoredJson('ln-ext-test', z.object({ a: z.number() }))).toEqual({ a: 1 });
+    expect(readStoredJson('ln-ext-test', z.object({ a: z.string() }))).toBeNull();
+    localStorage.setItem('ln-ext-test', '{');
+    expect(readStoredJson('ln-ext-test', z.unknown())).toBeNull();
   });
 
   it('loses only the value when the storage is full', () => {
     const setItem = fillStorage();
     expect(() => writeStored(StorageKey.coach, 2)).not.toThrow();
-    expect(() => writeStoredJson('cdc-test', { a: 1 })).not.toThrow();
+    expect(() => writeStoredJson('ln-ext-test', { a: 1 })).not.toThrow();
     expect(setItem).toHaveBeenCalledTimes(2);
   });
 
   it('writes and removes quietly on a blocked storage, but reads throw', () => {
     blockStorage();
     expect(() => writeStored(StorageKey.coach, 2)).not.toThrow();
-    expect(() => writeStoredJson('cdc-test', { a: 1 }, 'session')).not.toThrow();
+    expect(() => writeStoredJson('ln-ext-test', { a: 1 }, 'session')).not.toThrow();
     expect(() => removeStored(StorageKey.coach)).not.toThrow();
-    expect(storedKeys('cdc-')).toEqual([]);
+    expect(storedKeys('ln-ext-')).toEqual([]);
     // Read as missing, a once-per-game check would pass on every load.
     expect(() => readStored(StorageKey.coach, z.string())).toThrow('denied');
-    expect(() => readStoredJson('cdc-test', z.unknown(), 'session')).toThrow('denied');
+    expect(() => readStoredJson('ln-ext-test', z.unknown(), 'session')).toThrow('denied');
+  });
+
+  it('hears another tab change one of its keys or clear them all, until stopped', () => {
+    const heard = vi.fn<() => void>();
+    const stop = onStoredElsewhere([StorageKey.coach, StorageKey.board], heard);
+    window.dispatchEvent(new StorageEvent('storage', { key: StorageKey.name }));
+    window.dispatchEvent(
+      new StorageEvent('storage', { key: StorageKey.coach, storageArea: sessionStorage }),
+    );
+    expect(heard).not.toHaveBeenCalled();
+    window.dispatchEvent(
+      new StorageEvent('storage', { key: StorageKey.board, storageArea: localStorage }),
+    );
+    window.dispatchEvent(new StorageEvent('storage', { key: null }));
+    expect(heard).toHaveBeenCalledTimes(2);
+    stop();
+    window.dispatchEvent(new StorageEvent('storage', { key: StorageKey.coach }));
+    expect(heard).toHaveBeenCalledTimes(2);
   });
 
   it('lists the keys with a prefix', () => {
     localStorage.clear();
-    writeStored('cdc-review:a', 1);
-    writeStored('cdc-review:b', 2);
-    writeStored('cdc-coach', 3);
-    expect(storedKeys('cdc-review:').toSorted()).toEqual(['cdc-review:a', 'cdc-review:b']);
+    writeStored('ln-ext-review:a', 1);
+    writeStored('ln-ext-review:b', 2);
+    writeStored('ln-ext-coach', 3);
+    expect(storedKeys('ln-ext-review:').toSorted()).toEqual(['ln-ext-review:a', 'ln-ext-review:b']);
   });
 });

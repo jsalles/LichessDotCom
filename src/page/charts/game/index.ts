@@ -1,7 +1,7 @@
 import type { Feature } from '#shared/features.ts';
 import { queryOne } from '#shared/dom.ts';
+import { GAME_PAGE } from '#shared/game-path.ts';
 import { analysis as pageAnalysis, type Analysis } from '#page/lichess/analysis.ts';
-import { GAME_PAGE } from '#page/lichess/pages.ts';
 import { advantageSpec, moveTimesSpec } from './specs.ts';
 import { PlyChart, type PlyChartSpec } from './plot.ts';
 
@@ -25,7 +25,7 @@ const SLOTS: readonly ChartSlot[] = [
     container: '#acpl-chart-container',
     spec: advantageSpec,
     // The server analysis comes in as it runs.
-    key: analysis => String(analysis.mainline.filter(node => node.eval !== undefined).length),
+    key: analysis => String(analysis.gameLine.filter(node => node.eval !== undefined).length),
   },
   {
     container: '#movetimes-chart-container',
@@ -61,7 +61,7 @@ function start(): void {
   setInterval(() => {
     const analysis = pageAnalysis();
     if (!analysis || analysis.synthetic) return;
-    const ply = analysis.onMainline ? analysis.node.ply : null;
+    const ply = analysis.onGameLine ? analysis.node.ply : null;
     for (const slot of SLOTS) {
       const chart = sync(analysis, slot, mounted.get(slot));
       if (!chart) continue;

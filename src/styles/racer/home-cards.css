@@ -1,0 +1,138 @@
+/* ---- Puzzle Racer's home: how a race goes, and the other challenges --- */
+
+/* Under the scene (home.css), cards of ours (content/pages/racer-home.ts): the race's rules
+ * on Hugeicon tiles, then links to the other puzzle challenges in the sidebar's pictures. */
+
+.ln-ext-racer-about {
+  display: flex;
+  grid-area: more;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.ln-ext-racer-steps,
+.ln-ext-racer-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ln-ext-racer-more__title {
+  margin: 6px 0 -4px !important;
+  padding: 0 !important;
+  border: none !important;
+  color: var(--ln-ext-text-dim) !important;
+  font: 700 13px var(--ln-ext-font) !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+.ln-ext-racer-more__title::after {
+  content: none !important;
+}
+
+.ln-ext-racer-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--ln-ext-card-bg);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s !important;
+}
+
+.ln-ext-racer-steps .ln-ext-racer-card {
+  align-items: flex-start;
+}
+
+.ln-ext-racer-card__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+/* A step's Hugeicon at full strength over its tile at a quarter (pages/menu-titles.css). */
+.ln-ext-racer-steps .ln-ext-racer-card__icon {
+  background: var(--ln-ext-racer-color);
+  mask:
+    var(--ln-ext-racer-glyph) center / 24px no-repeat,
+    linear-gradient(#0000003d, #0000003d);
+}
+
+.ln-ext-racer-card[data-ln-ext-racer='same'] {
+  --ln-ext-racer-color: var(--ln-ext-cyan);
+  --ln-ext-racer-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/puzzle.svg');
+}
+
+.ln-ext-racer-card[data-ln-ext-racer='time'] {
+  --ln-ext-racer-color: var(--ln-ext-orange);
+  --ln-ext-racer-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/clock-01.svg');
+}
+
+.ln-ext-racer-card[data-ln-ext-racer='combo'] {
+  --ln-ext-racer-color: var(--ln-ext-pink);
+  --ln-ext-racer-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/fire.svg');
+}
+
+/* The other challenges in the sidebar's pictures (AGENTS.md, "One picture per page"). */
+.ln-ext-racer-more .ln-ext-racer-card__icon {
+  background: var(--ln-ext-racer-picture) center / contain no-repeat;
+}
+
+.ln-ext-racer-card[data-ln-ext-racer='storm'] {
+  --ln-ext-racer-picture: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/puzzle-storm.webp');
+}
+
+.ln-ext-racer-card[data-ln-ext-racer='streak'] {
+  --ln-ext-racer-picture: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/puzzle-streak.webp');
+}
+
+.ln-ext-racer-card[data-ln-ext-racer='themes'] {
+  --ln-ext-racer-picture: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/puzzle-themes.webp');
+}
+
+a.ln-ext-racer-card:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--ln-ext-card-border),
+    var(--ln-ext-card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* The hover bridge: the strip the lift leaves, and the border (styles/hover-bridges.test.ts). */
+
+a.ln-ext-racer-card:hover::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3px;
+}
+
+.ln-ext-racer-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ln-ext-racer-card__text b {
+  color: var(--ln-ext-text-strong);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ln-ext-racer-card__text span {
+  color: var(--ln-ext-text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 799.29px) {
+  .ln-ext-racer-steps,
+  .ln-ext-racer-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -27,17 +27,21 @@ export const MOVE_CLASSES: readonly MoveClass[] = [
   'blunder',
 ];
 
+// Lichess's own annotation colors (--c-mistake, --c-blunder…), its good-move
+// green a little lighter, but ours for a brilliant move (azure) and an
+// inaccuracy (indigo), which Lichess draws in two blues too close to tell apart;
+// the three good tiers in greys, under the annotated ones.
 export const CLASS_COLORS: Readonly<Record<MoveClass, string>> = {
-  brilliant: '#1cb3c8',
-  great: '#5288d6',
-  book: '#b08a63',
-  best: '#4caa48',
-  excellent: '#4caa48',
-  good: '#8aab5e',
-  inaccuracy: '#eeb422',
-  mistake: '#f2862f',
-  miss: '#e8576a',
-  blunder: '#d4322a',
+  brilliant: '#1ec8f0',
+  great: '#77ba2c',
+  book: '#ba9978',
+  best: '#a3a1ad',
+  excellent: '#96949f',
+  good: '#8a8893',
+  inaccuracy: '#8b8cf8',
+  mistake: '#e69d00',
+  miss: '#de7cd3',
+  blunder: '#df5353',
 };
 
 /** From best to worst: a mate verdict only ever makes a move's class worse. Book has no rank. */
@@ -52,10 +56,6 @@ export const RANK: readonly MoveClass[] = [
   'miss',
   'blunder',
 ];
-
-/** The counts shown over the Game Review button. */
-export type CountedClass = 'brilliant' | 'great' | 'best';
-export const COUNTED: readonly CountedClass[] = ['brilliant', 'great', 'best'];
 
 /** The summary's rows before its chevron is opened; a brilliant move joins them when there is one. */
 export const SUMMARY_ROWS: ReadonlySet<MoveClass> = new Set<MoveClass>([
@@ -99,8 +99,8 @@ const MOODS: Partial<Record<MoveClass, CoachMood>> = {
   excellent: 'happy',
   inaccuracy: 'doubt',
   mistake: 'worry',
-  miss: 'worry',
-  blunder: 'shock',
+  miss: 'sad',
+  blunder: 'angry',
 };
 
 /** How the coach's face reacts to a verdict; null keeps it neutral. */

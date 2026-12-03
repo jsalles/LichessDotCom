@@ -1,6 +1,5 @@
 import { queryOne, setData, setStyleProperty } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
-import { nonEmpty } from '#shared/text.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 import {
   formatSpent,
@@ -9,7 +8,7 @@ import {
   type Clock,
   type GameExport,
 } from './clock-times.ts';
-import { gameIdFrom } from './game-id.ts';
+import { currentGameId } from './current-game.ts';
 
 // Move times, once a game is over: the time spent on each move, with a bar
 // scaled to the longest think (styles/game/game-over.css). The move list is
@@ -44,13 +43,6 @@ async function fetchExport(id: string): Promise<GameExport | null> {
   }
 }
 
-// TV shows its games at /tv/<channel>, so the path has no game id. Once a game
-// is over, the analysis button links to the game.
-function currentGameId(): string | null {
-  const link = document.querySelector('main.round :is(i5d, rm6) a.analysis')?.getAttribute('href');
-  return gameIdFrom(nonEmpty(link) ?? location.pathname);
-}
-
 // The list starts with a move number, and the moves use the other tag.
 function moveElements(list: HTMLElement, result: HTMLElement): HTMLElement[] {
   const indexTag = list.firstElementChild?.tagName;
@@ -68,8 +60,8 @@ function showTimes(moves: readonly HTMLElement[], spent: readonly number[]): voi
   for (const [i, move] of moves.entries()) {
     const time = spent[i];
     if (time === undefined) continue;
-    setData(move, 'cdcTime', formatSpent(time));
-    setStyleProperty(move, '--cdc-time', (time / longest).toFixed(3));
+    setData(move, 'lnExtTime', formatSpent(time));
+    setStyleProperty(move, '--ln-ext-time', (time / longest).toFixed(3));
   }
 }
 
@@ -107,7 +99,7 @@ const sameDrawn = (drawn: Drawn, previous: Drawn | null): boolean =>
   drawn.lastMove === previous.lastMove &&
   drawn.spent === previous.spent &&
   // snabbdom may have put back a move without our attributes.
-  drawn.lastMove?.dataset.cdcTime !== undefined;
+  drawn.lastMove?.dataset.lnExtTime !== undefined;
 
 // Into the game it was asked for, which may no longer be the one shown.
 async function loadTimes(times: GameTimes): Promise<void> {
@@ -149,7 +141,7 @@ export function createMoveTimes(): MoveTimes {
     if (missing) retryWhenDue(game);
     if (!game.spent || game.spent.length === 0) return;
     showTimes(moves, game.spent);
-    setData(list, 'cdcTimes', '');
+    setData(list, 'lnExtTimes', '');
     // Lagging times are drawn again as each retry comes back.
     drawn = missing && game.tries < MAX_TRIES ? null : shape;
   }

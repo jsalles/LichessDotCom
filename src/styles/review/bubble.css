@@ -1,270 +1,397 @@
 /* ---- Coach bubble --- */
 
-@media (min-width: 1020px) {
-  .cdc-bubble {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 56px;
-    margin-top: max(0px, var(--cdc-tip) - var(--cdc-bubble-h, 56px) / 2);
-    box-sizing: border-box;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: #fff;
-    color: #312e2b;
-  }
+/* The coach types its words out one by one (shared/coach-voice.ts, review/view/stream.ts):
+   hidden words keep their place, then fade in. At every width: the Learn stages' coach
+   speaks on phones too. */
+.ln-ext-w--off {
+  visibility: hidden;
+}
 
-  /* The tail: a horn from the bubble's left edge, overlapping it by 1px so there's no
-     seam. The bubble's min-height keeps it clear of the rounded corners. */
-  .cdc-bubble::before {
-    content: '';
-    position: absolute;
-    left: -17px;
-    top: calc(min(50%, var(--cdc-tip)) - 15px);
-    width: 18px;
-    height: 25px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 69'%3E%3Cpath fill='%23fff' d='M49 0A49 42 0 0 1 0 42A49 27 0 0 0 49 69H50V0z'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
-  }
+.ln-ext-w--in {
+  animation: ln-ext-w-in 0.28s ease-out;
+}
 
-  .cdc-bubble__row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+@keyframes ln-ext-w-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
   }
+}
 
-  .cdc-bubble__title {
-    flex: 1;
-    margin: 0;
-    color: #312e2b;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
+.ln-ext-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  margin-top: max(0px, var(--ln-ext-tip) - var(--ln-ext-bubble-h, 56px) / 2);
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ln-ext-white);
+  color: var(--ln-ext-ink);
+}
 
-  .cdc-fig {
-    margin-right: 2px;
-    font-family: 'Noto Chess', var(--cdc-font);
-    font-size: 1.15em;
-    font-weight: 400;
-    line-height: 1;
-  }
+/* The tail: a horn from the bubble's left edge, overlapping it by 1px so there's no
+   seam. The bubble's min-height keeps it clear of the rounded corners. */
+.ln-ext-bubble::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: calc(min(50%, var(--ln-ext-tip)) - 15px);
+  width: 18px;
+  height: 25px;
+  background: var(--ln-ext-bubble-tail) center / 100% 100% no-repeat;
+}
 
-  .cdc-bubble__eval {
-    flex: none;
-    padding: 3px 7px;
-    border-radius: 4px;
-    background: #e8e7e6;
-    color: #312e2b;
-    font-size: 13px;
-    font-weight: 800;
-  }
+.ln-ext-bubble__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  .cdc-bubble__eval--black {
-    background: #312e2b;
-    color: #fff;
-  }
+.ln-ext-bubble__title {
+  flex: 1;
+  margin: 0;
+  color: var(--ln-ext-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
 
-  .cdc-bubble__sub {
-    margin: 6px 0 0;
-    color: #312e2b;
-    font-size: 14px;
-    line-height: 1.35;
-  }
+.ln-ext-fig {
+  margin-right: 2px;
+  font-family: 'Noto Chess', var(--ln-ext-font);
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+}
 
-  /* Up to three lines; the review drops the second sentence rather than cut it. */
-  .cdc-bubble__sub {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
+.ln-ext-bubble__eval {
+  flex: none;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ln-ext-ink) 12%, var(--ln-ext-white));
+  color: var(--ln-ext-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
 
-  /* Explain's button under its lines, which plays the best one on the board. */
-  .cdc-bubble__line {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    margin-top: 8px;
-    padding: 4px 10px 4px 6px;
-    border: none;
-    border-radius: 999px;
-    background: #ebeae8;
-    color: #312e2b;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
+.ln-ext-bubble__eval--black {
+  background: var(--ln-ext-ink);
+  color: var(--ln-ext-white);
+}
 
-  .cdc-bubble__line:hover {
-    background: #dcdad7;
-  }
+.ln-ext-bubble__sub {
+  margin: 6px 0 0;
+  color: var(--ln-ext-ink);
+  font-size: 14px;
+  line-height: 1.35;
+}
 
-  .cdc-bubble__line .cdc-i {
-    width: 16px;
-    height: 16px;
-  }
+/* Explain's button under its lines, which plays the best one on the board. */
+.ln-ext-bubble__line {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px 10px 4px 6px;
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ln-ext-ink) 12%, var(--ln-ext-white));
+  color: var(--ln-ext-ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
 
-  /* Pieces are drawn in the board's set, moves as chips led by the moving piece. Negative
-     margins keep the pieces from pushing the lines apart. */
-  .cdc-pc {
-    display: inline-block;
-    width: 1.45em;
-    height: 1.45em;
-    margin: -0.25em 0.1em -0.2em 0;
-    vertical-align: -0.35em;
-  }
+.ln-ext-bubble__line:hover {
+  background: color-mix(in srgb, var(--ln-ext-ink) 12%, var(--ln-ext-white));
+}
 
-  /* A chip's pieces are sized to its line. Inline, its padding doesn't push the lines
-     apart, and a period after it can't wrap alone as it could after an inline-block. */
-  .cdc-mv {
-    display: inline;
-    padding: 0.05em 0.3em 0.05em 0.1em;
-    border-radius: 6px;
-    background: #ebeae8;
-    font-weight: 700;
-    line-height: 1.3;
-    vertical-align: -0.05em;
-    white-space: nowrap;
-  }
+.ln-ext-bubble__line .ln-ext-i {
+  width: 16px;
+  height: 16px;
+}
 
-  .cdc-mv .cdc-pc {
-    width: 1.3em;
-    height: 1.3em;
-    margin: 0 0.05em 0 0;
-    vertical-align: top;
-  }
+/* Pieces are drawn in the board's set, moves as chips led by the moving piece. Negative
+   margins keep the pieces from pushing the lines apart; the piece's foot sits on the
+   text's baseline. */
+.ln-ext-pc {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin: -0.2em 0.2em -0.1em 0;
+  vertical-align: -0.3em;
+}
 
-  .cdc-sq {
-    font-weight: 700;
-  }
+/* A chip's pieces are sized to its line. Inline, its padding doesn't push the lines
+   apart, and a period after it can't wrap alone as it could after an inline-block. */
+.ln-ext-mv {
+  display: inline;
+  padding: 0.05em 0.3em 0.05em 0.1em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ln-ext-ink) 12%, var(--ln-ext-white));
+  font-weight: 700;
+  line-height: 1.3;
+  vertical-align: -0.05em;
+  white-space: nowrap;
+}
 
-  .cdc-num {
-    white-space: nowrap;
-  }
+.ln-ext-mv .ln-ext-pc {
+  width: 1.3em;
+  height: 1.3em;
+  margin: 0 0.05em 0 0;
+  vertical-align: top;
+}
 
-  /* The review types the comment out word by word: hidden words keep their place,
-     then fade in. */
-  .cdc-w--off {
-    visibility: hidden;
-  }
+.ln-ext-sq {
+  font-weight: 700;
+}
 
-  .cdc-w--in {
-    animation: cdc-w-in 0.28s ease-out;
-  }
+/* A piece on its square reads as one word, as in the title's "♝d2". */
+.ln-ext-on {
+  white-space: nowrap;
+}
 
-  @keyframes cdc-w-in {
-    from {
-      opacity: 0;
-      filter: blur(2px);
-    }
-  }
+.ln-ext-on .ln-ext-pc {
+  margin-right: 0.05em;
+}
 
-  .cdc-review__nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 14px 16px 12px;
-  }
+.ln-ext-num {
+  white-space: nowrap;
+}
 
-  .cdc-review__nav .cdc-btn {
-    min-width: 0;
-    gap: 6px;
-    overflow: hidden;
-    font-size: 14px;
-    white-space: nowrap;
-  }
+/* Thirds, quarters with Retry; Explain, Best and Retry fold away when they've nothing to
+   do, and only Next grows into their room. Margins, not a gap, so a folded button leaves
+   none. */
+.ln-ext-review__nav {
+  display: flex;
+  padding: 14px 16px 12px;
+}
 
-  .cdc-review__nav .cdc-btn:not(.cdc-btn--green) .cdc-i {
-    color: var(--cdc-text-dim);
-  }
+.ln-ext-review__nav .ln-ext-btn {
+  flex: 1 1 calc((100% - 16px) / 3);
+  min-width: 0;
+  gap: 6px;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  transition:
+    flex-basis 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s,
+    background-color 0.15s !important;
+}
 
-  .cdc-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 44px;
-    text-align: center;
-    border: none;
-    border-radius: 6px;
-    background: var(--cdc-btn-grey);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
-    box-shadow: var(--cdc-btn-grey-shadow);
-  }
+.ln-ext-review__nav .ln-ext-btn:not(.ln-ext-btn--green) {
+  flex-grow: 0;
+  margin-inline-end: 8px;
+}
 
-  .cdc-btn:hover:not(:disabled) {
-    background: var(--cdc-btn-grey-hover);
-  }
+.ln-ext-review__nav .ln-ext-btn:not(.ln-ext-btn--green):disabled {
+  flex-basis: 0;
+  margin-inline-end: 0;
+  padding-inline: 0;
+  opacity: 0;
+}
 
-  .cdc-btn--green {
-    background: var(--cdc-btn-green);
-    text-shadow: 0 1px 1px #00000033;
-    box-shadow: var(--cdc-btn-green-shadow);
-  }
+.ln-ext-review__nav .ln-ext-btn:not(.ln-ext-btn--green) .ln-ext-i {
+  color: var(--ln-ext-text-dim);
+}
 
-  .cdc-btn--green:hover:not(:disabled) {
-    background: var(--cdc-btn-green-hover);
-  }
+.ln-ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  text-align: center;
+  border: none;
+  border-radius: 6px;
+  background: var(--ln-ext-btn-grey);
+  color: var(--ln-ext-text-strong);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+}
 
-  .cdc-btn:disabled {
-    opacity: 0.5;
-    cursor: default !important;
-  }
+.ln-ext-btn:hover:not(:disabled) {
+  background: var(--ln-ext-btn-grey-hover);
+}
 
-  .cdc-btn .cdc-i {
-    width: 20px;
-    height: 20px;
-    flex: none;
-  }
+.ln-ext-btn--green {
+  background: var(--ln-ext-btn-primary);
+  color: var(--ln-ext-white);
+  text-shadow: 0 1px 1px #00000033;
+  box-shadow: var(--ln-ext-btn-primary-shadow);
+}
 
-  .cdc-btn--on .cdc-i {
-    color: #f7c045 !important;
-  }
+.ln-ext-btn--green:hover:not(:disabled) {
+  background: var(--ln-ext-btn-primary-hover);
+}
 
-  .cdc-review__foot .cdc-btn {
-    width: 100%;
-    height: 56px;
-    font-size: 20px;
-  }
+.ln-ext-btn:disabled {
+  opacity: 0.5;
+  cursor: default !important;
+}
 
-  /* Lichess's "Learn from your mistakes", under Start Review. */
-  .cdc-review__foot .cdc-btn.cdc-review__learn {
-    height: 40px;
-    margin-top: 8px;
-    color: var(--cdc-text);
-    font-size: 15px;
-  }
+.ln-ext-btn .ln-ext-i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
 
-  /* ---- Controls --- */
+.ln-ext-btn--on .ln-ext-i {
+  color: var(--ln-ext-orange-dark) !important;
+}
 
-  #cdc-review-controls {
-    grid-area: rctrl;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    margin-left: var(--cdc-gap);
-    padding: 10px 8px 18px;
-    box-sizing: border-box;
-    border-top: 1px solid var(--cdc-border);
-    border-radius: 0 0 6px 6px;
-    background: var(--cdc-bg-panel-dark);
-  }
+.ln-ext-review__foot {
+  display: flex;
+  gap: 10px;
+}
 
-  #cdc-review-controls .cdc-btn {
-    height: 100%;
-    color: var(--cdc-text);
-    cursor: pointer;
-  }
+.ln-ext-review__foot .ln-ext-btn {
+  flex: 1.4;
+  height: 52px;
+  font-size: 18px;
+}
 
-  #cdc-review-controls .cdc-i {
-    width: 26px;
-    height: 26px;
-  }
+/* Lichess's "Learn from your mistakes", beside Start Debrief. */
+.ln-ext-review__foot .ln-ext-btn.ln-ext-review__learn {
+  flex: 1;
+  padding-inline: 14px;
+  color: var(--ln-ext-text);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* ---- Controls --- */
+
+#ln-ext-review-controls {
+  grid-area: rctrl;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-left: var(--ln-ext-gap);
+  padding: 10px 8px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--ln-ext-border);
+  border-radius: 0 0 6px 6px;
+  background: var(--ln-ext-bg-panel-dark);
+}
+
+#ln-ext-review-controls .ln-ext-btn {
+  height: 100%;
+  color: var(--ln-ext-text);
+  cursor: pointer;
+}
+
+#ln-ext-review-controls .ln-ext-i {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---- The coach's card --- */
+
+/* The coach and its remark share one card, the coach standing on its bottom edge, the
+   remark beside it: no white bubble, no tail. */
+#ln-ext-review .ln-ext-coach {
+  position: relative;
+  align-items: flex-end;
+  /* Room for its arms at its sides (the fox's reach the farthest): the card cuts it only
+     at its feet and over its hops. */
+  gap: 18px;
+  margin: 0 12px;
+  padding: 0 14px 0 24px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ln-ext-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+/* The live coach's canvas spills past the avatar's sides, so its arms and tail show, and
+   above its head, so its hops do: only the card cuts it. The framing stays the avatar's
+   (mascot/stage.ts). */
+#ln-ext-review .ln-ext-coach__face canvas {
+  top: -50%;
+  left: -40%;
+  width: 180%;
+  height: 150%;
+}
+
+/* The move's time, in the card's corner over the coach's head; the coach's advice on it,
+   when there's some, in its tooltip (view/verdict.ts). */
+#ln-ext-review .ln-ext-coach > .ln-ext-tag--time {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: color-mix(in srgb, var(--ln-ext-tag) 16%, var(--ln-ext-bg-raised));
+  pointer-events: none;
+}
+
+#ln-ext-review .ln-ext-coach > .ln-ext-tag--time[data-ln-ext-tip] {
+  cursor: help;
+  pointer-events: auto;
+}
+
+/* The verdict stays on top, the rest scrolls under it once the review has dropped the
+   trajectory (view/stream.ts). Short, the bubble is centered on the card. */
+#ln-ext-review .ln-ext-bubble {
+  align-self: stretch;
+  justify-content: safe center;
+  min-height: 0;
+  margin-top: 0;
+  padding: 10px 0 0;
+  background: transparent;
+  color: var(--ln-ext-text);
+}
+
+/* The bottom gap is the scrolling part's own (bubble-parts.css), so it scrolls to the
+   card's edge; a bubble without one keeps it. */
+#ln-ext-review .ln-ext-bubble > :last-child:not(.ln-ext-bubble__body) {
+  margin-bottom: 10px;
+}
+
+#ln-ext-review .ln-ext-bubble::before {
+  display: none;
+}
+
+#ln-ext-review .ln-ext-bubble__title {
+  color: var(--ln-ext-text-strong);
+}
+
+/* A title alone, not in a verdict's row, keeps its height, so the card centers it. */
+#ln-ext-review .ln-ext-bubble > .ln-ext-bubble__title {
+  flex: none;
+}
+
+#ln-ext-review .ln-ext-bubble__sub {
+  color: var(--ln-ext-neutral-13);
+}
+
+#ln-ext-review .ln-ext-bubble .ln-ext-mv,
+#ln-ext-review .ln-ext-bubble__line,
+#ln-ext-review .ln-ext-bubble__line:hover {
+  background: var(--ln-ext-neutral-8);
+  color: var(--ln-ext-text-strong);
+}
+
+/* On the card, White's chip stays pale and Black's dark one gets an edge. */
+#ln-ext-review .ln-ext-bubble__eval--black {
+  background: var(--ln-ext-ink);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border-hover);
+}
+
+/* The technical side of the comment, its moves and squares, below the plain words. */
+.ln-ext-say--detail {
+  display: block;
+  margin-top: 0.4em;
+  color: var(--ln-ext-text-dim);
+  font-size: 0.92em;
 }

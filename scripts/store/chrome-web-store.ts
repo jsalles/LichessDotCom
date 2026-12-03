@@ -6,7 +6,7 @@ import { fetchJson, PublishError } from './http.ts';
 // Sends the store zip to the Chrome Web Store and submits it for review, with
 // the store's API v2.
 
-export const ITEM_ID = 'fpfdkingmfhfgpjkbnngdianoohlgeho';
+export const ITEM_ID = 'diklhheikbkkodchopfhidgjkdjdjpla';
 export const API = 'https://chromewebstore.googleapis.com';
 const SCOPE = 'https://www.googleapis.com/auth/chromewebstore';
 const UPLOAD_CHECKS = 60;
@@ -21,6 +21,9 @@ const StatusSchema = z.object({
   ),
   lastAsyncUploadState: z.optional(z.string()),
 });
+
+// Its answer says nothing we use.
+const CancelSchema = z.looseObject({});
 
 // Loose, so a failed upload is reported with everything the store said.
 const UploadSchema = z.looseObject({
@@ -65,22 +68,25 @@ function channelVersion(channels: Channels): string | undefined {
 const fetchStatus = ({ item, auth }: Session): Promise<z.infer<typeof StatusSchema>> =>
   fetchJson(`${API}/v2/${item}:fetchStatus`, StatusSchema, { headers: auth });
 
-// The store reviews one submission at a time: say so rather than have the
-// upload fail on it.
-async function checkNothingInReview(
+// The store reviews one submission at a time, and a draft in review can't
+// take a new package: the newer version replaces the one in review. The
+// store allows six cancellations a day.
+async function cancelPendingReview(
   session: Session,
   version: string,
   log: (line: string) => void,
 ): Promise<void> {
   const status = await fetchStatus(session);
   const live = channelVersion(status.publishedItemRevisionStatus?.distributionChannels);
-  log(`On the store: ${live ?? 'nothing yet'}. Sending ${version}.`);
+  log(`On the store: ${live ?? 'nothing yet'}.`);
   const pending = status.submittedItemRevisionStatus;
   if (pending?.state !== 'PENDING_REVIEW') return;
+  await fetchJson(`${API}/v2/${session.item}:cancelSubmission`, CancelSchema, {
+    method: 'POST',
+    headers: session.auth,
+  });
   const inReview = channelVersion(pending.distributionChannels) ?? 'a version';
-  throw new PublishError(
-    `${inReview} is still in review: wait for it, or cancel it in the dashboard, then run this again`,
-  );
+  log(`Cancelled the review of ${inReview}: ${version} takes its place.`);
 }
 
 async function upload(
@@ -127,7 +133,8 @@ export async function publishToChromeWebStore(options: PublishOptions): Promise<
     item: `publishers/${options.publisherId}/items/${ITEM_ID}`,
     auth: await authorize(options.serviceAccount, SCOPE),
   };
-  await checkNothingInReview(session, options.version, log);
+  await cancelPendingReview(session, options.version, log);
+  log(`Sending ${options.version}.`);
   await upload(session, options);
   await submit(session, options.version, log);
 }

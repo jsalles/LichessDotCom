@@ -6,7 +6,7 @@ export const IMAGE = 'data:image/png;base64,iVBORw0KGgo=';
 export const SOUND = 'data:audio/mpeg;base64,SUQz';
 
 /** Twelve SVGs, each naming its pack and piece. */
-export const pieceImages = (tag: string): NonNullable<Pack['pieces']> =>
+const pieceImages = (tag: string): NonNullable<Pack['pieces']> =>
   PiecesSchema.parse(
     Object.fromEntries(
       PIECE_NAMES.map(name => [
@@ -29,4 +29,9 @@ export function fakePack(
     ...(parts.includes('board') && { board: { image: IMAGE, light: '#eeeeee', dark: '#333333' } }),
     ...(parts.includes('sound') && { sounds: { capture: SOUND } }),
   };
+}
+
+/** One of the boards or piece sets a pack.json at `source` lists, under `packName`. */
+export function listedPack(source: string, part: 'board' | 'piece', name: string): Pack {
+  return { ...fakePack(`${source}#${part}:${name}`, [part]), name, packName: 'Set' };
 }

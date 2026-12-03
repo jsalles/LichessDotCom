@@ -7,7 +7,7 @@ import start from './fixtures/legacy-start.json' with { type: 'json' };
 
 afterEach(() => {
   document.body.innerHTML = '';
-  document.documentElement.classList.remove('cdc-tv-still');
+  document.documentElement.classList.remove('ln-ext-tv-still');
   Reflect.deleteProperty(document, 'referrer');
   history.replaceState(null, '', '/');
 });
@@ -26,13 +26,30 @@ describe('TV intro', () => {
       Object.defineProperty(document, 'referrer', { value: referrer, configurable: true });
       vi.spyOn(performance, 'getEntriesByType').mockReturnValue([navigation(scenario.type)]);
       markStillIntro();
-      expect(document.documentElement.classList.contains('cdc-tv-still')).toBe(scenario.still);
+      expect(document.documentElement.classList.contains('ln-ext-tv-still')).toBe(scenario.still);
     },
   );
+
+  // The current games load again for each channel too.
+  it.each([
+    { path: '/games/blitz', referrer: '/games', still: true },
+    { path: '/games', referrer: '/games/bullet', still: true },
+    { path: '/games', referrer: '/tv', still: false },
+    { path: '/games', referrer: '/', still: false },
+  ])('keeps it still on $path from $referrer: $still', ({ path, referrer, still }) => {
+    history.replaceState(null, '', path);
+    Object.defineProperty(document, 'referrer', {
+      value: `${location.origin}${referrer}`,
+      configurable: true,
+    });
+    vi.spyOn(performance, 'getEntriesByType').mockReturnValue([navigation('navigate')]);
+    markStillIntro();
+    expect(document.documentElement.classList.contains('ln-ext-tv-still')).toBe(still);
+  });
 });
 
-function render(clientHeight: number): HTMLElement {
-  document.body.innerHTML = legacy.html;
+function render(clientHeight: number, html = legacy.html): HTMLElement {
+  document.body.innerHTML = html;
   const list = document.querySelector('.subnav__inner');
   const active = document.querySelector('a.tv-channel.active');
   if (!(list instanceof HTMLElement) || !active) throw new Error('no channels');
@@ -42,7 +59,7 @@ function render(clientHeight: number): HTMLElement {
   return list;
 }
 const tips = (): (string | null)[] =>
-  queryAll(document, 'a.tv-channel', HTMLElement).map(channel => channel.dataset.cdcTip ?? null);
+  queryAll(document, 'a.tv-channel', HTMLElement).map(channel => channel.dataset.lnExtTip ?? null);
 
 describe('TV channels', () => {
   it('gives each channel its tooltip and scrolls to the one on air, as the original did', () => {
@@ -50,13 +67,27 @@ describe('TV channels', () => {
     syncChannels();
     expect(tips()).toEqual(legacy.tips);
     expect(list.scrollTop).toBe(legacy.scrollTop);
-    expect(list.dataset.cdcTv !== undefined).toBe(legacy.marked);
+    expect(list.dataset.lnExtTv !== undefined).toBe(legacy.marked);
   });
 
   it('waits for the column to have a height', () => {
     const list = render(0);
     syncChannels();
-    expect(list.dataset.cdcTv).toBeUndefined();
+    expect(list.dataset.lnExtTv).toBeUndefined();
+    expect(tips().every(tip => tip === null)).toBe(true);
+  });
+
+  // Its column is wide enough for the names at every width.
+  it('scrolls the current games’ channels too, with no tooltips', () => {
+    const games = legacy.html
+      .replace(
+        '<main class="round tv-single"><div class="round__side">',
+        '<main class="page-menu tv-games"><aside class="page-menu__menu">',
+      )
+      .replace(/<\/div><\/main>$/, '</aside></main>');
+    const list = render(legacy.clientHeight, games);
+    syncChannels();
+    expect(list.scrollTop).toBe(legacy.scrollTop);
     expect(tips().every(tip => tip === null)).toBe(true);
   });
 

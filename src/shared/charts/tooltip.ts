@@ -1,7 +1,7 @@
 import { setStyleProperty } from '#shared/dom.ts';
 import { type SafeHtml, setHtml } from '#shared/html.ts';
 
-const ON = 'cdc-rchart__tip--on';
+const ON = 'ln-ext-rchart__tip--on';
 
 interface Beside {
   /** The x the tooltip points at. */
@@ -18,7 +18,7 @@ export function tipLeft({ anchor, width, gap, limit }: Beside): number {
   return anchor + gap + width > limit ? anchor - gap - width : anchor + gap;
 }
 
-interface Placement {
+export interface Placement {
   readonly anchor: number;
   readonly gap: number;
   readonly limit: number;

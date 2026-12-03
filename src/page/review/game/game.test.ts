@@ -5,6 +5,7 @@ import { fixtureGame } from '#page/review/fixtures/review-script.ts';
 import { UNIT_CASES } from '#page/review/fixtures/unit-cases.ts';
 import { builtSession, fakeGame, newSession } from '#page/review/fixtures/unit-review.ts';
 import type { JudgedMove } from '#page/review/session.ts';
+import { type Analysed, DEFAULT_REVIEW_ENGINE } from '#shared/review-engine/options.ts';
 import { nearly } from '#shared/testing/numbers.ts';
 import { urgentPositions } from './analyse-game.ts';
 import { nextJob } from './analyse-records.ts';
@@ -20,6 +21,8 @@ afterEach(() => {
   Reflect.deleteProperty(window, 'site');
   localStorage.clear();
 });
+
+const STANDARD: Analysed = { depth: 16, engine: 'light' };
 
 const short = (color: string): string => (color === 'white' ? 'w' : 'b');
 
@@ -113,14 +116,15 @@ describe('nextJob without a draft', () => {
 });
 
 describe('the game’s export', () => {
-  it('reads the opening and the server analysis, White’s view', () => {
+  it('reads the opening, its code and the server analysis, White’s view', () => {
     const text = JSON.stringify({
-      opening: { ply: 7, name: 'Italian Game' },
+      opening: { ply: 7, name: 'Italian Game', eco: 'C50' },
       analysis: [{ eval: 30 }, { mate: 2 }, { mate: -1 }, {}, { eval: -500 }],
     });
     const found = readExport(text, 5);
     expect(found?.bookPly).toBe(7);
     expect(found?.openingName).toBe('Italian Game');
+    expect(found?.openingEco).toBe('C50');
     expect(found?.rough[1]).toMatchObject({ cp: 30, secondLineWinChance: null, best: null });
     const noLine = { secondLineWinChance: null, best: null };
     expect(found?.rough[2]).toEqual({ mate: 2, whiteWinChance: 100, ...noLine });
@@ -134,6 +138,7 @@ describe('the game’s export', () => {
     expect(readExport('{"opening":{"ply":"3"},"analysis":7}', 10)).toEqual({
       bookPly: 0,
       openingName: '',
+      openingEco: '',
       rough: [],
     });
     expect(readExport('<!doctype html>', 10)).toBeNull();
@@ -144,9 +149,10 @@ describe('seedBooks', () => {
   it('marks the game’s book moves for the moves played off it, the last one named', () => {
     const { fixture, facade } = fakeGame('opera');
     const session = newSession();
+    session.work.nodes = facade.mainline;
     session.work.bookPly = 2;
     session.view.openingName = 'Open Game';
-    seedBooks(session, facade);
+    seedBooks(session);
     const fen = (i: number): string => fixture.nodes[i]?.fen ?? '';
     expect(session.live.books.get(fen(1))).toEqual({ book: true, name: '', eco: '' });
     expect(session.live.books.get(fen(2))).toEqual({ book: true, name: 'Open Game', eco: '' });
@@ -161,14 +167,14 @@ describe('the cache', () => {
       { cp: 20, whiteWinChance: 51.8, secondLineWinChance: 50, best: 'e2e4' },
       { mate: -2, whiteWinChance: 0, secondLineWinChance: null, best: null },
     ];
-    cacheRecords('abcdefgh', 2, records);
-    expect(localStorage.getItem('cdc-review:abcdefgh:2:v1')).toBe(
+    cacheRecords({ gameId: 'abcdefgh', positions: 2, records, analysed: STANDARD });
+    expect(localStorage.getItem('ln-ext-review:abcdefgh:2:v3')).toBe(
       '[{"cp":20,"wp":51.8,"wp2":50,"best":"e2e4"},{"mate":-2,"wp":0,"wp2":null,"best":null}]',
     );
-    expect(readCachedRecords('abcdefgh', 2)).toEqual(records);
-    expect(readCachedRecords('abcdefgh', 3)).toBeNull();
-    localStorage.setItem('cdc-review:abcdefgh:3:v1', '[1,2,3]');
-    expect(readCachedRecords('abcdefgh', 3)).toBeNull();
+    expect(readCachedRecords('abcdefgh', 2, STANDARD)?.records).toEqual(records);
+    expect(readCachedRecords('abcdefgh', 3, STANDARD)).toBeNull();
+    localStorage.setItem('ln-ext-review:abcdefgh:3:v3', '[1,2,3]');
+    expect(readCachedRecords('abcdefgh', 3, STANDARD)).toBeNull();
   });
 });
 
@@ -176,6 +182,7 @@ describe('the cache', () => {
 const cloudRun = (work: RecordsWork): RecordsRun => ({
   gameId: 'operaaaa',
   chess960: false,
+  options: DEFAULT_REVIEW_ENGINE,
   work,
   engines: () => Promise.reject(new Error('no engine')),
   whenFree: () => Promise.resolve(),

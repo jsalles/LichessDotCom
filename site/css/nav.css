@@ -1,0 +1,179 @@
+/* The bar on top: the brand, the sections' links, the GitHub star and the
+   visitor's browser's button. */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+  box-shadow: inset 0 -1px var(--line);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 60px;
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 590;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+}
+
+.links {
+  display: flex;
+  gap: 2px;
+  margin-inline: auto;
+}
+
+.links a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.links a:hover {
+  background: color-mix(in srgb, var(--glow) 5.1%, transparent);
+  color: var(--text);
+}
+
+/* The scheme's switch shows the scheme it turns to (demo/scheme.ts). */
+.scheme-switch {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.scheme-switch:hover {
+  background: color-mix(in srgb, var(--glow) 5%, transparent);
+  color: var(--text);
+}
+
+.scheme-switch .icon {
+  grid-area: 1 / 1;
+}
+
+:root[data-scheme='light'] .scheme-switch .i-sun-03,
+:root:not([data-scheme='light']) .scheme-switch .i-moon-02 {
+  visibility: hidden;
+}
+
+/* The GitHub link asks for a star, the repository's count beside (demo/stars.ts). It
+   comes before the install button, which leads the page's other buttons (base.css). */
+.star-link {
+  order: -2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 5px 0 11px;
+  border-radius: 9px;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.star-link:hover {
+  background: color-mix(in srgb, var(--glow) 5.1%, transparent);
+  color: var(--text);
+}
+
+.star-link__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px 0 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--glow) 5.9%, transparent);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Room for three digits from the first paint, whatever the count turns out to be: the
+   bar doesn't move when it arrives. */
+.star-link__count b {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: center;
+}
+
+.star-link__count .icon {
+  width: 14px;
+  height: 14px;
+  color: #f5c451;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 860px) {
+  .links {
+    display: none;
+  }
+
+  .nav-end {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav .button {
+    display: none !important;
+  }
+}
+
+/* With the scheme's switch beside, the star keeps its icon and its count. */
+@media (max-width: 420px) {
+  .star-link > span:not([class]) {
+    display: none;
+  }
+}
+
+/* The bar shows the visitor's own browser's button only. */
+.nav .firefox,
+[data-browser='firefox'] .nav .chrome {
+  display: none;
+}
+
+[data-browser='firefox'] .nav .firefox {
+  display: inline-flex;
+}

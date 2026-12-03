@@ -4,13 +4,22 @@ import { pollUntil } from '#shared/poll.ts';
 import { nonEmpty } from '#shared/text.ts';
 import { translate } from '#page/lichess/globals.ts';
 
-// Lichess's own labels for the buttons the content script adds: the game
-// page's flip button (src/content/game/board-tools.ts) and the analysis
-// controls' tools (src/content/analysis/underboard.ts). Only the page world
-// can read Lichess's translations, so this copies them onto <html>.
+// Lichess's own labels for what the content script adds: the board tools' flip
+// button (src/content/board-tools), the tournament podium's scores
+// (src/content/pages/podium.ts), the game setup's tiles (src/content/game-setup), the
+// inbox's title and status (src/content/inbox) and a waiting Rematch (src/content/game).
+// Only the page world can read Lichess's translations, so this copies them onto <html>.
 
 /** Each label's `i18n.site` key, by the data attribute it goes into. */
-const LABELS = { cdcFlipLabel: 'flipBoard', cdcToolsLabel: 'tools' };
+const LABELS = {
+  lnExtFlipLabel: 'flipBoard',
+  lnExtPointsLabel: 'points',
+  lnExtVariantLabel: 'variant',
+  lnExtTimeControlLabel: 'timeControl',
+  lnExtInboxLabel: 'inbox',
+  lnExtOnlineLabel: 'online',
+  lnExtRematchLabel: 'rematch',
+};
 
 // All come in the same table: once one is in, they all are.
 const readLabels = (): Map<string, string> | null => {
@@ -22,9 +31,10 @@ const readLabels = (): Map<string, string> | null => {
   return labels.size > 0 ? labels : null;
 };
 
-// The translations may still be on their way to a game or analysis page.
+// The translations may still be on their way to a game, analysis, tournament or home page.
 const mayCome = (): boolean =>
-  isParsing() || document.querySelector('main.round, main.analyse') !== null;
+  isParsing() ||
+  document.querySelector('main:is(.round, .analyse, .tour, .swiss, .lobby)') !== null;
 
 export const labels: Feature = {
   name: 'labels',

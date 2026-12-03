@@ -1,160 +1,167 @@
 /* ---- Eval bar --- */
 
-@media (min-width: 1020px) {
-  #cdc-evalbar {
-    grid-area: gauge;
-    display: none;
-    position: relative;
-    width: 26px;
-    margin-right: var(--cdc-gauge-gap, 10px);
-    /* Level with the squares, between the player bars if any. */
-    margin-top: calc(var(--cdc-bar, 0px) + var(--cdc-inset-t, 0px));
-    margin-bottom: calc(var(--cdc-bar, 0px) + var(--cdc-coords-off, 0px) + var(--cdc-inset-b, 0px));
-    overflow: hidden;
-    border-radius: 3px;
-    background: #403d39;
-  }
+#ln-ext-evalbar {
+  grid-area: gauge;
+  display: none;
+  position: relative;
+  width: var(--ln-ext-gauge-w, 22px);
+  margin-right: var(--ln-ext-gauge-gap, 10px);
+  /* Level with the squares, between the player bars if any, under a 3D board's room
+   * (analysis/layout.css). */
+  margin-top: calc(
+    var(--ln-ext-bar, 0px) + var(--ln-ext-board-headroom, 0px) + var(--ln-ext-inset-t, 0px)
+  );
+  margin-bottom: calc(
+    var(--ln-ext-bar, 0px) + var(--ln-ext-coords-off, 0px) + var(--ln-ext-inset-b, 0px)
+  );
+  overflow: hidden;
+  border-radius: 6px;
+  background: #3a393e;
+}
 
-  html.cdc-evalbar-on #cdc-evalbar {
-    display: block;
-  }
+html.ln-ext-evalbar-on #ln-ext-evalbar {
+  display: block;
+}
 
-  html.cdc-evalbar-on main.analyse .eval-gauge {
-    display: none !important;
-  }
+html.ln-ext-evalbar-on main.analyse .eval-gauge {
+  display: none !important;
+}
 
-  .cdc-evalbar__fill {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #fff;
-    transition: height 0.3s ease !important;
-  }
+.ln-ext-evalbar__fill {
+  position: absolute;
+  inset: 0;
+  /* Rounded at the frontier too. */
+  border-radius: 6px;
+  background: var(--ln-ext-white);
+  /* Slid rather than sized: a transform lays nothing out again as it runs. */
+  transform: translateY(calc(100% - var(--ln-ext-bar-white, 50%)));
+  transition: transform 0.3s ease !important;
+}
 
-  .cdc-evalbar--flip .cdc-evalbar__fill {
-    top: 0;
-    bottom: auto;
-  }
+.ln-ext-evalbar--flip .ln-ext-evalbar__fill {
+  transform: translateY(calc(var(--ln-ext-bar-white, 50%) - 100%));
+}
 
-  .cdc-evalbar__label {
-    position: absolute;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-family: var(--cdc-font);
-    font-size: 10px;
-    font-weight: 700;
-    z-index: 1;
-  }
+.ln-ext-evalbar__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--ln-ext-font);
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 1;
+}
 
-  .cdc-evalbar__label--white {
-    bottom: 5px;
-    color: #403d39;
-  }
-  .cdc-evalbar__label--black {
-    top: 5px;
-    color: #fff;
-  }
-  .cdc-evalbar--flip .cdc-evalbar__label--white {
-    top: 5px;
-    bottom: auto;
-  }
-  .cdc-evalbar--flip .cdc-evalbar__label--black {
-    bottom: 5px;
-    top: auto;
-  }
+.ln-ext-evalbar__label--white {
+  bottom: 5px;
+  color: #3a393e;
+}
+.ln-ext-evalbar__label--black {
+  top: 5px;
+  color: var(--ln-ext-white);
+}
+.ln-ext-evalbar--flip .ln-ext-evalbar__label--white {
+  top: 5px;
+  bottom: auto;
+}
+.ln-ext-evalbar--flip .ln-ext-evalbar__label--black {
+  bottom: 5px;
+  top: auto;
 }
 
 /* ---- Board overlay --- */
 
-#cdc-board-overlay {
+#ln-ext-board-overlay {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
 }
 
-.cdc-badge {
+/* Over the near ranks' 3D pieces (board/pieces.css), on the squares, which fill 464.5/476 of
+ * the board's box from its top (lila's board-3d.scss). */
+#main-wrap.is3d #ln-ext-board-overlay {
+  bottom: auto;
+  z-index: 10;
+  height: calc(100% * 464.5 / 476);
+}
+
+.ln-ext-badge {
   position: absolute;
   width: 4.8%;
   aspect-ratio: 1;
   transform: translate(-72%, -28%);
 }
 
-.cdc-badge svg {
+/* Lichess draws its server analysis's glyph (?!, ??) on the same corner of the same square:
+   the review's badge stands for it. */
+html:is(.ln-ext-review-summary, .ln-ext-review-moves, .ln-ext-review-live, .ln-ext-review-openings)
+  main.analyse
+  .cg-custom-svgs {
+  display: none;
+}
+
+/* The chip is translucent: a dark base under it keeps it readable on any square. */
+.ln-ext-badge svg {
   width: 100%;
   height: 100%;
+  border-radius: 25%;
+  background: color-mix(in srgb, var(--ln-ext-badge-c, transparent) 14%, #1a1820);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
-/* Last-move squares take the classification color (the free board's too). */
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='brilliant']
+/* Last-move squares take an annotated move's color (the free board's too); a best, excellent,
+   good or book move keeps Lichess's own. */
+html:is(
+    .ln-ext-review-moves,
+    .ln-ext-review-live,
+    .ln-ext-review-openings
+  )[data-ln-ext-cls='brilliant']
   main.analyse
   cg-board
   square.last-move {
-  background-color: rgba(28, 179, 200, 0.5) !important;
+  background-color: rgba(30, 200, 240, 0.5) !important;
 }
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='great']
+html:is(.ln-ext-review-moves, .ln-ext-review-live, .ln-ext-review-openings)[data-ln-ext-cls='great']
   main.analyse
   cg-board
   square.last-move {
-  background-color: rgba(82, 136, 214, 0.5) !important;
+  background-color: rgba(119, 186, 44, 0.5) !important;
 }
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='best']
+html:is(
+    .ln-ext-review-moves,
+    .ln-ext-review-live,
+    .ln-ext-review-openings
+  )[data-ln-ext-cls='inaccuracy']
   main.analyse
   cg-board
   square.last-move {
-  background-color: rgba(76, 170, 72, 0.5) !important;
+  background-color: rgba(139, 140, 248, 0.5) !important;
 }
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='excellent']
+html:is(
+    .ln-ext-review-moves,
+    .ln-ext-review-live,
+    .ln-ext-review-openings
+  )[data-ln-ext-cls='mistake']
   main.analyse
   cg-board
   square.last-move {
-  background-color: rgba(76, 170, 72, 0.5) !important;
+  background-color: rgba(230, 157, 0, 0.5) !important;
 }
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='good']
+html:is(.ln-ext-review-moves, .ln-ext-review-live, .ln-ext-review-openings)[data-ln-ext-cls='miss']
   main.analyse
   cg-board
   square.last-move {
-  background-color: rgba(138, 171, 94, 0.5) !important;
+  background-color: rgba(222, 124, 211, 0.5) !important;
 }
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='book']
+html:is(
+    .ln-ext-review-moves,
+    .ln-ext-review-live,
+    .ln-ext-review-openings
+  )[data-ln-ext-cls='blunder']
   main.analyse
   cg-board
   square.last-move {
-  background-color: rgba(176, 138, 99, 0.5) !important;
-}
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='inaccuracy']
-  main.analyse
-  cg-board
-  square.last-move {
-  background-color: rgba(238, 180, 34, 0.5) !important;
-}
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='mistake']
-  main.analyse
-  cg-board
-  square.last-move {
-  background-color: rgba(242, 134, 47, 0.5) !important;
-}
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='miss']
-  main.analyse
-  cg-board
-  square.last-move {
-  background-color: rgba(232, 87, 106, 0.5) !important;
-}
-html:is(.cdc-review-moves, .cdc-review-live)[data-cdc-cls='blunder']
-  main.analyse
-  cg-board
-  square.last-move {
-  background-color: rgba(212, 50, 42, 0.5) !important;
-}
-
-/* ---- Mobile --- */
-
-/* Below 1020px Lichess's mobile layout stays, without the review: its parts are only
-   styled for the desktop grid and would spill into Lichess's. */
-@media (max-width: 1019.98px) {
-  :is(#cdc-review, #cdc-review-graph, #cdc-review-controls, #cdc-evalbar, #cdc-opening) {
-    display: none !important;
-  }
+  background-color: rgba(223, 83, 83, 0.5) !important;
 }

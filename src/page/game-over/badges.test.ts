@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { queryAll } from '#shared/dom.ts';
 import { setHtml } from '#shared/html.ts';
-import { badgesMarkup, cellOf, kingBadges } from './badges.ts';
+import { cellOf } from '#shared/chess/squares.ts';
+import { badgesMarkup, kingBadges } from './badges.ts';
 import { gameOverTexts } from './texts.ts';
 
 const texts = gameOverTexts();
@@ -45,20 +46,22 @@ describe('badgesMarkup', () => {
       root,
       badgesMarkup(badges, { white: { column: 0, row: 7 }, black: { column: 4, row: 0 } }),
     );
-    const [white, black] = queryAll(root, '.cdc-end__king', HTMLElement);
-    expect(white?.className).toBe('cdc-end__king cdc-end__king--loss cdc-end__king--start');
+    const [white, black] = queryAll(root, '.ln-ext-end__king', HTMLElement);
+    expect(white?.className).toBe(
+      'ln-ext-end__king ln-ext-end__king--loss ln-ext-end__king--start',
+    );
     expect(white?.getAttribute('style')).toBe('--column:0;--row:7');
     expect(white?.textContent.trim()).toBe('Resigned');
-    expect(black?.className).toBe('cdc-end__king cdc-end__king--win cdc-end__king--below');
-    expect(black?.querySelector('.cdc-end__king-icon svg')).not.toBeNull();
+    expect(black?.className).toBe('ln-ext-end__king ln-ext-end__king--win ln-ext-end__king--below');
+    expect(black?.querySelector('.ln-ext-end__king-icon svg')).not.toBeNull();
   });
 
   it('leaves out a king it can’t find', () => {
     const badges = kingBadges({ result: 'draw', reason: 'draw', winner: null }, texts);
     const root = document.createElement('div');
     setHtml(root, badgesMarkup(badges, { white: { column: 7, row: 3 } }));
-    expect(queryAll(root, '.cdc-end__king', HTMLElement).map(king => king.className)).toEqual([
-      'cdc-end__king cdc-end__king--draw cdc-end__king--end',
+    expect(queryAll(root, '.ln-ext-end__king', HTMLElement).map(king => king.className)).toEqual([
+      'ln-ext-end__king ln-ext-end__king--draw ln-ext-end__king--end',
     ]);
   });
 });

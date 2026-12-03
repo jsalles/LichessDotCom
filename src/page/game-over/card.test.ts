@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { queryAll, queryOne } from '#shared/dom.ts';
+import { queryOne } from '#shared/dom.ts';
 import { setHtml, type SafeHtml } from '#shared/html.ts';
-import { actionsMarkup, cardClasses, cardMarkup, CHIP_COUNT } from './card.ts';
+import { cardClasses, cardMarkup, CHIP_COUNT, endCardInput, lastCardClass } from './card.ts';
 import { gameOverTexts } from './texts.ts';
 
 const texts = gameOverTexts();
@@ -15,37 +15,55 @@ function render(markup: SafeHtml): HTMLElement {
 describe('cardMarkup', () => {
   it('heads the card with the result and how it came', () => {
     const root = render(
-      cardMarkup({
-        outcome: { result: 'win', reason: 'mate', winner: 'white' },
-        texts,
-        coachId: 3,
-        opponent: '<i>bob</i>',
-      }),
+      cardMarkup(
+        endCardInput({
+          outcome: { result: 'win', reason: 'mate', winner: 'white' },
+          texts,
+          coachId: 3,
+          opponent: '<i>bob</i>',
+        }),
+      ),
     );
-    expect(root.querySelector('.cdc-end__card--win .cdc-end__title')?.textContent).toBe(
+    expect(root.querySelector('.ln-ext-end__card--win .ln-ext-end__title')?.textContent).toBe(
       'You beat <i>bob</i>!',
     );
-    expect(root.querySelectorAll('.cdc-end__counts > .cdc-end__count')).toHaveLength(CHIP_COUNT);
-    expect(root.querySelector('.cdc-end__reason')?.textContent).toBe('by checkmate');
-    // Only the words and the close button: no tile beside them.
-    const head = [...(root.querySelector('.cdc-end__head')?.children ?? [])];
-    expect(head.map(child => child.className)).toEqual(['cdc-end__titles', 'cdc-end__close']);
-    const avatar = queryOne(root, '.cdc-coach__avatar', HTMLElement);
-    expect(avatar?.dataset.cdcCoachId).toBe('3');
-    expect(avatar?.querySelector('.cdc-coach__face')).not.toBeNull();
+    expect(root.querySelectorAll('.ln-ext-end__counts > .ln-ext-end__count')).toHaveLength(
+      CHIP_COUNT,
+    );
+    expect(root.querySelector('.ln-ext-end__reason')?.textContent).toBe('Victory · by checkmate');
+    const avatar = queryOne(root, '.ln-ext-coach__avatar', HTMLElement);
+    expect(avatar?.dataset.lnExtCoachId).toBe('3');
+    expect(avatar?.querySelector('.ln-ext-coach__face')).not.toBeNull();
   });
 
-  it('leaves the reason out when the status doesn’t say', () => {
+  it('names the result alone when the status doesn’t say how it came', () => {
     const root = render(
-      cardMarkup({
-        outcome: { result: 'draw', reason: 'draw', winner: null },
-        texts,
-        coachId: 1,
-        opponent: 'bob',
-      }),
+      cardMarkup(
+        endCardInput({
+          outcome: { result: 'draw', reason: 'draw', winner: null },
+          texts,
+          coachId: 1,
+          opponent: 'bob',
+        }),
+      ),
     );
-    expect(root.querySelector('.cdc-end__title')?.textContent).toBe('Draw');
-    expect(root.querySelector('.cdc-end__reason')).toBeNull();
+    expect(root.querySelector('.ln-ext-end__title')?.textContent).toBe('Draw');
+    expect(root.querySelector('.ln-ext-end__reason')?.textContent).toBe('Draw');
+  });
+
+  // The stylesheet draws a blank in its place while it's empty (game-end-stats.css).
+  it('leaves the accuracy empty until its figure comes', () => {
+    const root = render(
+      cardMarkup(
+        endCardInput({
+          outcome: { result: 'win', reason: 'resign', winner: 'white' },
+          texts,
+          coachId: 1,
+          opponent: 'bob',
+        }),
+      ),
+    );
+    expect(root.querySelector('.ln-ext-end__accuracy b')?.textContent).toBe('');
   });
 });
 
@@ -65,21 +83,11 @@ describe('cardClasses', () => {
   });
 });
 
-describe('actionsMarkup', () => {
-  it('leads to the review, then offers Lichess’s buttons it found', () => {
-    const root = render(
-      actionsMarkup(
-        { reviewHref: '/abcd1234/white#12', newGame: 'New 5 | 3', rematch: null },
-        texts,
-      ),
-    );
-    expect(root.querySelector('a.cdc-end__review')?.getAttribute('href')).toBe(
-      '/abcd1234/white#12',
-    );
-    expect(
-      queryAll(root, '.cdc-end__btn', HTMLElement).map(button => button.dataset.cdcEnd),
-    ).toEqual(['new-game']);
-    const bare = render(actionsMarkup({ reviewHref: '/x', newGame: null, rematch: null }, texts));
-    expect(bare.querySelector('.cdc-end__more')).toBeNull();
+describe('lastCardClass', () => {
+  it('is the class the card ends on, which its folded strip counts', () => {
+    expect(lastCardClass({ best: 9, inaccuracy: 2, mistake: 1 })).toBe('mistake');
+    expect(lastCardClass({ great: 2, inaccuracy: 1 })).toBe('inaccuracy');
+    expect(lastCardClass({ brilliant: 1 })).toBe('brilliant');
+    expect(lastCardClass({ best: 3 })).toBe('good');
   });
 });

@@ -1,0 +1,376 @@
+/* ---- The settings' Board & sounds page (content/settings/looks-card.ts) --- */
+
+/* A card per part: the extension's looks, their settings, then Lichess's, each a tile with its
+ * name under it, the one shown ringed. Boards show their two top-left squares, as Lichess's
+ * thumbnails do; pieces their white knight; sounds are pills. The preview's board shows them
+ * all (content/settings/looks-preview.ts): above the cards, or beside them where there's room. */
+
+.ln-ext-settings__page[data-ln-ext-page='board'] {
+  container: ln-ext-looks-page / inline-size;
+}
+
+/* The Packs card closes the cards: its link scrolls it in under the pinned title. */
+.ln-ext-looks-page .ln-ext-packs {
+  scroll-margin-top: 100px;
+}
+
+/* Its title's badge: importing packs is still new. */
+.ln-ext-beta {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ln-ext-accent) 18%, transparent);
+  color: var(--ln-ext-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+.ln-ext-looks-page,
+.ln-ext-looks-page__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ln-ext-looks,
+.ln-ext-looks-preview {
+  --ln-ext-setting-color: var(--ln-ext-green);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/chess-01.svg');
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 20px;
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-looks[data-ln-ext-part='piece'] {
+  --ln-ext-setting-color: var(--ln-ext-purple);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/chess-pawn.svg');
+}
+
+.ln-ext-looks[data-ln-ext-part='sound'] {
+  --ln-ext-setting-color: var(--ln-ext-orange);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/music-note-01.svg');
+}
+
+.ln-ext-looks__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.ln-ext-looks > [hidden] {
+  display: none !important;
+}
+
+.ln-ext-looks__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.ln-ext-looks[data-ln-ext-part='piece'] .ln-ext-looks__grid {
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+}
+
+.ln-ext-looks[data-ln-ext-part='sound'] .ln-ext-looks__grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ln-ext-looks__sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+.ln-ext-looks__sub::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ln-ext-lift-8);
+}
+
+/* A family's section stands apart from the tiles and settings above it. */
+.ln-ext-looks__sub:not(:nth-child(1 of .ln-ext-looks__sub)) {
+  margin-top: 8px !important;
+}
+
+.ln-ext-looks__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ln-ext-text-dim);
+  font-size: 13.5px;
+}
+
+/* ---- The preview: its board, drawn in the page world (page/looks/preview.ts) --- */
+
+.ln-ext-looks-preview {
+  --ln-ext-setting-color: var(--ln-ext-blue);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/view.svg');
+
+  display: grid;
+  grid-template: 'board head' auto 'board play' 1fr / minmax(120px, 200px) minmax(0, 1fr);
+  gap: 14px 18px;
+}
+
+.ln-ext-looks-preview .ln-ext-looks__head {
+  grid-area: head;
+  margin: 0;
+}
+
+.ln-ext-looks-preview__board {
+  grid-area: board;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.ln-ext-looks-preview__board .cg-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+/* Chessground's slide, as long as page/looks/preview.ts waits for it. */
+.ln-ext-looks-preview__board piece {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.ln-ext-looks-preview__play {
+  display: inline-flex;
+  grid-area: play;
+  align-self: start;
+  justify-self: start;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ln-ext-btn-primary);
+  box-shadow: var(--ln-ext-btn-primary-shadow);
+  color: var(--ln-ext-white);
+  font: 700 14px var(--ln-ext-font);
+  cursor: pointer;
+}
+
+.ln-ext-looks-preview__play:hover {
+  background: var(--ln-ext-btn-primary-hover);
+}
+
+.ln-ext-looks-preview__play .ln-ext-hi {
+  width: 18px;
+  height: 18px;
+}
+
+/* On a phone, and beside the cards: the title, the board and the button, one under the other. */
+@container ln-ext-looks-page (max-width: 519px) {
+  .ln-ext-looks-preview {
+    grid-template: 'head' 'board' 'play' / minmax(0, 1fr);
+  }
+
+  .ln-ext-looks-preview__play {
+    justify-content: center;
+    justify-self: stretch;
+  }
+}
+
+@container ln-ext-looks-page (min-width: 700px) {
+  .ln-ext-looks-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 272px;
+    align-items: start;
+  }
+
+  .ln-ext-looks-page__cards {
+    grid-area: 1 / 1;
+  }
+
+  .ln-ext-looks-preview {
+    grid-area: 1 / 2;
+    grid-template: 'head' 'board' 'play' / minmax(0, 1fr);
+  }
+
+  .ln-ext-looks-preview__play {
+    justify-content: center;
+    justify-self: stretch;
+  }
+}
+
+/* Pinned under the page's title while the cards scroll: the stuck title is 100px high, from the
+ * window's edge (account-pinned.css). */
+@media (min-width: 1020px) {
+  @container ln-ext-looks-page (min-width: 700px) {
+    .ln-ext-looks-preview {
+      position: sticky;
+      top: calc(100px - var(--ln-ext-page-top));
+    }
+  }
+}
+
+/* ---- The tiles --- */
+
+.ln-ext-looks .ln-ext-src-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 7px 8px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  color: var(--ln-ext-text-dim);
+  font: 600 12.5px var(--ln-ext-font);
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.ln-ext-looks .ln-ext-src-item:hover {
+  color: var(--ln-ext-text-strong);
+  transform: translateY(-2px);
+}
+
+/* The hover bridge: the strip the lift leaves, and the border (styles/hover-bridges.test.ts). */
+
+.ln-ext-looks .ln-ext-src-item:hover::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3px;
+}
+
+.ln-ext-looks .ln-ext-src-item.active {
+  box-shadow: inset 0 0 0 2px var(--ln-ext-accent);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-looks .ln-ext-src-item:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 2px;
+}
+
+.ln-ext-looks .ln-ext-src-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ln-ext-looks[data-ln-ext-part='sound'] .ln-ext-src-item {
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+}
+
+.ln-ext-looks .ln-ext-src-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  border-radius: 6px;
+  background: center / cover no-repeat;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-35);
+}
+
+/* ---- Their settings (content/packs/options.ts) --- */
+
+.ln-ext-looks .ln-ext-src-option-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.ln-ext-looks .ln-ext-src-option-row[hidden] {
+  display: none;
+}
+
+.ln-ext-looks__family {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ln-ext-looks__family[hidden] {
+  display: none;
+}
+
+.ln-ext-looks .ln-ext-src-option-label {
+  min-width: 96px;
+  color: var(--ln-ext-text-dim);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ln-ext-looks .ln-ext-src-options {
+  --ln-ext-tab-bg: var(--ln-ext-bg-raised);
+  --ln-ext-tab-radius: 8px;
+
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-looks .ln-ext-src-options button {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ln-ext-text-dim);
+  font: 700 13px var(--ln-ext-font);
+  cursor: pointer;
+  transition: color 0.15s !important;
+}
+
+.ln-ext-looks .ln-ext-src-options button:hover,
+.ln-ext-looks .ln-ext-src-options button.active {
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-looks .ln-ext-src-options button.active {
+  background: var(--ln-ext-bg-raised);
+  box-shadow: 0 1px 3px var(--ln-ext-shade-40);
+}
+
+.ln-ext-looks .ln-ext-src-options[data-ln-ext-tabs] button.active {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* A phone's tiles: smaller, and the settings' pills across. */
+@media (max-width: 640px) {
+  .ln-ext-looks__grid {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  }
+
+  .ln-ext-looks .ln-ext-src-options {
+    flex: 1 1 100%;
+  }
+
+  .ln-ext-looks .ln-ext-src-options button {
+    flex: 1 1 0;
+    padding: 0 6px;
+  }
+}

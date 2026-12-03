@@ -48,7 +48,7 @@ describe('colors', () => {
   });
 
   it('gives a game rating its color by key, Blitz when unknown', () => {
-    expect(gameRatingColor('rapid')).toBe('#81b64c');
+    expect(gameRatingColor('rapid')).toBe('#77ba2c');
     expect(gameRatingColor('racingKings')).toBe('#67e8f9');
     expect(gameRatingColor('puzzle')).toBe('#45a3f5');
     expect(gameRatingColor('constructor')).toBe('#45a3f5');
@@ -66,7 +66,7 @@ describe('the tooltip', () => {
 describe('markup', () => {
   it('escapes names', () => {
     expect(chipLabel('<b>').value).toBe(
-      '<span class="cdc-rchart__swatch"></span><span class="cdc-rchart__name">&lt;b&gt;</span>',
+      '<span class="ln-ext-rchart__swatch"></span><span class="ln-ext-rchart__name">&lt;b&gt;</span>',
     );
     expect(tipRow({ color: '#fff', name: 'A & B', value: 3 }).value).toContain(
       '<span>A &amp; B</span>',
@@ -75,7 +75,7 @@ describe('markup', () => {
 
   it('puts the grid label 10px left of the line', () => {
     expect(gridLine({ y: 5, left: 46, right: 626, label: 1500 }).value).toBe(
-      '<line class="cdc-rchart__grid" x1="46" x2="626" y1="5" y2="5"/><text class="cdc-rchart__ylabel" x="36" y="5">1500</text>',
+      '<line class="ln-ext-rchart__grid" x1="46" x2="626" y1="5" y2="5"/><text class="ln-ext-rchart__ylabel" x="36" y="5">1500</text>',
     );
   });
 });

@@ -12,7 +12,7 @@ import { roughOf, type UNIT_CASES } from './unit-cases.ts';
 // Test support: a review session over a fake game, for the unit tests.
 
 /** Takes a full-depth record, unless the position has one, as the analysis does. */
-export function setDeep(session: Session, index: number, record: PositionRecord): void {
+function setDeep(session: Session, index: number, record: PositionRecord): void {
   if (session.work.deep[index]) return;
   session.work.deep[index] = record;
   seeDeep(session, index, record);
@@ -72,4 +72,17 @@ export function builtSession(build: BuildCase): Session {
     refresh(session, facade);
   }
   return session;
+}
+
+/** The game `name`, judged at full depth, its opening from the export. */
+export function judgedGame(name: string): FakeGame & { readonly session: Session } {
+  const game = fakeGame(name);
+  const { fixture, facade } = game;
+  const session = newSession();
+  session.work.nodes = facade.mainline;
+  session.work.bookPly = fixture.bookPly;
+  session.view.openingName = fixture.opening;
+  for (const [i, record] of fixture.records.entries()) setDeep(session, i, record);
+  refresh(session, facade);
+  return { ...game, session };
 }

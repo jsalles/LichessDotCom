@@ -8,7 +8,7 @@ import {
 } from './package-files.ts';
 import { tempDirs, writeFiles } from './testing.ts';
 
-const newDir = tempDirs('cdc-package-');
+const newDir = tempDirs('ln-ext-package-');
 
 // Each file holds its own name.
 async function fixture(files: readonly string[]): Promise<string> {
@@ -19,17 +19,17 @@ async function fixture(files: readonly string[]): Promise<string> {
 
 describe('packageName', () => {
   it('keeps the names the releases have always had', () => {
-    expect(packageName('chrome', '0.1.295')).toBe('LichessDotCom-v0.1.295.zip');
-    expect(packageName('chrome-store', '0.1.295')).toBe('LichessDotCom-v0.1.295-store.zip');
-    expect(packageName('firefox', '0.1.295')).toBe('LichessDotCom-v0.1.295-firefox.zip');
-    expect(packageName('source', '0.1.295')).toBe('LichessDotCom-v0.1.295-source.zip');
+    expect(packageName('chrome', '0.1.295')).toBe('LichessNeo-v0.1.295.zip');
+    expect(packageName('chrome-store', '0.1.295')).toBe('LichessNeo-v0.1.295-store.zip');
+    expect(packageName('firefox', '0.1.295')).toBe('LichessNeo-v0.1.295-firefox.zip');
+    expect(packageName('source', '0.1.295')).toBe('LichessNeo-v0.1.295-source.zip');
   });
 
   it('recognizes its own names only', () => {
     expect(isPackageName(packageName('firefox', '0.1.3'))).toBe(true);
-    expect(isPackageName('LichessDotCom-v0.1.3.zip')).toBe(true);
+    expect(isPackageName('LichessNeo-v0.1.3.zip')).toBe(true);
     expect(isPackageName('notes.zip')).toBe(false);
-    expect(isPackageName('LichessDotCom-v0.1.3.zip.part')).toBe(false);
+    expect(isPackageName('LichessNeo-v0.1.3.zip.part')).toBe(false);
   });
 });
 
@@ -51,14 +51,14 @@ describe('listPackageFiles', () => {
       'content.js',
       'content.js.map',
       'img/icons/trophy.svg',
-      'img/coaches/coach-1.webp',
+      'img/coaches/mascot-1.webp',
       'img/.DS_Store',
       '_locales/en/messages.json',
     ]);
     expect(await listPackageFiles(dir)).toEqual([
       '_locales/en/messages.json',
       'content.js',
-      'img/coaches/coach-1.webp',
+      'img/coaches/mascot-1.webp',
       'img/icons/trophy.svg',
       'manifest.json',
     ]);

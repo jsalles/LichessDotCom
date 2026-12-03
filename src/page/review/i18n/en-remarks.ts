@@ -134,32 +134,60 @@ export const remarksEn: RemarkPools = {
     'Good time to tuck the king away.',
     'Safety first. Nice castle.',
     'The rooks can now connect.',
+    'The king is tucked away.',
+    'Castled, right on time.',
   ],
   promote: [
     'A new queen joins the fight!',
     'Promotion! That pawn went all the way.',
     'The pawn’s long journey pays off.',
+    'A new piece on the board!',
+    'All the way to the last rank.',
   ],
   check: [
     'A check that keeps the initiative.',
     'Check! The opponent has to respond.',
     'Forcing play. Checks are powerful.',
+    'A check that sets the pace.',
+    'The king has to deal with this first.',
   ],
-  capture: ['Taking is right here.', 'A good capture.', 'Cashing in. Well spotted.'],
+  capture: ['Taking is right here.', 'A good capture.', 'The right piece to take.'],
   badCapture: [
     'This capture has a hidden downside.',
     'Not every capture is a good one.',
     'Grabbing material here is risky.',
+    'Taking here lets the opponent in.',
+    'A capture with a catch.',
   ],
+  // A won game: how to win it.
   winning: [
-    'This is winning. Stay focused.',
-    'The position is winning now.',
-    'Now just convert calmly.',
+    'This is winning: keep it simple, take no risks.',
+    'Winning now. Safety first: leave no counterplay.',
+    'With this lead, the finish line is in sight.',
+    'Winning now: keep the pieces safe and push on.',
+    'No hurry: a winning game is won one safe move at a time.',
   ],
   losing: ['The position is now very hard to hold.', 'This leaves a losing position.'],
+  // A lost game, a good move: how to fight on.
+  defending: [
+    'A tough position, but keep making it hard for the opponent.',
+    'When behind, look for counterplay: the opponent can still slip.',
+    'Not over yet: set problems and keep fighting.',
+    'Every good move makes the win harder for the opponent.',
+    'Hang in there: make every move count.',
+  ],
   earlyQueen: [
     'Bringing the queen out this early is risky.',
     'The queen is out early and will get chased.',
   ],
   earlyKing: ['Moving the king this early costs castling.', 'The king would rather stay safe.'],
+  // A side's first move, out of the books: the book's pool speaks of theory going on.
+  // Either side's first move, the reply included: nothing here may claim to be
+  // the game's own first move.
+  firstMove: [
+    'A classic way to start.',
+    'A popular choice here.',
+    'A sound start to the game.',
+    'Grandmasters play this too.',
+  ],
 };

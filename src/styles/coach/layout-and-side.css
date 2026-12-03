@@ -12,7 +12,9 @@
     grid-template-areas: 'main side' !important;
     gap: 24px !important;
     align-items: start;
-    margin: 8px 0 40px;
+    /* No top margin: the title and the side card would rest lower than where they stick,
+     * and jump up as the page scrolled. */
+    margin: 0 0 40px;
   }
 
   /* Level with the first row of cards, under the 72px title bar, stuck or not. */
@@ -26,7 +28,11 @@
 /* Lichess's mobile layout runs the list edge to edge; cards need a margin. */
 @media (max-width: 1019.98px) {
   main.coach-list.coach-full-page {
-    padding: 0 12px 24px;
+    padding: 0 8px 24px;
+  }
+
+  .coach-list__main .list {
+    gap: 12px;
   }
 
   main.coach-list .coach-side {
@@ -61,7 +67,7 @@
   flex: none;
   width: 36px;
   height: 36px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/teacher.svg') center /
+  background: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/coach.webp') center /
     contain no-repeat;
 }
 
@@ -107,10 +113,11 @@
     position: sticky;
     top: 0;
     z-index: 3;
-    background: var(--cdc-bg-page);
+    background: var(--ln-ext-bg-page);
     box-shadow:
-      -12px 0 var(--cdc-bg-page),
-      12px 0 var(--cdc-bg-page);
+      var(--ln-ext-pin-cover-wide),
+      -12px 0 var(--ln-ext-bg-page),
+      12px 0 var(--ln-ext-bg-page);
   }
 
   .coach-list__main .box__top::after {
@@ -119,7 +126,7 @@
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;
@@ -138,7 +145,7 @@
   }
 
   /* Keyboard focus scrolls to below the bar, not under it. */
-  html[data-cdc-has~='coach-list'] {
+  html[data-ln-ext-has~='coach-list'] {
     scroll-padding-top: 90px;
   }
 }
@@ -149,8 +156,8 @@
   box-sizing: border-box;
   padding: 20px;
   border-radius: 10px;
-  background: var(--cdc-bg-panel);
-  color: var(--cdc-text) !important;
+  background: var(--ln-ext-bg-panel);
+  color: var(--ln-ext-text) !important;
   text-align: left !important;
 }
 
@@ -171,9 +178,9 @@
   margin-top: 16px;
   padding: 10px 14px 9px;
   border-radius: 6px;
-  background: var(--cdc-btn-grey);
-  box-shadow: var(--cdc-btn-grey-shadow);
-  color: #fff !important;
+  background: var(--ln-ext-btn-grey);
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text-strong) !important;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
@@ -181,5 +188,5 @@
 }
 
 .coach-list__side p a:hover {
-  background: var(--cdc-btn-grey-hover);
+  background: var(--ln-ext-btn-grey-hover);
 }

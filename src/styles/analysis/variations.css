@@ -1,0 +1,299 @@
+/* ---- Variations --- */
+
+/* Comments and variations: a card under the move, outlined in its color, not a boxed tree. */
+main.analyse .tview2-column > interrupt {
+  flex: 0 0 calc(100% - 16px) !important;
+  max-width: none !important;
+  box-sizing: border-box;
+  margin: 4px 8px 6px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--ln-ext-note, var(--ln-ext-lift-10)) !important;
+  border-radius: 8px !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
+  box-shadow: none !important;
+  font-family: var(--ln-ext-font) !important;
+}
+
+main.analyse .tview2-column > interrupt:has(> comment.inaccuracy) {
+  --ln-ext-note: #8b8cf8;
+}
+main.analyse .tview2-column > interrupt:has(> comment.mistake) {
+  --ln-ext-note: #e69d00;
+}
+main.analyse .tview2-column > interrupt:has(> comment.blunder) {
+  --ln-ext-note: #df5353;
+}
+
+main.analyse .tview2 interrupt comment {
+  display: block;
+  padding: 0 !important;
+  border: none !important;
+  color: var(--ln-ext-text) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+main.analyse .tview2 interrupt comment:is(.inaccuracy, .mistake, .blunder) {
+  color: var(--ln-ext-note) !important;
+  font-weight: 700;
+}
+
+main.analyse .tview2 interrupt lines {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+main.analyse .tview2 interrupt comment + lines,
+main.analyse .tview2 interrupt lines + comment {
+  margin-top: 4px !important;
+}
+
+main.analyse .tview2 interrupt line {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 1px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* A move's variations, one per row; the branches under them are a tree (below). */
+main.analyse .tview2 interrupt > lines > line + line {
+  margin-top: 2px !important;
+  padding-top: 2px !important;
+  border-top: 1px solid var(--ln-ext-lift-4) !important;
+}
+
+main.analyse .tview2 interrupt branch {
+  display: none !important;
+}
+
+main.analyse .tview2 interrupt line move {
+  margin: 0 !important;
+  padding: 0 3px !important;
+  line-height: 20px !important;
+  border-radius: 3px;
+  background: none !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+main.analyse .tview2 interrupt line move index {
+  margin-right: 2px;
+  padding: 0 !important;
+  color: var(--ln-ext-font-dimmer) !important;
+  font-weight: 400;
+}
+
+/* The first move of a line, where it leaves the one above, stands out. */
+main.analyse .tview2 interrupt :is(line, inline) > move:first-of-type {
+  color: var(--ln-ext-text) !important;
+  font-weight: 700 !important;
+}
+
+main.analyse .tview2 interrupt line move:hover {
+  background: var(--ln-ext-lift-8) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+main.analyse .tview2 interrupt line move.active {
+  background: var(--ln-ext-lift-15) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* The mainline's "..." where Black's cell waits for the card below: the first variation's
+   tile says it. Only its text goes, so the row keeps its stripe. */
+main.analyse .tview2-column > move + move.empty {
+  color: transparent !important;
+}
+
+/* ---- Branches --- */
+
+/* Every variation opens on a branch tile. One off a variation hangs under it, as a tree:
+ * Lichess's nested lines, and the lone alternative it would write in parentheses (inline),
+ * each at the end of an elbow from the rail under the tile of the line it leaves. */
+main.analyse .tview2 interrupt :is(lines > line, inline) {
+  --ln-ext-rail: var(--ln-ext-lift-12);
+  --ln-ext-branch-ink: var(--ln-ext-text-dim);
+  --ln-ext-branch-tile: var(--ln-ext-lift-6);
+  position: relative;
+}
+
+/* The rail runs below the tile of the line above. */
+main.analyse .tview2 interrupt :is(line, inline) > :is(lines, inline) {
+  --ln-ext-branch-shift: -11.75px;
+  flex: 0 0 calc(100% - var(--ln-ext-branch-shift));
+  margin: 0 0 0 var(--ln-ext-branch-shift) !important;
+}
+
+main.analyse .tview2 interrupt :is(lines lines > line, inline) > :is(lines, inline) {
+  --ln-ext-branch-shift: -12px;
+}
+
+main.analyse .tview2 interrupt :is(lines lines > line, inline) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 1px;
+  box-sizing: border-box;
+  padding: 0 0 0 34px !important;
+  border: none !important;
+  /* The elbow: down the rail, a rounded corner, then along to the tile. */
+  background:
+    linear-gradient(var(--ln-ext-rail) 0 0) 0 0 / 1.5px 4.75px no-repeat,
+    radial-gradient(
+        circle at 100% 0,
+        transparent 4.3px,
+        var(--ln-ext-rail) 4.6px 5.7px,
+        transparent 6px
+      )
+      0 4.75px / 6px 6px no-repeat,
+    linear-gradient(var(--ln-ext-rail) 0 0) 6px 9.25px / 6px 1.5px no-repeat !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  opacity: 1 !important;
+}
+
+/* A branch with siblings below it: the rail goes on past its elbow. The rail is see-through,
+ * so no two strokes overlap, or the crossing shows brighter. */
+main.analyse .tview2 interrupt lines lines > line:not(:last-child) {
+  background:
+    linear-gradient(var(--ln-ext-rail) 0 0) 0 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--ln-ext-rail) 0 0) 1.5px 9.25px / 10.5px 1.5px no-repeat !important;
+}
+
+/* The tile, then the icon on it (inline's own pseudo-elements were its parentheses). */
+main.analyse .tview2 interrupt :is(lines > line, inline)::before,
+main.analyse .tview2 interrupt :is(lines > line, inline)::after {
+  content: '' !important;
+  position: absolute;
+  margin: 0 !important;
+  opacity: 1 !important;
+}
+
+main.analyse .tview2 interrupt :is(lines > line, inline)::before {
+  top: 1px;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--ln-ext-branch-tile);
+}
+
+main.analyse .tview2 interrupt :is(lines > line, inline)::after {
+  top: 4px;
+  left: 17px;
+  width: 12px;
+  height: 12px;
+  background: var(--ln-ext-branch-ink);
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/git-branch.svg') center /
+    contain no-repeat;
+}
+
+/* A move's own variations leave no rail: their tile starts the row. */
+main.analyse .tview2 interrupt > lines > line {
+  padding-left: 20px !important;
+}
+main.analyse .tview2 interrupt > lines > line::before {
+  left: 0;
+}
+main.analyse .tview2 interrupt > lines > line::after {
+  left: 3px;
+}
+/* Below the separator's room. */
+main.analyse .tview2 interrupt > lines > line + line::before {
+  top: 3px;
+}
+main.analyse .tview2 interrupt > lines > line + line::after {
+  top: 6px;
+}
+
+/* The branch the board is on (data-ln-ext-on), and one holding a costly move
+   (data-ln-ext-worst), both from content/analysis/variations.ts. */
+main.analyse .tview2 interrupt :is(lines > line, inline)[data-ln-ext-on] {
+  --ln-ext-branch-ink: var(--ln-ext-text-strong);
+  --ln-ext-branch-tile: var(--ln-ext-lift-12);
+}
+main.analyse .tview2 interrupt :is(lines > line, inline)[data-ln-ext-worst='mistake'] {
+  --ln-ext-branch-ink: #e69d00;
+}
+main.analyse .tview2 interrupt :is(lines > line, inline)[data-ln-ext-worst='miss'] {
+  --ln-ext-branch-ink: #de7cd3;
+}
+main.analyse .tview2 interrupt :is(lines > line, inline)[data-ln-ext-worst='blunder'] {
+  --ln-ext-branch-ink: #df5353;
+}
+main.analyse .tview2 interrupt :is(lines > line, inline)[data-ln-ext-worst] {
+  --ln-ext-branch-tile: color-mix(in srgb, var(--ln-ext-branch-ink) 16%, transparent);
+}
+main.analyse .tview2 interrupt :is(lines > line, inline)[data-ln-ext-worst][data-ln-ext-on] {
+  --ln-ext-branch-tile: color-mix(in srgb, var(--ln-ext-branch-ink) 28%, transparent);
+}
+
+/* Lichess numbers a black move only where a line starts: after an alternative or a fold, its
+   number comes back, so the line can be followed; where a line starts, it loses its dots
+   (data-ln-ext-index, in place of Lichess's index). */
+main.analyse .tview2 interrupt move[data-ln-ext-index] > index {
+  display: none !important;
+}
+
+main.analyse .tview2 interrupt move[data-ln-ext-index]::before {
+  content: attr(data-ln-ext-index);
+  margin-right: 2px;
+  color: var(--ln-ext-font-dimmer);
+  font-size: 90%;
+  font-weight: 400;
+}
+
+/* A bare number has no dots to set it off from the move. */
+main.analyse .tview2 interrupt :is(line, inline) > move:first-of-type[data-ln-ext-index]::before {
+  margin-right: 4px;
+}
+
+/* ---- Folds --- */
+
+/* A long run of moves keeps its first two and its last: the others fold into a pill, the
+   first of them drawn as one, which steps into the run and so unfolds it. */
+main.analyse .tview2 interrupt move[data-ln-ext-fold='hidden'] {
+  display: none !important;
+}
+
+main.analyse .tview2 interrupt move[data-ln-ext-fold='pill'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  margin: 0 3px !important;
+  padding: 0 8px 0 6px !important;
+  border-radius: 999px;
+  background: var(--ln-ext-lift-6) !important;
+  box-shadow: inset 0 0 0 1px var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+main.analyse .tview2 interrupt move[data-ln-ext-fold='pill'] > * {
+  display: none !important;
+}
+
+main.analyse .tview2 interrupt move[data-ln-ext-fold='pill']::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/more-horizontal.svg') center /
+    contain no-repeat;
+}
+
+main.analyse .tview2 interrupt move[data-ln-ext-fold='pill']::after {
+  content: attr(data-ln-ext-fold-label);
+}
+
+main.analyse .tview2 interrupt move[data-ln-ext-fold='pill']:hover {
+  background: var(--ln-ext-lift-10) !important;
+  color: var(--ln-ext-text-strong) !important;
+}

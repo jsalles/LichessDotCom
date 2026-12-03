@@ -1,21 +1,30 @@
+import { avatarAttributes } from '#shared/own-avatar.ts';
+import { shownName } from '#shared/own-name.ts';
+import { flagImageUrl } from '#shared/flag.ts';
 import { html, type SafeHtml } from '#shared/html.ts';
 import type { BarPlayer } from '#shared/player-bar.ts';
 
-// The intro's cards over the board (styles/game/intro.css): the opponent's
+// The intro's cards over the board (styles/game/intro/faceoff.css): the opponent's
 // rides down on another board, the player's waits on their own half.
 
 type Side = 'top' | 'bottom';
 
 function card(player: BarPlayer, side: Side): SafeHtml {
-  const kind = player.computer ? ' cdc-intro__card--computer' : '';
+  const kind = player.computer ? ' ln-ext-intro__card--computer' : '';
   const title =
-    player.title === undefined ? '' : html`<span class="cdc-intro__title">${player.title}</span>`;
-  const details = [player.rating, player.flag].filter(part => part !== undefined).join(' ');
-  return html`<div class="cdc-intro__card cdc-intro__card--${side}${kind}">
-    <span class="cdc-intro__avatar"></span>
-    <span class="cdc-intro__who">
-      <span class="cdc-intro__name">${title}<span class="cdc-intro__username">${player.name}</span></span>
-      ${details === '' ? '' : html`<span class="cdc-intro__details">${details}</span>`}
+    player.title === undefined
+      ? ''
+      : html`<span class="ln-ext-intro__title">${player.title}</span>`;
+  const flag = flagImageUrl(player.flag);
+  const details =
+    player.rating === undefined && flag === undefined
+      ? ''
+      : html`<span class="ln-ext-intro__details">${player.rating}${flag === undefined ? '' : html`<img class="ln-ext-intro__flag" src="${flag}" alt="">`}</span>`;
+  return html`<div class="ln-ext-intro__card ln-ext-intro__card--${side}${kind}">
+    <span class="ln-ext-intro__avatar"${avatarAttributes(player.user)}></span>
+    <span class="ln-ext-intro__who">
+      <span class="ln-ext-intro__name">${title}<span class="ln-ext-intro__username">${player.user === undefined ? player.name : shownName(player.user, player.name)}</span></span>
+      ${details}
     </span>
   </div>`;
 }
@@ -26,9 +35,9 @@ export interface BarPlayers {
 }
 
 export const introMarkup = ({ top, bottom }: BarPlayers): SafeHtml =>
-  html`<div class="cdc-intro__drop">${card(top, 'top')}</div>
-    <div class="cdc-intro__stay">${card(bottom, 'bottom')}</div>
-    <span class="cdc-intro__vs"><span class="cdc-intro__swords"></span><span class="cdc-intro__versus">VS</span></span>`;
+  html`<div class="ln-ext-intro__drop">${card(top, 'top')}</div>
+    <div class="ln-ext-intro__stay">${card(bottom, 'bottom')}</div>
+    <span class="ln-ext-intro__vs"><span class="ln-ext-intro__swords"></span><span class="ln-ext-intro__versus">VS</span></span>`;
 
 // The dropped board's squares, light then dark, in colors no board of
 // Lichess's has, so it stands out from the one under it.

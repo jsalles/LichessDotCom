@@ -4,9 +4,9 @@
  * and a finish line before the scores. */
 .racer .racer__race {
   height: auto !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 10px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
   box-shadow: none !important;
 }
 
@@ -23,7 +23,7 @@
 }
 
 .racer .racer__race__track {
-  height: var(--cdc-lane-h) !important;
+  height: var(--ln-ext-lane-h) !important;
 }
 
 .racer .racer__race__track::before,
@@ -37,9 +37,9 @@
   inset: 0 -140px 0 0;
   border-radius: 6px;
   background:
-    repeating-linear-gradient(90deg, #ffffff24 0 18px, transparent 18px 40px) 0 100% / 40px 2px
-      repeat-x,
-    linear-gradient(#34322f, #2c2b28);
+    repeating-linear-gradient(90deg, var(--ln-ext-lift-15) 0 18px, transparent 18px 40px) 0 100% /
+      40px 2px repeat-x,
+    linear-gradient(var(--ln-ext-neutral-4), var(--ln-ext-neutral-3));
 }
 
 html[dir='rtl'] .racer .racer__race__track::before {
@@ -51,23 +51,29 @@ html[dir='rtl'] .racer .racer__race__track::before {
   bottom: 0;
   inset-inline-end: -88px;
   width: 10px;
-  background: conic-gradient(#fff 25%, #1b1a18 0 50%, #fff 0 75%, #1b1a18 0) 0 0 / 10px 10px;
+  background: conic-gradient(
+      var(--ln-ext-white) 25%,
+      var(--ln-ext-ink) 0 50%,
+      var(--ln-ext-white) 0 75%,
+      var(--ln-ext-ink) 0
+    )
+    0 0 / 10px 10px;
   opacity: 0.85;
 }
 
 .racer .racer__race__track--me::before {
   background:
-    repeating-linear-gradient(90deg, #ffffff38 0 18px, transparent 18px 40px) 0 100% / 40px 2px
-      repeat-x,
-    linear-gradient(#45423e, #393733);
-  box-shadow: inset 0 0 0 1px #ffffff1f;
+    repeating-linear-gradient(90deg, var(--ln-ext-lift-25) 0 18px, transparent 18px 40px) 0 100% /
+      40px 2px repeat-x,
+    linear-gradient(var(--ln-ext-neutral-6), var(--ln-ext-neutral-5));
+  box-shadow: inset 0 0 0 1px var(--ln-ext-lift-12);
 }
 
 .racer--racing .racer__race__track::before {
-  animation: cdc-racer-lane 0.5s linear infinite;
+  animation: ln-ext-racer-lane 0.5s linear infinite;
 }
 
-@keyframes cdc-racer-lane {
+@keyframes ln-ext-racer-lane {
   to {
     background-position:
       -40px 100%,
@@ -83,13 +89,13 @@ html[dir='rtl'] .racer .racer__race__track::before {
   flex-basis: 3.4rem !important;
   font-size: 3.4rem !important;
   translate: 0 3px;
-  text-shadow: 0 2px 3px #00000080 !important;
+  text-shadow: 0 2px 3px var(--ln-ext-shade-50) !important;
 }
 
 /* Lichess's boost flame, in fire colors rather than the car's. */
 .racer .racer__race__track--boost .racer__race__player__car::before {
-  color: #ffc53d;
-  text-shadow: 0 0 8px #ff8a00;
+  color: var(--ln-ext-orange-dark);
+  text-shadow: 0 0 8px var(--ln-ext-orange-dark);
 }
 
 .racer .racer__race__player__name {
@@ -98,7 +104,7 @@ html[dir='rtl'] .racer .racer__race__track::before {
 }
 
 .racer .racer__race__player :is(.user-link, anonymous) {
-  color: var(--cdc-text) !important;
+  color: var(--ln-ext-text) !important;
 }
 
 .racer .racer__race__track--me .racer__race__player :is(.user-link, anonymous) {
@@ -110,20 +116,21 @@ html[dir='rtl'] .racer .racer__race__track::before {
   top: 4px !important;
   justify-content: center !important;
   width: 46px !important;
-  height: calc(var(--cdc-lane-h) - 8px) !important;
+  height: calc(var(--ln-ext-lane-h) - 8px) !important;
   padding: 0 !important;
   border-radius: 6px;
-  background: #0000006b !important;
-  color: #fff !important;
-  font-family: var(--cdc-font) !important;
+  background: var(--ln-ext-shade-40) !important;
+  color: var(--ln-ext-text-strong) !important;
+  font-family: var(--ln-ext-font) !important;
   font-size: 14px !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .racer .racer__race__track--first .racer__race__score {
-  background: linear-gradient(#f5c451, #d9951f) !important;
+  background: linear-gradient(var(--ln-ext-orange-dark), var(--ln-ext-orange-darker)) !important;
   box-shadow: inset 0 1px 0 #ffffff66;
+  color: var(--ln-ext-white) !important;
   text-shadow: 0 1px 1px #0000004d;
 }
 
@@ -133,9 +140,9 @@ html[dir='rtl'] .racer .racer__race__track::before {
  * result's color. */
 :is(.racer, .storm) .puz-history {
   padding: 20px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 10px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 :is(.racer, .storm) .puz-history .box__top {
@@ -147,7 +154,7 @@ html[dir='rtl'] .racer .racer__race__track::before {
 
 :is(.racer, .storm) .puz-history .box__top h2 {
   margin: 0;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-size: 22px;
   font-weight: 800;
 }
@@ -156,20 +163,20 @@ html[dir='rtl'] .racer .racer__race__track::before {
   gap: 8px;
 }
 
-/* The filters as pills, green when on. */
+/* The filters as pills, in the accent when on. */
 :is(.racer, .storm) .puz-history__filter {
   padding: 7px 14px !important;
   border-radius: 999px !important;
-  background: var(--cdc-btn-grey) !important;
-  box-shadow: var(--cdc-btn-grey-shadow) !important;
-  color: var(--cdc-text) !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 13px !important;
 }
 
 :is(.racer, .storm) .puz-history__filter.active {
-  background: var(--cdc-btn-green) !important;
-  box-shadow: var(--cdc-btn-green-shadow) !important;
-  color: #fff !important;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
+  color: var(--ln-ext-white) !important;
 }
 
 :is(.racer, .storm) .puz-history__rounds {
@@ -179,17 +186,22 @@ html[dir='rtl'] .racer .racer__race__track::before {
 
 :is(.racer, .storm) .puz-history__round {
   padding: 8px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 10px;
-  background: var(--cdc-bg-panel-dark);
-  transition:
-    border-color 0.15s,
-    transform 0.15s !important;
+  background: var(--ln-ext-bg-panel-dark);
+  transition: transform 0.15s !important;
 }
 
 :is(.racer, .storm) .puz-history__round:hover {
-  border-color: var(--cdc-card-border-hover);
   transform: translateY(-2px);
+}
+
+/* The hover bridge: the strip the lift leaves, and the border (styles/hover-bridges.test.ts). */
+
+:is(.racer, .storm) .puz-history__round:hover::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3px;
 }
 
 :is(.racer, .storm) .puz-history__round cg-container {
@@ -213,21 +225,21 @@ html[dir='rtl'] .racer .racer__race__track::before {
 }
 
 :is(.racer, .storm) .puz-history good {
-  background: #81b64c26;
-  color: var(--cdc-green-hover) !important;
+  background: color-mix(in srgb, var(--ln-ext-good) 15%, transparent);
+  color: var(--ln-ext-good-hover) !important;
 }
 
 :is(.racer, .storm) .puz-history bad {
-  background: #e0282826;
-  color: #f0645a !important;
+  background: color-mix(in srgb, var(--ln-ext-red-dark) 15%, transparent);
+  color: var(--ln-ext-red) !important;
 }
 
 :is(.racer, .storm) .puz-history unfinished {
-  background: var(--cdc-bg-raised);
+  background: var(--ln-ext-bg-raised);
 }
 
 :is(.racer, .storm) .puz-history__round__result rating {
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 12px !important;
   font-weight: 700;
 }

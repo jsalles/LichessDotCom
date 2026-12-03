@@ -1,0 +1,288 @@
+/* The face-off (content/game/intro/faceoff.ts): a board in other colors drops
+ * over the opponent's half with their card, a "VS" pops over crossed swords on the middle line and
+ * the player's card on their half, then the board lifts. That board is drawn on cg-board::after,
+ * under the pieces (z-index 2); the cards are ours, over the board, and let every click through.
+ * The timeline's shares are of `--ln-ext-intro-ms`: in 24%, a second's hold, out from 78%. */
+
+/* Clips the dropped board to the squares. A `clip-path` animated beside the `transform` falls
+ * out of step with it in Chrome, which runs the two on different threads. */
+:is(.is2d [data-ln-ext-intro='faceoff'], [data-ln-ext-intro='faceoff'] .is2d) cg-board {
+  overflow: hidden;
+}
+
+:is(.is2d [data-ln-ext-intro='faceoff'], [data-ln-ext-intro='faceoff'] .is2d) cg-board::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 50%;
+  z-index: 1;
+  border-radius: 4px 4px 0 0;
+  background: var(--ln-ext-intro-board) top / 100% 200% no-repeat;
+  pointer-events: none;
+  animation: ln-ext-intro-slide var(--ln-ext-intro-ms) both !important;
+}
+
+.ln-ext-intro {
+  grid-area: board;
+  position: relative;
+  z-index: 3;
+  margin: var(--ln-ext-inset-t, 0px) var(--ln-ext-inset-r, 0px) var(--ln-ext-inset-b, 0px)
+    var(--ln-ext-inset-l, 0px);
+  overflow: hidden;
+  border-radius: 4px;
+  container-type: size;
+  pointer-events: none;
+  font-family: var(--ln-ext-font);
+}
+
+.ln-ext-intro__drop,
+.ln-ext-intro__stay {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  height: 50%;
+}
+
+/* The dropped half carries the opponent's card and casts the board's shadow. */
+.ln-ext-intro__drop {
+  top: 0;
+  align-items: flex-end;
+  padding-bottom: 10cqh;
+  box-sizing: border-box;
+  box-shadow: 0 1cqh 3cqh #00000059;
+  animation: ln-ext-intro-slide var(--ln-ext-intro-ms) both !important;
+}
+
+.ln-ext-intro__stay {
+  bottom: 0;
+  align-items: flex-start;
+  padding-top: 10cqh;
+  box-sizing: border-box;
+}
+
+/* One size for both, whatever the names' lengths; a long one ends in an ellipsis. Over the
+ * board, the cards keep their colors in either scheme. */
+.ln-ext-intro__card {
+  display: flex;
+  align-items: stretch;
+  width: 56cqw;
+  height: 12.5cqh;
+  overflow: hidden;
+  border-radius: 0.8cqh;
+  background: var(--ln-ext-white);
+  color: var(--ln-ext-ink);
+  box-shadow: 0 0.6cqh 2cqh #00000059;
+}
+
+.ln-ext-intro__card--bottom {
+  background: var(--ln-ext-ink);
+  color: var(--ln-ext-white);
+  animation: ln-ext-intro-rise var(--ln-ext-intro-ms) both !important;
+}
+
+.ln-ext-intro__avatar {
+  flex: none;
+  aspect-ratio: 1;
+  background: var(--ln-ext-avatar);
+}
+
+.ln-ext-intro__card--computer .ln-ext-intro__avatar {
+  background: var(--ln-ext-computer-avatar);
+}
+
+.ln-ext-intro__who {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8cqh;
+  min-width: 0;
+  padding: 0 3cqw;
+}
+
+.ln-ext-intro__name {
+  overflow: hidden;
+  font-size: 3.6cqh;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ln-ext-intro__title {
+  margin-right: 1cqw;
+  padding: 0 0.6cqw;
+  border-radius: 0.5cqh;
+  background: var(--ln-ext-title-bg);
+  color: var(--ln-ext-white);
+  font-size: 2.6cqh;
+  vertical-align: 0.4cqh;
+}
+
+/* The rating, then the flag. */
+.ln-ext-intro__details {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 2.4cqh;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+.ln-ext-intro__flag {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* The "VS" badge over crossed swords, both centered on the middle line. */
+.ln-ext-intro__vs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  animation: ln-ext-intro-pop var(--ln-ext-intro-ms) both !important;
+}
+
+.ln-ext-intro__vs > * {
+  grid-area: 1 / 1;
+}
+
+.ln-ext-intro__swords {
+  width: 15cqh;
+  height: 15cqh;
+  background: var(
+      --ln-ext-intro-swords,
+      url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/swords--ffc689.svg')
+    )
+    center / contain no-repeat;
+  filter: drop-shadow(0 0.4cqh 0.8cqh #00000073);
+  animation: ln-ext-intro-clash var(--ln-ext-intro-ms) both !important;
+}
+
+/* Positioned, or the swords (a stacking context for their filter and animation) paint over it. */
+.ln-ext-intro__versus {
+  position: relative;
+  padding: 1.6cqh 2.6cqh;
+  border-radius: 0.8cqh;
+  background: color-mix(in srgb, var(--ln-ext-ink) 88%, var(--ln-ext-white));
+  color: var(--ln-ext-white);
+  font-size: 4.6cqh;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0.6cqh 2cqh #00000073;
+}
+
+/* The board and the opponent's card move as one. No overshoot on landing: its top edge would
+ * leave the board's and show the squares under it. */
+@keyframes ln-ext-intro-slide {
+  0% {
+    transform: translateY(-100%);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  24% {
+    transform: none;
+  }
+  78% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes ln-ext-intro-rise {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(6cqh);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(3cqh);
+  }
+}
+
+@keyframes ln-ext-intro-pop {
+  0%,
+  18% {
+    opacity: 0;
+    scale: 0.4;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  30%,
+  78% {
+    opacity: 1;
+    scale: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+/* The swords spin in from behind the badge just after it, and settle square. */
+@keyframes ln-ext-intro-clash {
+  0%,
+  22% {
+    scale: 0.3;
+    rotate: -90deg;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  36%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+    opacity: 1;
+  }
+}
+
+/* A phone's board, or a landscape phone's: the cards take more of it, and the words keep sizes
+ * a phone can read, where a desktop's shares of the board would leave the rating at 9px. */
+@container (max-width: 479.98px) {
+  main.round .ln-ext-intro__card {
+    width: 78cqw;
+    height: 15cqh;
+    border-radius: 1cqh;
+  }
+
+  main.round .ln-ext-intro__who {
+    gap: 0.5cqh;
+    padding: 0 3.5cqw;
+  }
+
+  main.round .ln-ext-intro__name {
+    font-size: max(14px, 4.2cqh);
+  }
+
+  main.round .ln-ext-intro__title {
+    font-size: max(10px, 3cqh);
+  }
+
+  main.round .ln-ext-intro__details {
+    font-size: max(11.5px, 3.1cqh);
+    opacity: 0.7;
+  }
+
+  main.round .ln-ext-intro__swords {
+    width: 18cqh;
+    height: 18cqh;
+  }
+
+  main.round .ln-ext-intro__versus {
+    padding: 1.6cqh 3cqh;
+    font-size: 5.4cqh;
+  }
+}

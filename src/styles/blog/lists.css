@@ -11,29 +11,23 @@
 
 :is(.ublog-index, .ublog-post) .ublog-post-card {
   overflow: hidden;
-  border: 1px solid var(--cdc-card-border) !important;
+  border: 1px solid var(--ln-ext-card-border) !important;
   border-radius: 10px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
   box-shadow: none !important;
   transition:
     background-color 0.15s,
-    border-color 0.15s,
     box-shadow 0.15s !important;
 }
 
 :is(.ublog-index, .ublog-post) .ublog-post-card--link:hover {
-  border-color: var(--cdc-card-border-hover) !important;
-  background: var(--cdc-card-hover) !important;
-  box-shadow: var(--cdc-card-shadow-hover) !important;
+  background: var(--ln-ext-card-hover) !important;
+  box-shadow: var(--ln-ext-card-shadow-hover) !important;
 }
 
 /* Lichess's own posts: a gold edge instead of a thick gold frame. */
 :is(.ublog-index, .ublog-post) .ublog-post-card--by-lichess {
-  border-color: #e3aa2466 !important;
-}
-
-:is(.ublog-index, .ublog-post) .ublog-post-card--by-lichess:hover {
-  border-color: #e3aa24b3 !important;
+  border-color: color-mix(in srgb, var(--ln-ext-orange-dark) 40%, transparent) !important;
 }
 
 :is(.ublog-index, .ublog-post) .ublog-post-card__image {
@@ -46,7 +40,7 @@
   padding: 3px 8px !important;
   border-radius: 6px !important;
   background: #000000a6 !important;
-  color: #fff !important;
+  color: var(--ln-ext-white) !important;
   font-size: 12px;
   font-weight: 700;
   text-shadow: none !important;
@@ -66,7 +60,7 @@
 }
 
 :is(.ublog-index, .ublog-post) .ublog-post-card__title {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 16px !important;
   font-weight: 800 !important;
   line-height: 1.3;
@@ -74,7 +68,7 @@
 
 :is(.ublog-index, .ublog-post) .ublog-post-card__intro {
   margin-top: 6px !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -97,24 +91,17 @@
 }
 
 .ublog-index .box__top h1 {
-  gap: 0 !important;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
 }
 
-/* The blog icon, as in the sidebar. A user's blog already starts with the
- * author's icon. */
-.ublog-index .box__top h1:not(:has(.user-link))::before {
-  content: '';
-  flex: none;
-  width: 36px;
-  height: 36px;
-  margin-inline-end: 12px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/newspaper.svg') center /
-    contain no-repeat;
+/* A user's blog: "Blog of" runs into the author's link. Other titles keep their tile's gap
+ * (pages/menu-titles.css). */
+.ublog-index .box__top h1:has(> .user-link) {
+  gap: 0 !important;
 }
 
 .ublog-index .box__top h1 .user-link {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .ublog-index .box__top__actions {
@@ -126,79 +113,111 @@
   height: 40px;
   justify-content: center;
   border-radius: 8px;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 20px !important;
 }
 
 .ublog-index .box__top .atom:hover {
-  background: #ffffff0f;
-  color: #e58f2a !important;
+  background: var(--ln-ext-lift-6);
+  color: var(--ln-ext-orange-dark) !important;
 }
 
-/* "Show best / all", "Sort likes / date": segmented toggles. */
+/* "Show best / all", "Sort likes / date": segmented controls, as the chat's tabs. */
 .ublog-index .filter-and-sort {
   gap: 16px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 14px;
   font-weight: 600;
+}
+
+.ublog-index .filter-and-sort > span:not(.btn-rack) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .ublog-index .btn-rack {
   gap: 2px;
   padding: 3px;
-  border-radius: 8px !important;
-  background: var(--cdc-bg-raised) !important;
-  box-shadow: none !important;
+  border-radius: 9px !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border) !important;
 }
 
 .ublog-index .btn-rack__btn {
-  padding: 6px 12px !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px !important;
   border: none !important;
   border-radius: 6px !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--cdc-text) !important;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px;
+  font-weight: 600;
   text-shadow: none !important;
+  transition: color 0.15s !important;
 }
 
 .ublog-index .btn-rack__btn:hover {
-  background: #ffffff12 !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .ublog-index .btn-rack__btn.active {
-  background: var(--cdc-btn-green) !important;
-  box-shadow: var(--cdc-btn-green-shadow) !important;
-  color: #fff !important;
+  background: var(--ln-ext-bg-raised) !important;
+  box-shadow: 0 1px 2px var(--ln-ext-shade-55) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
-/* The green one slides (see "Sliding tabs" in theme/). */
-.ublog-index .btn-rack[data-cdc-tabs] {
-  --cdc-tab-radius: 6px;
-  --cdc-tab-bg: var(--cdc-btn-green);
-  --cdc-tab-shadow: var(--cdc-btn-green-shadow);
+/* The sort's direction: a chevron instead of Lichess's triangle, turned for the oldest first. */
+.ublog-index .btn-rack__btn:is(.ascending, .descending)::after {
+  content: '' !important;
+  width: 12px;
+  height: 12px;
+  margin: 0 !important;
+  background: currentColor;
+  mask: var(--ln-ext-chevron) center / contain no-repeat;
 }
 
-.ublog-index .btn-rack[data-cdc-tabs] .btn-rack__btn.active {
+.ublog-index .btn-rack__btn.ascending::after {
+  rotate: 180deg;
+}
+
+/* The raised pill slides (see "Sliding tabs" in theme/). */
+.ublog-index .btn-rack[data-ln-ext-tabs] {
+  --ln-ext-tab-radius: 6px;
+  --ln-ext-tab-bg: var(--ln-ext-bg-raised);
+  --ln-ext-tab-shadow: 0 1px 2px var(--ln-ext-shade-55);
+}
+
+.ublog-index .btn-rack[data-ln-ext-tabs] .btn-rack__btn.active {
   background: transparent !important;
   box-shadow: none !important;
 }
 
-/* By month: previous / next month as quiet icon buttons around the pickers. */
+/* By month: previous / next month as quiet icon buttons around the pickers, beside them:
+ * Lichess spreads them over the row. */
+.ublog-index .calendar-mselect {
+  flex: none !important;
+  justify-content: flex-start !important;
+  gap: 6px;
+  margin-inline-start: auto !important;
+}
+
 .ublog-index .calendar-mselect > a {
   width: 40px;
   height: 40px;
   justify-content: center;
   border-radius: 8px;
-  color: var(--cdc-text) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 18px !important;
 }
 
 .ublog-index .calendar-mselect > a:hover {
-  background: #ffffff0f;
-  color: #fff !important;
+  background: var(--ln-ext-lift-6);
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .ublog-index .calendar-mselect .mselect__label {
@@ -209,8 +228,10 @@
 /* Only the posts scroll: the side menu and the title with its filters stay put.
  * Desktop only: below 1020px Lichess's fixed top bar would cover them. */
 @media (min-width: 1020px) {
+  /* Over the title, which reaches into the gap beside it and cut the open link's edge. */
   main.page-menu:has(> :is(.ublog-index, .ublog-post)) > .subnav {
     position: sticky;
+    z-index: 4;
     top: 16px;
     align-self: start;
   }
@@ -224,7 +245,8 @@
      * bit wider to cover their shadows, but within the page's 1vw gutter. */
     margin: -16px calc(-1 * min(12px, 1vw)) -8px !important;
     padding: 16px min(12px, 1vw) 8px !important;
-    background: var(--cdc-bg-page);
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
   }
 
   .ublog-index .box__top::after {
@@ -233,7 +255,7 @@
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;
@@ -266,19 +288,17 @@
 
 .ublog-topics__topic {
   padding: 16px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 10px;
-  background: var(--cdc-bg-panel);
+  background: var(--ln-ext-bg-panel);
   transition:
     background-color 0.15s,
-    border-color 0.15s,
     box-shadow 0.15s !important;
 }
 
 .ublog-topics__topic:hover {
-  border-color: var(--cdc-card-border-hover);
-  background: var(--cdc-card-hover);
-  box-shadow: var(--cdc-card-shadow-hover);
+  background: var(--ln-ext-card-hover);
+  box-shadow: var(--ln-ext-card-shadow-hover);
 }
 
 .ublog-topics__topic h2 {
@@ -287,13 +307,13 @@
   justify-content: space-between;
   gap: 12px;
   margin: 0 0 12px !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 20px !important;
   font-weight: 800 !important;
 }
 
 .ublog-topics__topic__nb {
-  color: var(--cdc-green) !important;
+  color: var(--ln-ext-accent) !important;
   font-size: 13px !important;
   font-weight: 700;
   white-space: nowrap;
@@ -324,7 +344,7 @@
   margin: 8px 0 0 !important;
   padding: 0 !important;
   background: none !important;
-  color: var(--cdc-text) !important;
+  color: var(--ln-ext-text) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   line-height: 1.35;

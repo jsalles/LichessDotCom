@@ -1,5 +1,1971 @@
 {
+  "messagesLanguage": {
+    "message": "fr"
+  },
   "extDescription": {
-    "message": "Un Lichess moderne : mise en page aérée, pages ludiques, votre échiquier, vos pièces et vos sons, et un bilan par partie."
+    "message": "Un Lichess moderne : mise en page aérée, pages ludiques, votre échiquier, vos pièces et vos sons, et un débrief par partie."
+  },
+  "sidebarCollapse": {
+    "message": "Replier la barre latérale"
+  },
+  "navLobby": {
+    "message": "Salon"
+  },
+  "sidebarExpand": {
+    "message": "Déplier la barre latérale"
+  },
+  "puzzleMenu": {
+    "message": "Détails et réglages du puzzle"
+  },
+  "puzzleSolved": {
+    "message": "Du premier coup"
+  },
+  "puzzleFailed": {
+    "message": "Raté"
+  },
+  "settingsLink": {
+    "message": "Lichess Neo"
+  },
+  "settingsPageAppearance": {
+    "message": "Apparence"
+  },
+  "settingsPageBoard": {
+    "message": "Plateau et sons"
+  },
+  "settingsPageCoach": {
+    "message": "Coach"
+  },
+  "settingsPageAnalysis": {
+    "message": "Analyse"
+  },
+  "settingsGroupYou": {
+    "message": "Vous"
+  },
+  "settingsGroupRatings": {
+    "message": "Classements"
+  },
+  "settingsGroupReview": {
+    "message": "Bilan"
+  },
+  "settingsGroupAnalysisBoard": {
+    "message": "Échiquier d’analyse"
+  },
+  "looksBoard": {
+    "message": "Plateau"
+  },
+  "looksBoardBody": {
+    "message": "Le plateau de vos parties, puzzles et analyses."
+  },
+  "looksPieces": {
+    "message": "Pièces"
+  },
+  "looksPiecesBody": {
+    "message": "Les pièces de tous les plateaux."
+  },
+  "looksSounds": {
+    "message": "Sons"
+  },
+  "looksSoundsBody": {
+    "message": "Les sons des coups et des parties."
+  },
+  "looksOurs": {
+    "message": "Lichess Neo"
+  },
+  "looksPacks": {
+    "message": "Vos packs"
+  },
+  "looksPacksMine": {
+    "message": "Depuis vos fichiers"
+  },
+  "looksClassic": {
+    "message": "Classiques"
+  },
+  "looksBacklit": {
+    "message": "Rétroéclairés"
+  },
+  "looksWood": {
+    "message": "Bois"
+  },
+  "looksMarble": {
+    "message": "Marbre"
+  },
+  "looksMisc": {
+    "message": "Divers"
+  },
+  "looksCustom": {
+    "message": "Personnalisés"
+  },
+  "looksLichess": {
+    "message": "Lichess"
+  },
+  "looksLichessFailed": {
+    "message": "La liste de Lichess n’a pas pu être chargée."
+  },
+  "looksDeleteBoard": {
+    "message": "Supprimer $1"
+  },
+  "looksPreview": {
+    "message": "Aperçu"
+  },
+  "looksPreviewBody": {
+    "message": "Votre plateau, vos pièces et vos sons, le temps d’une courte partie."
+  },
+  "looksPreviewPlay": {
+    "message": "Jouer la partie"
+  },
+  "settingsPageProfile": {
+    "message": "Profil et classements"
+  },
+  "avatarTitle": {
+    "message": "Votre avatar"
+  },
+  "avatarBody": {
+    "message": "Visible uniquement par vous."
+  },
+  "avatarModeName": {
+    "message": "Mon nom"
+  },
+  "avatarModeCoach": {
+    "message": "Un coach"
+  },
+  "avatarModePicture": {
+    "message": "Une image"
+  },
+  "avatarNameNote": {
+    "message": "Le coach et la couleur que votre nom vous donne : ceux que tout le monde voit."
+  },
+  "avatarCoach": {
+    "message": "Coach"
+  },
+  "avatarColor": {
+    "message": "Couleur"
+  },
+  "avatarColorBlue": {
+    "message": "Bleu"
+  },
+  "avatarColorPurple": {
+    "message": "Violet"
+  },
+  "avatarColorPink": {
+    "message": "Rose"
+  },
+  "avatarColorRed": {
+    "message": "Rouge"
+  },
+  "avatarColorOrange": {
+    "message": "Orange"
+  },
+  "avatarColorGreen": {
+    "message": "Vert"
+  },
+  "avatarColorCyan": {
+    "message": "Cyan"
+  },
+  "avatarUpload": {
+    "message": "Choisir une image"
+  },
+  "avatarPictureNote": {
+    "message": "PNG, JPEG, WebP ou GIF. Recadrée en carré au centre, et gardée dans ce navigateur seulement."
+  },
+  "avatarPictureFailed": {
+    "message": "Cette image n’a pas pu être lue."
+  },
+  "avatarEdit": {
+    "message": "Changer d’avatar"
+  },
+  "nameTitle": {
+    "message": "Votre nom"
+  },
+  "nameBody": {
+    "message": "Visible uniquement par vous."
+  },
+  "nameSave": {
+    "message": "Enregistrer"
+  },
+  "nameReset": {
+    "message": "Reprendre mon pseudo"
+  },
+  "coachPickTitle": {
+    "message": "Votre coach"
+  },
+  "coachPickBody": {
+    "message": "Votre coach commente vos parties, vous encourage pendant les puzzles et vous lit le but des exercices."
+  },
+  "coachPickHello": {
+    "message": "Salut, moi c’est $1 ! Progressons ensemble aux échecs."
+  },
+  "coachNone": {
+    "message": "Aucun"
+  },
+  "coachRandom": {
+    "message": "Au hasard"
+  },
+  "coachPickNone": {
+    "message": "Ni coach ni robot : les conseils restent, sans personne pour les dire."
+  },
+  "coachPickRandom": {
+    "message": "Un nouveau coach à chaque page ! Ici, c’est $1."
+  },
+  "homeCoachTitle": {
+    "message": "Le coach de l’accueil"
+  },
+  "homeCoachBody": {
+    "message": "Le coach qui vous accueille sur la page d’accueil. C’est votre coach, sauf si vous en donnez un autre à l’accueil."
+  },
+  "homeCoachFollow": {
+    "message": "Mon coach"
+  },
+  "homeCoachOwn": {
+    "message": "Un autre coach"
+  },
+  "coachPawn": {
+    "message": "Pion"
+  },
+  "coachFennec": {
+    "message": "Fennec"
+  },
+  "coachDino": {
+    "message": "Dino"
+  },
+  "coachAxolotl": {
+    "message": "Axolotl"
+  },
+  "coachFrog": {
+    "message": "Grenouille"
+  },
+  "coachBee": {
+    "message": "Abeille"
+  },
+  "coachOctopus": {
+    "message": "Poulpe"
+  },
+  "coachRobot": {
+    "message": "Robot"
+  },
+  "coachMushroom": {
+    "message": "Champignon"
+  },
+  "coachSnail": {
+    "message": "Escargot"
+  },
+  "coachGhost": {
+    "message": "Fantôme"
+  },
+  "coachCactus": {
+    "message": "Cactus"
+  },
+  "coachToast": {
+    "message": "Tartine"
+  },
+  "coachRook": {
+    "message": "Tour"
+  },
+  "coachKnight": {
+    "message": "Cavalier"
+  },
+  "coachBishop": {
+    "message": "Fou"
+  },
+  "coachKing": {
+    "message": "Roi"
+  },
+  "coachQueen": {
+    "message": "Dame"
+  },
+  "coachBunny": {
+    "message": "Lapin"
+  },
+  "coachCat": {
+    "message": "Chat"
+  },
+  "coachDragon": {
+    "message": "Dragon"
+  },
+  "coachBoiledEgg": {
+    "message": "Œuf"
+  },
+  "coachSoda": {
+    "message": "Soda"
+  },
+  "coachCloud": {
+    "message": "Nuage"
+  },
+  "coachSlime": {
+    "message": "Slime"
+  },
+  "coachStar": {
+    "message": "Étoile"
+  },
+  "settingUiSounds": {
+    "message": "Sons de l’interface"
+  },
+  "settingUiSoundsBody": {
+    "message": "Les petits sons des commandes de l’extension, comme les crans du curseur de niveau de Stockfish. Les sons de Lichess et de votre pack ne changent pas."
+  },
+  "settingCoachMotion": {
+    "message": "Coachs animés"
+  },
+  "settingCoachMotionBody": {
+    "message": "Votre coach bouge en 3D et réagit à vos coups et à vos clics. Désactivé, il reste une image fixe, plus légère pour un ordinateur modeste."
+  },
+  "settingAnalysisCoach": {
+    "message": "Coach sur l’échiquier d’analyse"
+  },
+  "settingAnalysisCoachBody": {
+    "message": "Sur l’échiquier d’analyse, le coach juge chaque coup que vous jouez. Désactivé, l’échiquier est laissé au moteur de Lichess. Les bilans de vos parties gardent leur coach."
+  },
+  "settingCoachBoard": {
+    "message": "Dessins du coach sur l’échiquier"
+  },
+  "settingCoachBoardBody": {
+    "message": "Ce que le coach dessine sur l’échiquier quand il explique un coup. Affiche-les tous, aucun, ou seulement ceux qui te plaisent."
+  },
+  "drawingsAll": {
+    "message": "Tous"
+  },
+  "drawingsNone": {
+    "message": "Aucun"
+  },
+  "drawingsCount": {
+    "message": "$1 sur $2"
+  },
+  "drawingMates": {
+    "message": "Mats"
+  },
+  "drawingMatesBody": {
+    "message": "Le filet autour du roi"
+  },
+  "drawingForks": {
+    "message": "Fourches"
+  },
+  "drawingForksBody": {
+    "message": "Deux pièces touchées d’un coup"
+  },
+  "drawingPins": {
+    "message": "Clouages et brochettes"
+  },
+  "drawingPinsBody": {
+    "message": "La ligne qui traverse les pièces"
+  },
+  "drawingLines": {
+    "message": "Rayons X et découvertes"
+  },
+  "drawingLinesBody": {
+    "message": "Attraction, dégagement, interception"
+  },
+  "drawingHanging": {
+    "message": "Pièces en prise"
+  },
+  "drawingHangingBody": {
+    "message": "Ce qui tombe, ce qui est piégé"
+  },
+  "drawingChecks": {
+    "message": "Échecs"
+  },
+  "drawingChecksBody": {
+    "message": "Contre-échecs, échecs intermédiaires"
+  },
+  "drawingThreats": {
+    "message": "Menaces"
+  },
+  "drawingThreatsBody": {
+    "message": "Pièces attaquées, pièces sauvées"
+  },
+  "drawingPlans": {
+    "message": "Plans"
+  },
+  "drawingPlansBody": {
+    "message": "Colonnes, diagonales, avant-postes"
+  },
+  "drawingPawns": {
+    "message": "Pions passés"
+  },
+  "drawingPawnsBody": {
+    "message": "La route du pion, la règle du carré"
+  },
+  "drawingEndings": {
+    "message": "Finales"
+  },
+  "drawingEndingsBody": {
+    "message": "Opposition, cases clés, Lucena"
+  },
+  "settingClassStyle": {
+    "message": "Style des évaluations"
+  },
+  "settingClassStyleBody": {
+    "message": "Comment le bilan marque les meilleurs coups, les très bons et les bons : une étoile, un pouce et une coche, ou trois, deux et un point."
+  },
+  "settingReviewRating": {
+    "message": "Afficher l’Elo estimé dans le bilan"
+  },
+  "settingReviewRatingBody": {
+    "message": "Après une partie, le bilan estime le niveau auquel vous avez joué, par exemple « Vous avez joué comme un 1600 Elo »."
+  },
+  "classStyleIcons": {
+    "message": "Icônes"
+  },
+  "classStyleDots": {
+    "message": "Points"
+  },
+  "packsTitle": {
+    "message": "Packs"
+  },
+  "packsBeta": {
+    "message": "Bêta"
+  },
+  "packsBody": {
+    "message": "Vos propres plateaux, pièces et sons : déposez vos fichiers sur leur rangée, ou importez un pack depuis GitHub. Cliquez sur une tuile pour l’utiliser, ou choisissez-la dans le menu utilisateur."
+  },
+  "packsEmpty": {
+    "message": "Aucun pack importé pour l’instant."
+  },
+  "packsUnreadable": {
+    "message": "Les packs importés n’ont pas pu être lus."
+  },
+  "packsPartBoard": {
+    "message": "Plateau"
+  },
+  "packsPartPieces": {
+    "message": "Pièces"
+  },
+  "packsPartSounds": {
+    "message": "Sons"
+  },
+  "packsPartBoards": {
+    "message": "$1 plateaux"
+  },
+  "packsPartPieceSets": {
+    "message": "$1 jeux de pièces"
+  },
+  "packsPartSoundSets": {
+    "message": "$1 jeux de sons"
+  },
+  "packsRemove": {
+    "message": "Retirer"
+  },
+  "packsUpdate": {
+    "message": "Mettre à jour"
+  },
+  "packsFromZip": {
+    "message": "Zip local"
+  },
+  "packsImportedTitle": {
+    "message": "Packs importés"
+  },
+  "packsEdit": {
+    "message": "Modifier"
+  },
+  "packsLink": {
+    "message": "Lien vers un pack sur GitHub"
+  },
+  "packsImport": {
+    "message": "Importer"
+  },
+  "packsPrivate": {
+    "message": "Dépôt privé ?"
+  },
+  "packsToken": {
+    "message": "Jeton GitHub"
+  },
+  "packsTokenNote": {
+    "message": "Un jeton à accès précis qui ne peut que lire le contenu de ce dépôt, utilisé pour cet import et jamais conservé."
+  },
+  "packsImporting": {
+    "message": "Import en cours…"
+  },
+  "packsImported": {
+    "message": "« $1 » importé."
+  },
+  "packsUpdated": {
+    "message": "« $1 » est à jour."
+  },
+  "packsEdited": {
+    "message": "« $1 » enregistré."
+  },
+  "packsImportFailed": {
+    "message": "Le pack n’a pas pu être importé."
+  },
+  "packsNoLink": {
+    "message": "Collez d’abord le lien d’un pack."
+  },
+  "packsHelp": {
+    "message": "Comment créer un pack"
+  },
+  "packsOrLocal": {
+    "message": "ou depuis votre ordinateur"
+  },
+  "packsDropPiecesHint": {
+    "message": "12 images : wK, wQ… bP"
+  },
+  "packsAddPieces": {
+    "message": "Ajouter des pièces"
+  },
+  "packsDropBoardHint": {
+    "message": "Une image du plateau entier"
+  },
+  "packsAddBoard": {
+    "message": "Ajouter un plateau"
+  },
+  "packsDropSoundsHint": {
+    "message": "Nommés move-self, capture…"
+  },
+  "packsAddSounds": {
+    "message": "Ajouter des sons"
+  },
+  "packsDropPack": {
+    "message": "Importer un pack local (.zip)"
+  },
+  "packsCompose": {
+    "message": "Créer un pack à partager"
+  },
+  "packsComposeHint": {
+    "message": "Choisissez ses plateaux, pièces et sons, nommez-le, et exportez-le en zip : n’importe qui pourra le déposer sur sa propre carte Packs."
+  },
+  "packsComposeOpen": {
+    "message": "Choisissez plateaux, pièces et sons, et exportez-les en zip à partager."
+  },
+  "packsComposeName": {
+    "message": "Le nom du pack"
+  },
+  "packsComposeDefault": {
+    "message": "Mon pack"
+  },
+  "packsComposeBoards": {
+    "message": "Plateaux"
+  },
+  "packsComposePieces": {
+    "message": "Pièces"
+  },
+  "packsComposeSounds": {
+    "message": "Sons"
+  },
+  "packsMine": {
+    "message": "Les vôtres"
+  },
+  "packsComposeExport": {
+    "message": "Exporter (.zip)"
+  },
+  "packsShareTitle": {
+    "message": "Le partager sur GitHub"
+  },
+  "packsShareHint": {
+    "message": "Décompressez-le dans un dépôt de ce nom, avec ce topic : les autres le trouvent parmi les packs, et l'importent par son lien."
+  },
+  "packsShareRepo": {
+    "message": "Dépôt"
+  },
+  "packsShareTopic": {
+    "message": "Topic"
+  },
+  "packsShareHelp": {
+    "message": "Comment partager un pack"
+  },
+  "packsDialogPieces": {
+    "message": "Importer des pièces"
+  },
+  "packsDialogBoard": {
+    "message": "Importer un plateau"
+  },
+  "packsDialogSounds": {
+    "message": "Importer des sons"
+  },
+  "packsDialogEditPieces": {
+    "message": "Modifier vos pièces"
+  },
+  "packsDialogEditBoard": {
+    "message": "Modifier votre plateau"
+  },
+  "packsDialogEditSounds": {
+    "message": "Modifier vos sons"
+  },
+  "packsDialogPiecesHint": {
+    "message": "Celles nommées wK, bQ… se placent seules dans leur case. Cliquez sur une case pour choisir son image, ou glissez-y un fichier."
+  },
+  "packsDialogBoardHint": {
+    "message": "Une image des 64 cases, a8 en haut à gauche. Cliquez dessus pour en choisir une autre."
+  },
+  "packsDialogSoundsHint": {
+    "message": "Ceux nommés move-self, capture… se placent seuls dans leur ligne. Prenez seulement ceux qui vous plaisent : Lichess joue les autres."
+  },
+  "packsDialogName": {
+    "message": "Nom"
+  },
+  "packsDialogNamePieces": {
+    "message": "Le nom de ces pièces"
+  },
+  "packsDialogNameBoard": {
+    "message": "Le nom de ce plateau"
+  },
+  "packsDialogNameSounds": {
+    "message": "Le nom de ces sons"
+  },
+  "packsDialogReplaces": {
+    "message": "Remplace votre « $1 »."
+  },
+  "packsDialogTaken": {
+    "message": "Vous avez déjà « $1 » : choisissez un autre nom."
+  },
+  "packsDialogNoName": {
+    "message": "Donnez-lui un nom."
+  },
+  "packsDialogMissing": {
+    "message": "Il manque encore : $1."
+  },
+  "packsDialogNoBoard": {
+    "message": "Choisissez une image."
+  },
+  "packsDialogNoSound": {
+    "message": "Ajoutez au moins un son."
+  },
+  "packsDialogLoose": {
+    "message": "Pas reconnus : glissez chacun sur sa case, ou touchez-le puis sa case."
+  },
+  "packsDialogAdd": {
+    "message": "Ajouter des fichiers"
+  },
+  "packsDialogPick": {
+    "message": "Choisir un fichier"
+  },
+  "packsDialogChange": {
+    "message": "En choisir une autre"
+  },
+  "packsDialogPlay": {
+    "message": "Écouter"
+  },
+  "packsDialogClear": {
+    "message": "Retirer"
+  },
+  "packsDialogCancel": {
+    "message": "Annuler"
+  },
+  "packsDialogImport": {
+    "message": "Importer"
+  },
+  "packsDialogSave": {
+    "message": "Enregistrer"
+  },
+  "packsDialogSaving": {
+    "message": "Enregistrement…"
+  },
+  "packsDialogClose": {
+    "message": "Fermer"
+  },
+  "packsRoleKing": {
+    "message": "Roi"
+  },
+  "packsRoleQueen": {
+    "message": "Dame"
+  },
+  "packsRoleRook": {
+    "message": "Tour"
+  },
+  "packsRoleBishop": {
+    "message": "Fou"
+  },
+  "packsRoleKnight": {
+    "message": "Cavalier"
+  },
+  "packsRolePawn": {
+    "message": "Pion"
+  },
+  "packsSideWhite": {
+    "message": "Blancs"
+  },
+  "packsSideBlack": {
+    "message": "Noirs"
+  },
+  "packsNotImage": {
+    "message": "$1 n’est pas une image."
+  },
+  "packsNotSound": {
+    "message": "$1 n’est pas un son."
+  },
+  "packsSoundMoveSelf": {
+    "message": "Votre coup, ou un coup du camp que vous jouez"
+  },
+  "packsSoundMoveOpponent": {
+    "message": "Le coup de l’autre camp"
+  },
+  "packsSoundMoveCheck": {
+    "message": "Un coup qui donne échec"
+  },
+  "packsSoundMoveSlide": {
+    "message": "Un long coup"
+  },
+  "packsSoundMoveSlideCheck": {
+    "message": "Un long coup qui donne échec"
+  },
+  "packsSoundMoveKnight": {
+    "message": "Un coup de cavalier"
+  },
+  "packsSoundCapture": {
+    "message": "Une prise"
+  },
+  "packsSoundCaptureCheck": {
+    "message": "Une prise qui donne échec"
+  },
+  "packsSoundCaptureSlide": {
+    "message": "Une prise au bout d’un long coup"
+  },
+  "packsSoundCaptureSlideCheck": {
+    "message": "La même, qui donne échec"
+  },
+  "packsSoundCastle": {
+    "message": "Le roque"
+  },
+  "packsSoundPromote": {
+    "message": "Une promotion"
+  },
+  "packsSoundCapturePromote": {
+    "message": "Une promotion avec prise"
+  },
+  "packsSoundCheckmate": {
+    "message": "L’échec et mat"
+  },
+  "packsSoundPremove": {
+    "message": "Un coup anticipé"
+  },
+  "packsSoundIllegal": {
+    "message": "Un coup que le plateau refuse"
+  },
+  "packsSoundNotify": {
+    "message": "Un défi, un message, une confirmation"
+  },
+  "packsSoundTenseconds": {
+    "message": "Le temps qui s’épuise"
+  },
+  "packsSoundGameStart": {
+    "message": "Le début d’une partie"
+  },
+  "packsSoundGameEnd": {
+    "message": "La fin d’une partie"
+  },
+  "packsDialogMoreSounds": {
+    "message": "$1 sons de plus, que peu de jeux ont"
+  },
+  "packsExample": {
+    "message": "Exemple"
+  },
+  "appearanceTitle": {
+    "message": "Couleurs"
+  },
+  "appearanceBody": {
+    "message": "Clair ou sombre, comme dans le menu Thème de Lichess, et un thème de couleurs pour chacun."
+  },
+  "colorSchemeTitle": {
+    "message": "Mode"
+  },
+  "schemeSystem": {
+    "message": "Système"
+  },
+  "schemeLight": {
+    "message": "Clair"
+  },
+  "schemeDark": {
+    "message": "Sombre"
+  },
+  "themesTitle": {
+    "message": "Thèmes"
+  },
+  "themeForLight": {
+    "message": "$1, pour le mode clair"
+  },
+  "themeForDark": {
+    "message": "$1, pour le mode sombre"
+  },
+  "prefNeoDefault": {
+    "message": "Neo",
+    "description": "A tag on the choice Lichess Neo makes, on a Lichess preference it sets its own default for."
+  },
+  "themeNeo": {
+    "message": "Neo"
+  },
+  "themeLichess": {
+    "message": "Lichess"
+  },
+  "themeOcean": {
+    "message": "Océan"
+  },
+  "themeGrove": {
+    "message": "Bosquet"
+  },
+  "themeEmber": {
+    "message": "Braise"
+  },
+  "themeIris": {
+    "message": "Iris"
+  },
+  "themeBlossom": {
+    "message": "Floraison"
+  },
+  "themeMidnight": {
+    "message": "Minuit"
+  },
+  "schemeToggleToDark": {
+    "message": "Passer en mode sombre"
+  },
+  "schemeToggleToLight": {
+    "message": "Passer en mode clair"
+  },
+  "preferencesButton": {
+    "message": "Préférences de Lichess"
+  },
+  "themeRuby": {
+    "message": "Rubis"
+  },
+  "themeDune": {
+    "message": "Dune"
+  },
+  "themeMatcha": {
+    "message": "Matcha"
+  },
+  "themeAurora": {
+    "message": "Aurore"
+  },
+  "themeFjord": {
+    "message": "Fjord"
+  },
+  "themeMocha": {
+    "message": "Moka"
+  },
+  "themePlum": {
+    "message": "Prune"
+  },
+  "themeTwilight": {
+    "message": "Crépuscule"
+  },
+  "themeCreate": {
+    "message": "Créer un thème"
+  },
+  "themeAdd": {
+    "message": "Ajouter un thème"
+  },
+  "themeCopy": {
+    "message": "Copier $1 pour en faire le vôtre"
+  },
+  "themeEdit": {
+    "message": "Modifier $1"
+  },
+  "themeCopyName": {
+    "message": "Copie de $1"
+  },
+  "editorNew": {
+    "message": "Nouveau thème"
+  },
+  "editorEdit": {
+    "message": "Modifier le thème"
+  },
+  "editorName": {
+    "message": "Nom du thème"
+  },
+  "editorUntitled": {
+    "message": "Mon thème"
+  },
+  "editorTint": {
+    "message": "Teinte du fond"
+  },
+  "editorStrength": {
+    "message": "Intensité de la teinte"
+  },
+  "editorAccent": {
+    "message": "Accent"
+  },
+  "editorLowContrast": {
+    "message": "Le texte blanc se lit mal sur cet accent : essayez-en un plus profond."
+  },
+  "editorDelete": {
+    "message": "Supprimer"
+  },
+  "editorDeleteConfirm": {
+    "message": "Cliquez encore pour supprimer"
+  },
+  "editorShare": {
+    "message": "Copier le code"
+  },
+  "editorCopied": {
+    "message": "Copié"
+  },
+  "editorCancel": {
+    "message": "Annuler"
+  },
+  "editorSave": {
+    "message": "Enregistrer"
+  },
+  "themeCodePlaceholder": {
+    "message": "Collez le code d’un thème"
+  },
+  "themeCodeAdd": {
+    "message": "Ajouter"
+  },
+  "themeCodeInvalid": {
+    "message": "Ce n’est pas le code d’un thème."
+  },
+  "settingRoundness": {
+    "message": "Arrondi"
+  },
+  "settingRoundnessBody": {
+    "message": "L’arrondi des coins des cartes, des boutons et des menus du site. C’est le réglage de Lichess, aussi dans son menu Thème."
+  },
+  "settingNavigation": {
+    "message": "Navigation"
+  },
+  "settingNavigationBody": {
+    "message": "La place du menu du site sur un grand écran : un rail d’icônes, une barre latérale à gauche, qui liste ou non les pages de la section affichée, ou un en-tête en haut."
+  },
+  "navigationSidebar": {
+    "message": "Barre latérale"
+  },
+  "navigationUnfolded": {
+    "message": "Déroulante"
+  },
+  "navigationRail": {
+    "message": "Rail"
+  },
+  "navigationHeader": {
+    "message": "En-tête"
+  },
+  "settingSidebarRating": {
+    "message": "Classement dans la barre latérale"
+  },
+  "settingSidebarRatingBody": {
+    "message": "Le classement affiché à côté de votre nom, ou aucun. Par défaut, la cadence que vous jouez le plus."
+  },
+  "settingChesscomRating": {
+    "message": "Classements Chess.com"
+  },
+  "settingChesscomRatingBody": {
+    "message": "Chaque classement tel qu'il serait sur Chess.com : en partie, sur les profils, dans les listes et les classements. Survolez-en un pour voir son classement Lichess. Bullet, blitz, rapide et classique ; les autres restent ceux de Lichess."
+  },
+  "settingChesscomStudy": {
+    "message": "Comment les classements sont convertis"
+  },
+  "settingChesscomStudyBody": {
+    "message": "L'étude derrière : 35 515 joueurs au classement établi sur les deux sites, et comment distinguer un homonyme du même joueur."
+  },
+  "settingChesscomStudyOpen": {
+    "message": "Ouvrir dans un nouvel onglet"
+  },
+  "lichessRatingTip": {
+    "message": "$1 sur Lichess"
+  },
+  "settingGameIntro": {
+    "message": "Animations de partie"
+  },
+  "settingGameIntroBody": {
+    "message": "Ce qui se joue au début de chacune de vos parties, une fois les joueurs installés, et à sa fin."
+  },
+  "animationsStart": {
+    "message": "Début"
+  },
+  "animationsEnd": {
+    "message": "Fin"
+  },
+  "endResultsTitle": {
+    "message": "Quand"
+  },
+  "endResultsWin": {
+    "message": "Je gagne"
+  },
+  "endResultsNotLoss": {
+    "message": "Je gagne ou fais nulle"
+  },
+  "endResultsAll": {
+    "message": "Toujours"
+  },
+  "winColorTitle": {
+    "message": "Couleurs de la victoire"
+  },
+  "winColorGreen": {
+    "message": "Vert"
+  },
+  "winColorRainbow": {
+    "message": "Arc-en-ciel"
+  },
+  "winColorOcean": {
+    "message": "Océan"
+  },
+  "winColorSunset": {
+    "message": "Coucher de soleil"
+  },
+  "winColorAccent": {
+    "message": "Thème"
+  },
+  "endAnimationConfetti": {
+    "message": "Confettis"
+  },
+  "endAnimationWave": {
+    "message": "Ondulation"
+  },
+  "endAnimationNone": {
+    "message": "Aucune animation"
+  },
+  "introNew": {
+    "message": "Nouveau"
+  },
+  "introOff": {
+    "message": "Aucune animation"
+  },
+  "introSalute": {
+    "message": "Salut"
+  },
+  "introSetup": {
+    "message": "Mise en place"
+  },
+  "introMarch": {
+    "message": "Marche des armées"
+  },
+  "introWeave": {
+    "message": "Tissage"
+  },
+  "introWave": {
+    "message": "Ola"
+  },
+  "introRipple": {
+    "message": "Ondulation"
+  },
+  "introTicket": {
+    "message": "Billet"
+  },
+  "introCamps": {
+    "message": "Deux camps"
+  },
+  "introCredits": {
+    "message": "Générique"
+  },
+  "introFaceOff": {
+    "message": "Face-à-face"
+  },
+  "introPreviewPlay": {
+    "message": "Lancer"
+  },
+  "introPreviewOpponent": {
+    "message": "Adversaire"
+  },
+  "ratingMostPlayed": {
+    "message": "La plus jouée"
+  },
+  "ratingHidden": {
+    "message": "Masqué"
+  },
+  "speedUltraBullet": {
+    "message": "UltraBullet"
+  },
+  "speedBullet": {
+    "message": "Bullet"
+  },
+  "speedBlitz": {
+    "message": "Blitz"
+  },
+  "speedRapid": {
+    "message": "Rapide"
+  },
+  "speedClassical": {
+    "message": "Classique"
+  },
+  "speedCorrespondence": {
+    "message": "Correspondance"
+  },
+  "streamersLive": {
+    "message": "En direct"
+  },
+  "streamersOffline": {
+    "message": "Hors ligne"
+  },
+  "racerTagline": {
+    "message": "Le plus rapide gagne."
+  },
+  "racerPitch": {
+    "message": "Résolvez un maximum de problèmes en 90 secondes, face à des joueurs du monde entier, ou avec vos amis."
+  },
+  "racerStepSame": {
+    "message": "Les mêmes problèmes"
+  },
+  "racerStepSameBody": {
+    "message": "Tous les joueurs ont les mêmes, et chaque bon coup fait avancer votre voiture."
+  },
+  "racerStepTime": {
+    "message": "90 secondes"
+  },
+  "racerStepTimeBody": {
+    "message": "Chaque bon coup rapporte un point. Le plus de points à la fin l'emporte."
+  },
+  "racerStepCombo": {
+    "message": "Les combos rapportent"
+  },
+  "racerStepComboBody": {
+    "message": "Les bons coups d'affilée remplissent la barre de combo, pour des points bonus. Une erreur la vide."
+  },
+  "openingTraining": {
+    "message": "Entraînement aux ouvertures"
+  },
+  "openingPractice": {
+    "message": "S’entraîner sur cette ouverture"
+  },
+  "racerMore": {
+    "message": "Autres défis de problèmes"
+  },
+  "racerStorm": {
+    "message": "Puzzle Storm"
+  },
+  "racerStormBody": {
+    "message": "Seul contre la montre"
+  },
+  "racerStreak": {
+    "message": "Puzzle Streak"
+  },
+  "racerStreakBody": {
+    "message": "Une erreur et c'est fini"
+  },
+  "racerThemes": {
+    "message": "Thèmes de problèmes"
+  },
+  "racerThemesBody": {
+    "message": "Entraînez un motif précis"
+  },
+  "videosCount": {
+    "message": "$1 vidéos · toutes gratuites"
+  },
+  "recentGamesTitle": {
+    "message": "Dernières parties"
+  },
+  "recentGamesAll": {
+    "message": "Tout voir"
+  },
+  "recentGamesWin": {
+    "message": "Victoire"
+  },
+  "recentGamesLoss": {
+    "message": "Défaite"
+  },
+  "recentGamesDraw": {
+    "message": "Nulle"
+  },
+  "recentGamesStockfish": {
+    "message": "Stockfish niveau $1"
+  },
+  "recentGamesAnonymous": {
+    "message": "Anonyme"
+  },
+  "recentGamesAnalyse": {
+    "message": "Analyser"
+  },
+  "recentGamesEvery": {
+    "message": "Toutes"
+  },
+  "medalsTitle": {
+    "message": "Médailles"
+  },
+  "medalGames": {
+    "message": "Parties"
+  },
+  "medalWins": {
+    "message": "Victoires"
+  },
+  "medalPeak": {
+    "message": "Meilleur classement"
+  },
+  "medalPuzzles": {
+    "message": "Problèmes"
+  },
+  "medalStorm": {
+    "message": "Puzzle Storm"
+  },
+  "medalStreak": {
+    "message": "Puzzle Streak"
+  },
+  "medalVariants": {
+    "message": "Variantes"
+  },
+  "medalVeteran": {
+    "message": "Ancienneté"
+  },
+  "medalMarathon": {
+    "message": "Temps de jeu"
+  },
+  "medalBronze": {
+    "message": "Bronze"
+  },
+  "medalSilver": {
+    "message": "Argent"
+  },
+  "medalGold": {
+    "message": "Or"
+  },
+  "medalCrystal": {
+    "message": "Cristal"
+  },
+  "medalLocked": {
+    "message": "Pas encore gagnée"
+  },
+  "medalNext": {
+    "message": "prochain palier : $1"
+  },
+  "medalTop": {
+    "message": "tous les paliers gagnés"
+  },
+  "medalNew": {
+    "message": "Nouveau"
+  },
+  "pdashSolved": {
+    "message": "Réussis du premier coup"
+  },
+  "pdashPerformance": {
+    "message": "Performance"
+  },
+  "pdashAgainst": {
+    "message": "face à des problèmes classés $1"
+  },
+  "pdashReplay": {
+    "message": "Les rejouer"
+  },
+  "pdashWork": {
+    "message": "À travailler"
+  },
+  "pdashWorkSub": {
+    "message": "Les plus bas face à leur niveau"
+  },
+  "pdashStrengths": {
+    "message": "Vos points forts"
+  },
+  "pdashStrengthsSub": {
+    "message": "Les plus hauts face à leur niveau"
+  },
+  "pdashTrain": {
+    "message": "S’entraîner"
+  },
+  "pdashKeep": {
+    "message": "Continuer"
+  },
+  "pdashByTheme": {
+    "message": "Par thème"
+  },
+  "pdashByThemeSub": {
+    "message": "Votre performance face au niveau des problèmes, thèmes d'au moins 3 problèmes"
+  },
+  "pdashPuzzles": {
+    "message": "Problèmes"
+  },
+  "pdashBelow": {
+    "message": "Sous leur niveau"
+  },
+  "pdashAbove": {
+    "message": "Au-dessus de leur niveau"
+  },
+  "pdashFewer": {
+    "message": "+ $1 thèmes de moins de 3 problèmes"
+  },
+  "pdashCoachMixed": {
+    "message": "Solide sur $1, fragile sur $2."
+  },
+  "pdashCoachMixedBody": {
+    "message": "Vous jouez $2 points au-dessus du niveau des problèmes en $1, et $4 en dessous en $3 : quelques problèmes de $3 par jour paieraient le plus vite."
+  },
+  "pdashCoachStrong": {
+    "message": "Tout vous réussit."
+  },
+  "pdashCoachStrongBody": {
+    "message": "Votre meilleur thème est $1, $2 points au-dessus du niveau des problèmes. Des problèmes plus durs vous feront monter."
+  },
+  "pdashCoachWeak": {
+    "message": "Une période difficile."
+  },
+  "pdashCoachWeakBody": {
+    "message": "$1 coûte le plus, $2 points sous le niveau des problèmes : quelques-uns par jour paieraient le plus vite."
+  },
+  "pdashCoachEarly": {
+    "message": "Trop tôt pour le dire."
+  },
+  "pdashCoachEarlyBody": {
+    "message": "Jouez encore quelques problèmes et je vous montrerai où vous brillez."
+  },
+  "pdashCoachNext": {
+    "message": "Conseil suivant"
+  },
+  "pdashCoachBest": {
+    "message": "$1 est votre arme."
+  },
+  "pdashCoachBestBody": {
+    "message": "$1 sur $2 réussis du premier coup : cherchez-le dans vos parties, c'est là que vous frappez."
+  },
+  "pdashCoachWorst": {
+    "message": "$1 vous coûte le plus."
+  },
+  "pdashCoachWorstBody": {
+    "message": "Seulement $1 sur $2 réussis du premier coup. Ses problèmes sont à un clic, dans la liste plus bas."
+  },
+  "pdashCoachEasy": {
+    "message": "Trop facile pour vous ?"
+  },
+  "pdashCoachEasyBody": {
+    "message": "$1 % réussis du premier coup : des problèmes plus durs vous apprendraient davantage."
+  },
+  "pdashCoachHard": {
+    "message": "Prenez votre temps."
+  },
+  "pdashCoachHardBody": {
+    "message": "$1 % réussis du premier coup : vérifiez chaque réponse de l'adversaire avant de jouer."
+  },
+  "pdashCoachReplay": {
+    "message": "$1 problèmes à rejouer."
+  },
+  "pdashCoachReplayBody": {
+    "message": "Revoir une erreur est le plus sûr moyen de ne plus la refaire."
+  },
+  "pdashCoachBack": {
+    "message": "Conseil précédent"
+  },
+  "pdashSolvedOf": {
+    "message": "$1 sur $2"
+  },
+  "pdashSolvedOver": {
+    "message": "problèmes sur $1"
+  },
+  "pdashBest": {
+    "message": "Meilleur thème"
+  },
+  "pdashBestAgainst": {
+    "message": "face à son niveau"
+  },
+  "pdashFailedOne": {
+    "message": "problème raté, pas encore résolu"
+  },
+  "pdashFailed": {
+    "message": "problèmes ratés, pas encore résolus"
+  },
+  "pdashAllClear": {
+    "message": "Rien à rejouer : chaque erreur a été rattrapée."
+  },
+  "pdashStartHere": {
+    "message": "Commencez ici"
+  },
+  "pdashBestWeapon": {
+    "message": "Votre meilleure arme"
+  },
+  "pdashTrainNow": {
+    "message": "Vous y entraîner"
+  },
+  "pdashKeepSharp": {
+    "message": "Rester affûté"
+  },
+  "pdashThenThese": {
+    "message": "Ensuite"
+  },
+  "pdashAlsoStrong": {
+    "message": "Aussi solides"
+  },
+  "pdashFactPerformance": {
+    "message": "performance"
+  },
+  "pdashFactLevel": {
+    "message": "niveau des problèmes"
+  },
+  "pdashFactPlayed": {
+    "message": "joués"
+  },
+  "pdashReplayCount": {
+    "message": "En rejouer $1"
+  },
+  "phistKicker": {
+    "message": "Ces 7 derniers jours"
+  },
+  "phistSolved": {
+    "message": "sur $1 réussis du premier coup"
+  },
+  "phistRunDay": {
+    "message": "$1 d’affilée $2."
+  },
+  "phistRunOn": {
+    "message": "$1 d’affilée $2."
+  },
+  "phistSharp": {
+    "message": "Une semaine affûtée."
+  },
+  "phistSteady": {
+    "message": "Une semaine solide."
+  },
+  "phistTough": {
+    "message": "Des problèmes coriaces cette semaine."
+  },
+  "phistMissedOne": {
+    "message": "Un problème te résiste encore : on y retourne ?"
+  },
+  "phistMissedMany": {
+    "message": "$1 problèmes te résistent encore : on y retourne ?"
+  },
+  "practiceAutoNextHint": {
+    "message": "Dès que tu réussis, l'exercice suivant s'ouvre."
+  },
+  "practiceMissed": {
+    "message": "Pas tout à fait ! Retente ta chance."
+  },
+  "phistAllClear": {
+    "message": "Plus rien à retenter : place aux nouveaux."
+  },
+  "phistNone": {
+    "message": "Aucun problème ces 7 derniers jours."
+  },
+  "phistNoneBody": {
+    "message": "Quelques-uns par jour suffisent à garder la main."
+  },
+  "phistRetryOne": {
+    "message": "Retenter le raté"
+  },
+  "phistRetryMany": {
+    "message": "Retenter les $1 ratés"
+  },
+  "phistKeepGoing": {
+    "message": "Continuer"
+  },
+  "phistStart": {
+    "message": "Résoudre des problèmes"
+  },
+  "phistToRetry": {
+    "message": "À retenter"
+  },
+  "phistToRetrySub": {
+    "message": "Ratés, pas réussis depuis"
+  },
+  "phistRetry": {
+    "message": "Retenter"
+  },
+  "variationFolded": {
+    "message": "$1 coups"
+  },
+  "noticeBackOnline": {
+    "message": "Connexion rétablie"
+  },
+  "noticeClose": {
+    "message": "Fermer"
+  },
+  "teamJoined": {
+    "message": "Vous avez rejoint l’équipe",
+    "description": "The toast once the user joined a team."
+  },
+  "teamLeft": {
+    "message": "Vous avez quitté l’équipe",
+    "description": "The toast once the user left a team."
+  },
+  "underboardClose": {
+    "message": "Fermer",
+    "description": "The close button over the free analysis board's FEN and PGN fields, read out by screen readers."
+  },
+  "coachPickerTitle": {
+    "message": "Choisissez votre coach"
+  },
+  "coachPickerBody": {
+    "message": "Chaque coach commente la partie à sa façon. Votre choix vaut aussi pour les puzzles et les exercices."
+  },
+  "coachPickerClose": {
+    "message": "Fermer"
+  },
+  "settingsPagePlay": {
+    "message": "Parties",
+    "description": "The settings' page for the game intro and the home's quick pairing cards."
+  },
+  "pairingCardsTitle": {
+    "message": "Vos cartes d’accueil",
+    "description": "The title of the list of the home's quick pairing cards."
+  },
+  "pairingCardsBody": {
+    "message": "La partie rapide de l’accueil les montre dans cet ordre. Un clic sur la cadence d’une carte cherche cette partie.",
+    "description": "What the home cards' list is."
+  },
+  "pairingReset": {
+    "message": "Rétablir les cartes de base",
+    "description": "The button that puts back the four speed cards, as they first were."
+  },
+  "pairingMoveUp": {
+    "message": "Monter",
+    "description": "A card's button that moves it one place up, read out by screen readers."
+  },
+  "pairingMoveDown": {
+    "message": "Descendre",
+    "description": "A card's button that moves it one place down, read out by screen readers."
+  },
+  "pairingRemove": {
+    "message": "Retirer",
+    "description": "A card's button that takes it off the home, read out by screen readers."
+  },
+  "pairingSuggestionsTitle": {
+    "message": "Suggestions",
+    "description": "The title of the cards suggested from the player's recent games."
+  },
+  "pairingSuggestionsBody": {
+    "message": "Ce que vous avez le plus joué ces derniers temps, et qui n’a pas encore sa carte.",
+    "description": "Where the suggestions come from."
+  },
+  "pairingSuggestionsLoading": {
+    "message": "Lecture de vos dernières parties…",
+    "description": "While the player's recent games are fetched for the suggestions."
+  },
+  "pairingSuggestionsNone": {
+    "message": "Tout ce que vous jouez souvent a déjà sa carte.",
+    "description": "No suggestion left."
+  },
+  "pairingGames": {
+    "message": "$1 parties récentes",
+    "description": "How many of the player's recent games a suggestion stands for; $1 is the number."
+  },
+  "pairingDefaultCard": {
+    "message": "Une carte de base",
+    "description": "A suggestion that puts back one of the four speed cards."
+  },
+  "pairingAdd": {
+    "message": "Ajouter",
+    "description": "The button that adds a suggested or made card to the home."
+  },
+  "pairingCreateTitle": {
+    "message": "Créer une carte",
+    "description": "The title of the form that makes a card of the player's own."
+  },
+  "pairingCreateBody": {
+    "message": "Une variante et jusqu’à quatre cadences de votre choix, classées ou non.",
+    "description": "What the form makes."
+  },
+  "pairingVariant": {
+    "message": "Variante",
+    "description": "The form's variant menu."
+  },
+  "pairingMinutes": {
+    "message": "Minutes par joueur",
+    "description": "The form's menu of the clock's minutes."
+  },
+  "pairingIncrement": {
+    "message": "Incrément en secondes",
+    "description": "The form's menu of the clock's increment."
+  },
+  "pairingMode": {
+    "message": "Mode",
+    "description": "The form's menu of rated or casual."
+  },
+  "pairingRated": {
+    "message": "Classée",
+    "description": "A game that counts for the rating."
+  },
+  "pairingCasual": {
+    "message": "Amicale",
+    "description": "A game that doesn't count for the rating."
+  },
+  "pairingFull": {
+    "message": "$1 cartes au plus : retirez-en une pour en ajouter une autre.",
+    "description": "Why nothing can be added; $1 is the most cards the home shows."
+  },
+  "pairingThere": {
+    "message": "Cette partie a déjà sa carte.",
+    "description": "Why the made card can't be added."
+  },
+  "variantStandard": {
+    "message": "Standard",
+    "description": "A chess variant: the usual rules."
+  },
+  "variantChess960": {
+    "message": "Chess960",
+    "description": "A chess variant."
+  },
+  "variantCrazyhouse": {
+    "message": "Crazyhouse",
+    "description": "A chess variant."
+  },
+  "variantKingOfTheHill": {
+    "message": "Roi de la colline",
+    "description": "A chess variant."
+  },
+  "variantThreeCheck": {
+    "message": "Trois échecs",
+    "description": "A chess variant."
+  },
+  "variantAntichess": {
+    "message": "Qui perd gagne",
+    "description": "A chess variant."
+  },
+  "variantAtomic": {
+    "message": "Atomique",
+    "description": "A chess variant."
+  },
+  "variantHorde": {
+    "message": "Horde",
+    "description": "A chess variant."
+  },
+  "variantRacingKings": {
+    "message": "Course de rois",
+    "description": "A chess variant."
+  },
+  "pairingAddClock": {
+    "message": "Ajouter une cadence",
+    "description": "The form's button for another time control on the card, four at most."
+  },
+  "pairingRemoveClock": {
+    "message": "Retirer cette cadence",
+    "description": "The cross that takes a time control off the made card, read out by screen readers."
+  },
+  "pairingEdit": {
+    "message": "Modifier",
+    "description": "A card's button that opens it in the form, read out by screen readers."
+  },
+  "pairingEditTitle": {
+    "message": "Modifier une carte",
+    "description": "The title of the form while it changes one of the home cards."
+  },
+  "pairingEditBody": {
+    "message": "Sa variante, son mode et jusqu’à quatre cadences, à votre goût.",
+    "description": "What the form changes on a card."
+  },
+  "pairingSave": {
+    "message": "Enregistrer",
+    "description": "The button that puts the card changed in the form in its place on the home."
+  },
+  "pairingCancel": {
+    "message": "Annuler",
+    "description": "The button that leaves a card as it was and empties the form."
+  },
+  "settingsPageBackup": {
+    "message": "Sauvegarde"
+  },
+  "settingsPageSupport": {
+    "message": "Soutenir"
+  },
+  "supportLead": {
+    "message": "Gratuit, sans pub et open source. Deux gestes suffisent pour l'aider à trouver d'autres joueurs."
+  },
+  "supportTitle": {
+    "message": "Lichess Neo vous plaît ?"
+  },
+  "supportStarStep": {
+    "message": "01 · 10 s"
+  },
+  "supportReviewStep": {
+    "message": "02 · 1 min"
+  },
+  "supportStarTitle": {
+    "message": "Une star sur GitHub"
+  },
+  "supportStarBody": {
+    "message": "Le projet se montre à plus de joueurs et de développeurs."
+  },
+  "supportStar": {
+    "message": "Mettre une star"
+  },
+  "supportReviewTitle": {
+    "message": "Un avis sur $1"
+  },
+  "supportReviewBody": {
+    "message": "Quelques étoiles et un mot : c'est ce que lisent ceux qui hésitent à l'installer."
+  },
+  "supportReviewOther": {
+    "message": "Ou sur $1"
+  },
+  "supportReview": {
+    "message": "Laisser un avis"
+  },
+  "backupExportTitle": {
+    "message": "Exporter mes réglages"
+  },
+  "backupExportBody": {
+    "message": "Un fichier avec tous les réglages de Lichess Neo : l’apparence, le coach, vos plateaux, votre avatar et vos packs importés. Gardez-le pour les retrouver après avoir effacé les données du navigateur, ou partagez-le."
+  },
+  "backupExport": {
+    "message": "Exporter"
+  },
+  "backupExportFailed": {
+    "message": "Les réglages n’ont pas pu être lus : rechargez la page et réessayez."
+  },
+  "backupImportTitle": {
+    "message": "Importer des réglages"
+  },
+  "backupImportBody": {
+    "message": "Choisissez un fichier exporté depuis Lichess Neo, le vôtre ou celui d’un autre joueur. Il remplace vos réglages ; vos packs sont gardés."
+  },
+  "backupImport": {
+    "message": "Choisir un fichier"
+  },
+  "backupSummary": {
+    "message": "Sauvegarde du $1."
+  },
+  "backupSummaryPacks": {
+    "message": "Packs : $1."
+  },
+  "backupRestore": {
+    "message": "Remplacer mes réglages"
+  },
+  "backupCancel": {
+    "message": "Annuler"
+  },
+  "backupInvalid": {
+    "message": "Ce fichier n’est pas une sauvegarde de Lichess Neo."
+  },
+  "backupRestoreFailed": {
+    "message": "Les réglages n’ont pas pu être enregistrés : réessayez."
+  },
+  "relayPanelGames": {
+    "message": "Parties"
+  },
+  "relayPanelLive": {
+    "message": "Direct"
+  },
+  "roundPanelMoves": {
+    "message": "Coups"
+  },
+  "roundPanelChat": {
+    "message": "Chat"
+  },
+  "roundPanelGame": {
+    "message": "Partie"
+  },
+  "cardLive": {
+    "message": "En direct"
+  },
+  "cardFide": {
+    "message": "FIDE $1"
+  },
+  "cardPlayedHours": {
+    "message": "$1 h de jeu"
+  },
+  "cardPlayedMinutes": {
+    "message": "$1 min de jeu"
+  },
+  "cardTop": {
+    "message": "top $1 %"
+  },
+  "cardHighest": {
+    "message": "record $1"
+  },
+  "cardOpponents": {
+    "message": "adv. moy. $1"
+  },
+  "cardWinShare": {
+    "message": "$1 % gagnées"
+  },
+  "cardDrawShare": {
+    "message": "$1 % nulles"
+  },
+  "cardLossShare": {
+    "message": "$1 % perdues"
+  },
+  "cardStreak": {
+    "message": "$1 victoires d’affilée"
+  },
+  "cardBeat": {
+    "message": "A battu $1 ($2)"
+  },
+  "zenExit": {
+    "message": "Quitter le mode Zen"
+  },
+  "simulFormDetails": {
+    "message": "Détails"
+  },
+  "simulFormExtraTime": {
+    "message": "Votre temps en plus"
+  },
+  "simulFormClockWith": {
+    "message": "à votre pendule avec $1 joueurs"
+  },
+  "simulFormClockAlone": {
+    "message": "à votre pendule"
+  },
+  "simulFormClockOthers": {
+    "message": "Vos adversaires ont $1 chacun."
+  },
+  "simulFormPreview": {
+    "message": "Aperçu dans la liste"
+  },
+  "simulFormYouPlay": {
+    "message": "Vous jouez"
+  },
+  "simulFormYourClock": {
+    "message": "Votre pendule"
+  },
+  "simulFormPerPlayer": {
+    "message": "$1 + $2 par joueur"
+  },
+  "simulFormConditions": {
+    "message": "$1 conditions"
+  },
+  "simulFormStarts": {
+    "message": "Début"
+  },
+  "paletteSearch": {
+    "message": "Rechercher"
+  },
+  "palettePlaceholder": {
+    "message": "Un joueur, une page, une action…"
+  },
+  "paletteGroupPages": {
+    "message": "Pages"
+  },
+  "paletteGroupActions": {
+    "message": "Actions"
+  },
+  "paletteGroupPlayers": {
+    "message": "Joueurs"
+  },
+  "paletteMyProfile": {
+    "message": "Mon profil"
+  },
+  "paletteNothing": {
+    "message": "Rien trouvé"
+  },
+  "paletteMove": {
+    "message": "naviguer"
+  },
+  "paletteOpen": {
+    "message": "ouvrir"
+  },
+  "studyChapterOf": {
+    "message": "Chapitre $1 sur $2"
+  },
+  "studyPreviousChapter": {
+    "message": "Chapitre précédent"
+  },
+  "studyNextChapter": {
+    "message": "Chapitre suivant"
+  },
+  "studyAddChapter": {
+    "message": "Ajouter un chapitre"
+  },
+  "studyPanelInfo": {
+    "message": "Infos"
+  },
+  "stakesWin": {
+    "message": "Victoire"
+  },
+  "stakesDraw": {
+    "message": "Nulle"
+  },
+  "stakesLoss": {
+    "message": "Défaite"
+  },
+  "settingRatingStakes": {
+    "message": "Points en jeu"
+  },
+  "settingRatingStakesBody": {
+    "message": "En partie classée, une pastille près de votre pendule montre les points qu’une victoire, une nulle ou une défaite vous rapporterait ou vous coûterait. Quand vous regardez une partie, ceux de chaque joueur."
+  },
+  "repliesTitle": {
+    "message": "Messages rapides",
+    "description": "The title of the settings card of the chat's quick replies."
+  },
+  "repliesBody": {
+    "message": "Les messages que le chat d’une partie propose en un clic : $1 au plus au début et à la fin, sur une ligne, un long coupé.",
+    "description": "What the quick replies card is; $1 is the most replies of each list."
+  },
+  "repliesReset": {
+    "message": "Reprendre ceux de Lichess",
+    "description": "The button that puts back Lichess's own quick replies."
+  },
+  "repliesStart": {
+    "message": "En début de partie",
+    "description": "The label of the quick replies offered at a game's start."
+  },
+  "repliesEnd": {
+    "message": "En fin de partie",
+    "description": "The label of the quick replies offered at a game's end."
+  },
+  "repliesMessage": {
+    "message": "Message",
+    "description": "A quick reply's field, read out by screen readers."
+  },
+  "repliesPlaceholder": {
+    "message": "Un message à vous",
+    "description": "The field to write a new quick reply in."
+  },
+  "repliesAdd": {
+    "message": "Ajouter",
+    "description": "The button that adds the message written to the quick replies."
+  },
+  "repliesLichess": {
+    "message": "De Lichess :",
+    "description": "Before Lichess's own quick replies that the list left out, to put back."
+  },
+  "repliesEmpty": {
+    "message": "Aucun : le chat n’en propose pas ici.",
+    "description": "When a list of quick replies is empty."
+  },
+  "repliesMoveUp": {
+    "message": "Monter",
+    "description": "A quick reply's button that moves it one place up, read out by screen readers."
+  },
+  "repliesMoveDown": {
+    "message": "Descendre",
+    "description": "A quick reply's button that moves it one place down, read out by screen readers."
+  },
+  "repliesRemove": {
+    "message": "Retirer",
+    "description": "A quick reply's button that takes it off the list, read out by screen readers."
+  },
+  "packsPlaySet": {
+    "message": "Écouter le jeu de sons",
+    "description": "A sound set's tile: plays its sounds one after the other."
+  },
+  "packsStopSet": {
+    "message": "Arrêter",
+    "description": "A sound set's tile: stops it playing."
+  },
+  "packsSoundCount": {
+    "message": "$1 sons",
+    "description": "A sound set's tile, at rest; $1 is how many sounds it has, 2 or more."
+  },
+  "packsSoundCountOne": {
+    "message": "1 son",
+    "description": "A sound set's tile, at rest, when it has one sound."
+  },
+  "packsSoundNameMoveSelf": {
+    "message": "Votre coup"
+  },
+  "packsSoundNameMoveOpponent": {
+    "message": "Coup adverse"
+  },
+  "packsSoundNameMoveCheck": {
+    "message": "Échec"
+  },
+  "packsSoundNameMoveSlide": {
+    "message": "Long coup"
+  },
+  "packsSoundNameMoveSlideCheck": {
+    "message": "Long coup, échec"
+  },
+  "packsSoundNameMoveKnight": {
+    "message": "Coup de cavalier"
+  },
+  "packsSoundNameCapture": {
+    "message": "Prise"
+  },
+  "packsSoundNameCaptureCheck": {
+    "message": "Prise, échec"
+  },
+  "packsSoundNameCaptureSlide": {
+    "message": "Longue prise"
+  },
+  "packsSoundNameCaptureSlideCheck": {
+    "message": "Longue prise, échec"
+  },
+  "packsSoundNameCastle": {
+    "message": "Roque"
+  },
+  "packsSoundNamePromote": {
+    "message": "Promotion"
+  },
+  "packsSoundNameCapturePromote": {
+    "message": "Promotion avec prise"
+  },
+  "packsSoundNameCheckmate": {
+    "message": "Échec et mat"
+  },
+  "packsSoundNamePremove": {
+    "message": "Coup anticipé"
+  },
+  "packsSoundNameIllegal": {
+    "message": "Coup refusé"
+  },
+  "packsSoundNameNotify": {
+    "message": "Notification"
+  },
+  "packsSoundNameTenseconds": {
+    "message": "Temps bas"
+  },
+  "packsSoundNameGameStart": {
+    "message": "Début de partie"
+  },
+  "packsSoundNameGameEnd": {
+    "message": "Fin de partie"
   }
 }

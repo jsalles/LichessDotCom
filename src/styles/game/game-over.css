@@ -1,254 +1,281 @@
 /* ---- Game over --- */
 
-@media (min-width: 1020px) {
-  /* After the game: move numbers with a period, move times, and Game Review as the main
-   * action above Rematch and New opponent. */
-  main.round :is(i5d, rm6) :is(qZM, i5z)::after {
-    content: '.';
-  }
+/* After the game: move numbers with a period, move times, and Game Review as the main
+ * action above Rematch and New opponent. */
+main.round :is(i5d, rm6) :is(qZM, i5z)::after {
+  content: '.';
+}
 
-  /* Move times (content/game/move-times.ts): a bar growing left, then the time; White's above,
-   * Black's below.
-   * Absolute against the list so they scroll with it; with no `top`, each stays on its row. */
-  main.round :is(i5d, rm6) :is(aPp, l4x)[data-cdc-times] {
-    position: relative;
-    grid-template-columns: 48px minmax(0, 104px) minmax(0, 104px) minmax(84px, 1fr);
-  }
+/* Move times (content/game/move-times.ts): a bar growing left, then the time; White's above,
+ * Black's below.
+ * Absolute against the list so they scroll with it; with no `top`, each stays on its row. */
+main.round :is(i5d, rm6) :is(aPp, l4x)[data-ln-ext-times] {
+  position: relative;
+  grid-template-columns: 48px minmax(0, 104px) minmax(0, 104px) minmax(84px, 1fr);
+}
 
-  main.round :is(aPp, l4x)[data-cdc-times] > :is(Z7yx, kwdb)[data-cdc-time] {
-    position: static !important;
-  }
+main.round :is(aPp, l4x)[data-ln-ext-times] > :is(Z7yx, kwdb)[data-ln-ext-time] {
+  position: static !important;
+}
 
-  main.round :is(aPp, l4x)[data-cdc-times] > [data-cdc-time]::before,
-  main.round :is(aPp, l4x)[data-cdc-times] > [data-cdc-time]::after {
-    position: absolute;
-    translate: 0 -6px;
-    pointer-events: none;
-  }
+main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::before,
+main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::after {
+  position: absolute;
+  translate: 0 -6px;
+  pointer-events: none;
+}
 
-  main.round :is(aPp, l4x)[data-cdc-times] > [data-cdc-time]::before {
-    content: '';
-    right: 52px;
-    width: max(2px, calc(var(--cdc-time, 0) * 44px));
-    height: 9px;
-    border-radius: 1px;
-    background: #fff;
-  }
+main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::before {
+  content: '';
+  right: 52px;
+  width: max(2px, calc(var(--ln-ext-time, 0) * 44px));
+  height: 9px;
+  border-radius: 1px;
+  background: var(--ln-ext-text-strong);
+}
 
-  main.round :is(aPp, l4x)[data-cdc-times] > [data-cdc-time]::after {
-    content: attr(data-cdc-time);
-    left: calc(100% - 48px);
-    color: var(--cdc-text-dim);
-    font-size: 11px;
-    font-weight: 400;
-    line-height: 12px;
-  }
+main.round :is(aPp, l4x)[data-ln-ext-times] > [data-ln-ext-time]::after {
+  content: attr(data-ln-ext-time);
+  left: calc(100% - 48px);
+  color: var(--ln-ext-text-dim);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 12px;
+}
 
-  /* Black's move: the second one after its number. */
-  main.round :is(aPp, l4x)[data-cdc-times] > :is(qZM, i5z) + * + [data-cdc-time]::before,
-  main.round :is(aPp, l4x)[data-cdc-times] > :is(qZM, i5z) + * + [data-cdc-time]::after {
-    translate: 0 7px;
-  }
+/* Black's move: the second one after its number. */
+main.round :is(aPp, l4x)[data-ln-ext-times] > :is(qZM, i5z) + * + [data-ln-ext-time]::before,
+main.round :is(aPp, l4x)[data-ln-ext-times] > :is(qZM, i5z) + * + [data-ln-ext-time]::after {
+  translate: 0 7px;
+}
 
-  main.round :is(aPp, l4x)[data-cdc-times] > :is(qZM, i5z) + * + [data-cdc-time]::before {
-    background: #8b8987;
-  }
+main.round :is(aPp, l4x)[data-ln-ext-times] > :is(qZM, i5z) + * + [data-ln-ext-time]::before {
+  background: var(--ln-ext-neutral-10);
+}
 
-  main.round :is(i5d, rm6) .result-wrap {
-    padding: 10px 0 12px !important;
-    border-top: 1px solid var(--cdc-border);
-    background: var(--cdc-bg-panel);
-  }
+/* The result on one line: the score, then how the game ended. */
+main.round :is(i5d, rm6) .result-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 10px 16px 12px !important;
+  border-top: 1px solid var(--ln-ext-border);
+  background: var(--ln-ext-bg-panel);
+  text-align: start !important;
+}
 
-  main.round :is(i5d, rm6) .result {
-    margin: 0 0 2px !important;
-    font-weight: 800;
-  }
+main.round :is(i5d, rm6) .result {
+  margin: 0 !important;
+  color: var(--ln-ext-text-strong);
+  font-size: 20px;
+  font-weight: 800;
+}
 
-  main.round :is(i5d, rm6) .status {
-    font-size: 13px;
-    font-style: normal !important;
-  }
+main.round :is(i5d, rm6) .status {
+  color: var(--ln-ext-text-dim);
+  font-size: 13px;
+  font-style: normal !important;
+}
 
-  main.round .rcontrols .follow-up {
-    display: flex !important;
-    flex-flow: row wrap !important;
-    gap: 8px !important;
-    padding: 8px 0 6px !important;
-    border: none !important;
-  }
+/* The follow-ups in one row: the new game, Rematch, then Game Review, so the next game is the
+ * first button. Once the game over's card is in (page/game-over, game-end-card.css), they're
+ * its foot, the row its frame. */
+main.round .rcontrols .follow-up {
+  display: flex !important;
+  flex-flow: row wrap !important;
+  gap: 6px !important;
+  padding: 10px 0 8px !important;
+  border: none !important;
+  text-align: start;
+}
 
-  main.round .rcontrols .follow-up > * {
-    flex: 1 1 0;
-    min-width: 0;
-  }
+main.round .rcontrols .follow-up > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
 
-  /* Game Review: Lichess's analysis link, always the last button. It opens the analysis
-   * page, where page/review/ starts the review. */
-  html {
-    --cdc-t-review: 'Game Review';
-  }
-  html[lang^='fr'] {
-    --cdc-t-review: 'Bilan';
-  }
+main.round .rcontrols .follow-up .fbt {
+  height: 40px;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  background: var(--ln-ext-btn-grey) !important;
+  color: var(--ln-ext-text-strong) !important;
+  font-size: 14px !important;
+  font-weight: 800;
+  line-height: 40px !important;
+  text-align: center;
+  text-transform: none !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: none !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow) !important;
+}
 
-  main.round
-    .rcontrols
-    .follow-up
-    > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/']) {
-    order: -1;
-    flex-basis: 100%;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    height: clamp(48px, 7vh, 64px);
-    padding: 0 !important;
-    background: var(--cdc-btn-green) !important;
-    color: #fff !important;
-    font-size: 0 !important;
-    box-shadow: var(--cdc-btn-green-shadow) !important;
-  }
+main.round .rcontrols .follow-up .fbt:hover:not(.disabled, :disabled) {
+  background: var(--ln-ext-btn-grey-hover) !important;
+}
 
-  main.round
-    .rcontrols
-    .follow-up
-    > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/'])::before {
-    content: '';
-    width: 32px;
-    height: 32px;
-    /* A margin, not a gap: Lichess's hidden label is still a flex item. */
-    margin-right: 12px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23fff'/%3E%3Cpath fill='%235d9948' d='M12 4.6l2.2 4.9 5.3.5-4 3.6 1.2 5.2L12 16.1l-4.7 2.7 1.2-5.2-4-3.6 5.3-.5z'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    filter: drop-shadow(0 1px 1px #0003);
-  }
+/* Game Review: Lichess's analysis link, always the last button, and last in the row. It opens
+ * the analysis page, where page/review/ starts the review. */
+html {
+  --ln-ext-t-review: 'Debrief';
+}
+html[lang^='fr'] {
+  --ln-ext-t-review: 'Débrief';
+}
 
-  main.round
-    .rcontrols
-    .follow-up
-    > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/'])::after {
-    content: var(--cdc-t-review);
-    font-size: 26px;
-    font-weight: 800;
-    text-shadow: 0 1px 1px #0003;
-  }
+main.round
+  .rcontrols
+  .follow-up
+  > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/']) {
+  flex-grow: 1.4;
+  min-width: min-content;
+  background: var(--ln-ext-btn-primary) !important;
+  color: var(--ln-ext-white) !important;
+  font-size: 0 !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
+}
 
-  main.round
-    .rcontrols
-    .follow-up
-    > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/']):hover {
-    background: var(--cdc-btn-green-hover) !important;
-  }
+main.round
+  .rcontrols
+  .follow-up
+  > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/'])::after {
+  content: var(--ln-ext-t-review);
+  font-size: 14px;
+}
 
-  /* Rematch goes grey: Game Review is the one green button. */
-  main.round .rcontrols .follow-up .fbt {
-    height: 48px;
-    margin: 0 !important;
-    padding: 0 8px !important;
-    border-radius: 6px !important;
-    overflow: hidden;
-    background: var(--cdc-btn-grey) !important;
-    color: #fff !important;
-    font-size: 15px !important;
-    font-weight: 800;
-    line-height: 48px !important;
-    text-align: center;
-    text-transform: none !important;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-shadow: none !important;
-    box-shadow: var(--cdc-btn-grey-shadow) !important;
-  }
+main.round
+  .rcontrols
+  .follow-up
+  > a.fbt:last-child:not(.text, [href^='/tournament/'], [href^='/swiss/']):hover {
+  background: var(--ln-ext-btn-primary-hover) !important;
+}
 
-  main.round .rcontrols .follow-up .fbt:hover:not(.disabled, :disabled) {
-    background: var(--cdc-btn-grey-hover) !important;
-  }
+/* "New 16 min" (Lichess's "New opponent" or ours), then Rematch. */
+main.round .rcontrols .follow-up :is(.rematch, .new-opponent, .ln-ext-new-game) {
+  display: flex !important;
+  align-items: center;
+  /* A label too long for the button wraps, rather than losing its end, and its longest word
+   * keeps its room: French's ran past the button from 1020px. */
+  justify-content: safe center;
+  min-width: min-content;
+  line-height: 1.15 !important;
+  white-space: normal;
+}
 
-  /* The pair under Game Review: "New 10 min" (Lichess's "New opponent" or ours), then
-   * Rematch. */
-  main.round .rcontrols .follow-up :is(.rematch, .new-opponent, .cdc-new-game) {
-    display: flex !important;
-    align-items: center;
-    /* A label too long for the button wraps, rather than losing its end or the icon. */
-    justify-content: safe center;
-    font-size: 15px !important;
-    font-weight: 600;
-    line-height: 1.15 !important;
-    white-space: normal;
-  }
+main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game) {
+  order: -1;
+}
 
-  /* Lichess's glyphs: a plus for a new game, its reload arrow for the rematch. */
-  main.round .rcontrols .follow-up :is(.rematch, .new-opponent, .cdc-new-game)::before {
-    content: var(--cdc-icon);
-    flex: none;
-    /* A margin, not a gap: Lichess's hidden label is still a flex item. */
-    margin-right: 9px;
-    color: #ffffffb3;
-    font-family: lichess;
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1;
-  }
+/* The time control replaces Lichess's "New opponent". */
+main.round .rcontrols .follow-up .new-opponent[data-ln-ext-label] {
+  font-size: 0 !important;
+}
 
-  main.round .rcontrols .follow-up :is(.new-opponent, .cdc-new-game) {
-    --cdc-icon: '\e02d';
-  }
+main.round .rcontrols .follow-up .new-opponent[data-ln-ext-label]::after {
+  content: attr(data-ln-ext-label);
+  font-size: 14px;
+}
 
-  main.round .rcontrols .follow-up .rematch {
-    --cdc-icon: '\e078';
-    order: 1;
-  }
+/* Seeking the next game from here, or from the review (page/seek): a loader while the socket connects, then
+ * how long it has waited and a cross that stops it. */
+:is(
+  main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game),
+  #ln-ext-review-modes .ln-ext-new-game
+)[data-ln-ext-seek] {
+  gap: 8px;
+  font-size: 0 !important;
+  box-shadow:
+    inset 0 0 0 2px var(--ln-ext-accent),
+    var(--ln-ext-btn-grey-shadow) !important;
+}
 
-  /* The time control replaces Lichess's "New opponent". */
-  main.round .rcontrols .follow-up .new-opponent[data-cdc-label] {
-    font-size: 0 !important;
-  }
+:is(
+    main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game),
+    #ln-ext-review-modes .ln-ext-new-game
+  )[data-ln-ext-seek]::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+}
 
-  main.round .rcontrols .follow-up .new-opponent[data-cdc-label]::after {
-    content: attr(data-cdc-label);
-    font-size: 15px;
-  }
+:is(
+    main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game),
+    #ln-ext-review-modes .ln-ext-new-game
+  )[data-ln-ext-seek='connecting']::before {
+  border: 2px solid var(--ln-ext-lift-20);
+  border-top-color: var(--ln-ext-text-strong);
+  border-radius: 50%;
+  animation: ln-ext-seek-spin 0.7s linear infinite !important;
+}
 
-  /* A rematch offer turns the button green, hover included. */
-  main.round .rcontrols .follow-up .rematch.glowing {
-    background: var(--cdc-btn-green) !important;
-    box-shadow: var(--cdc-btn-green-shadow) !important;
-  }
+:is(
+    main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game),
+    #ln-ext-review-modes .ln-ext-new-game
+  )[data-ln-ext-seek='seeking']::before {
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/cancel-01.svg') center /
+    contain no-repeat;
+}
 
-  main.round .rcontrols .follow-up .rematch.glowing:hover:not(.disabled, :disabled) {
-    background: var(--cdc-btn-green-hover) !important;
-  }
+:is(
+    main.round .rcontrols .follow-up :is(.new-opponent, .ln-ext-new-game),
+    #ln-ext-review-modes .ln-ext-new-game
+  )[data-ln-ext-seek='seeking']::after {
+  content: attr(data-ln-ext-waited);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
 
-  /* Lichess turns the glowing button's ::before (our icon) into a pulsing overlay. */
-  main.round .rcontrols .follow-up .rematch.glowing::before {
-    position: static;
-    opacity: 1;
-    animation: none;
+@keyframes ln-ext-seek-spin {
+  to {
+    rotate: 1turn;
   }
+}
 
-  /* Declining: Lichess's tab off the panel's edge would stick out, so it becomes a small
-   * button after Rematch. */
-  main.round .rcontrols .follow-up .rematch-decline {
-    position: static !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    order: 2;
-    flex: none;
-    width: 44px !important;
-    height: 48px !important;
-    padding: 0;
-    border-radius: 6px !important;
-    opacity: 1 !important;
-    background: var(--cdc-btn-grey) !important;
-    box-shadow: var(--cdc-btn-grey-shadow) !important;
-    color: var(--c-bad) !important;
-    font-size: 18px;
-  }
+/* A rematch offer turns the button primary, hover included. */
+main.round .rcontrols .follow-up .rematch.glowing {
+  background: var(--ln-ext-btn-primary) !important;
+  color: var(--ln-ext-white) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
+}
 
-  main.round .rcontrols .follow-up .rematch-decline:hover {
-    background: var(--cdc-btn-red) !important;
-    box-shadow: var(--cdc-btn-red-shadow) !important;
-    color: #fff !important;
-  }
+main.round .rcontrols .follow-up .rematch.glowing:hover:not(.disabled, :disabled) {
+  background: var(--ln-ext-btn-primary-hover) !important;
+}
+
+/* Lichess turns the glowing button's ::before into a pulsing overlay: the ring
+ * (rematch.css) says it instead. */
+main.round .rcontrols .follow-up .rematch.glowing::before {
+  display: none;
+}
+
+/* Declining: Lichess's tab off the panel's edge would stick out, so it becomes a small
+ * button after Rematch. */
+main.round .rcontrols .follow-up .rematch-decline {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0;
+  border-radius: 8px !important;
+  opacity: 1 !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow) !important;
+  color: var(--c-bad) !important;
+  font-size: 18px;
+}
+
+main.round .rcontrols .follow-up .rematch-decline:hover {
+  background: var(--ln-ext-btn-red) !important;
+  box-shadow: var(--ln-ext-btn-red-shadow) !important;
+  color: var(--ln-ext-white) !important;
 }

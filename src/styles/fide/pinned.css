@@ -36,7 +36,8 @@
     z-index: 3;
     top: 0;
     height: 84px;
-    background: var(--cdc-bg-page);
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
   }
 
   /* The federations' title and column heads, and a federation's header, pinned the same way. */
@@ -51,7 +52,8 @@
     z-index: 3;
     top: 0;
     height: 84px;
-    background: var(--cdc-bg-page);
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
   }
 
   .fide-federation > .box__top {
@@ -71,7 +73,7 @@
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;
@@ -102,7 +104,7 @@
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;
@@ -167,16 +169,30 @@
 
 /* Phones: drop the player count so the names keep their room. */
 @media (max-width: 559.98px) {
+  /* Lichess gives the table a minimum width, for its sideways scroll. */
+  .fide-federations .slist {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+
+  /* Each rating headed by its glyph alone. */
+  .fide-federations .slist thead th:not(:first-child) {
+    width: 48px;
+    font-size: 0 !important;
+    text-align: center !important;
+  }
+
+  .fide-federations .slist thead th:not(:first-child)::before {
+    margin: 0 !important;
+  }
+
   .fide-federations .slist :is(th, td):nth-child(2) {
     display: none;
   }
 
   .fide-federations .slist :is(th, td):not(:first-child) {
     padding-inline: 4px !important;
-  }
-
-  .fide-federations .slist thead th {
-    font-size: 12px !important;
   }
 
   .fide-federations .slist tbody tr.paginated > td {

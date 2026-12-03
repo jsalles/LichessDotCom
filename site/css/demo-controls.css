@@ -1,0 +1,188 @@
+/* The live review's controls, then the coach and piece pickers under its
+   window. */
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
+  gap: 6px;
+}
+
+.demo-controls button {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--glow) 3.9%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--dim);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.demo-controls button:hover {
+  background: color-mix(in srgb, var(--glow) 7.8%, transparent);
+  color: var(--text);
+}
+
+.demo-controls .demo-controls__play {
+  background: linear-gradient(var(--accent-top), var(--accent-low));
+  box-shadow:
+    inset 0 1px #ffffff4d,
+    inset 0 -1px var(--accent-edge);
+  color: #fff;
+}
+
+.demo-controls .demo-controls__play > * {
+  grid-area: 1 / 1;
+}
+
+[data-playing='true'] .demo-icon-play,
+[data-playing='false'] .demo-icon-pause {
+  visibility: hidden;
+}
+
+/* ---- the pickers under it ---- */
+
+.demo-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+  margin-top: 22px;
+}
+
+/* On a desktop the window fills the screen, which would leave the pickers under its
+   fold: they float at the screen's bottom, over the window, until it scrolls past.
+   Personalize's float under the bar while its little Lichess shows, and leave with it. */
+@media (min-width: 1020px) {
+  .hero .demo-pickers {
+    position: sticky;
+    bottom: 16px;
+    z-index: 2;
+  }
+
+  /* Hidden at the very top of the page so the tilted window stays unobstructed on load;
+     each .picker fades and rises on its own so its backdrop-filter isn't trapped in a
+     parent opacity group, which would snap in only once opacity hits 1. */
+  html[data-motion] .hero .demo-pickers:not([data-shown]) {
+    pointer-events: none;
+  }
+
+  html[data-motion] .hero .demo-pickers:not([data-shown]) .picker {
+    opacity: 0;
+    translate: 0 20px;
+  }
+
+  .hero .demo-pickers .picker {
+    transition:
+      opacity 0.35s var(--ease-out),
+      translate 0.4s var(--ease-out);
+  }
+
+  .yours-pickers {
+    position: sticky;
+    top: 72px;
+    z-index: 2;
+  }
+
+  :is(.hero .demo-pickers, .yours-pickers) .picker {
+    background: color-mix(in oklch, var(--panel-raised) 82%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      0 12px 32px color-mix(in srgb, var(--shadow) 50.2%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+
+  :is(.hero .demo-pickers, .yours-pickers) .picker__label {
+    color: var(--dim);
+  }
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--glow) 3.1%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.picker__label {
+  margin-right: 6px;
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.picker button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.25s var(--hop);
+}
+
+/* Marked hovered while a look spreads, when the page can't tell (demo/pickers.ts). */
+.picker button:is(:hover, [data-hover]) {
+  background: color-mix(in srgb, var(--glow) 5.9%, transparent);
+  transform: translateY(-2px);
+}
+
+.picker button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-light) 50%, transparent);
+}
+
+.picker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A group the script fills (demo/pickers.ts). */
+.picker__buttons {
+  display: contents;
+}
+
+.picker img[src*='board-'],
+.board-thumb {
+  border-radius: 6px;
+}
+
+/* The accent's board, drawn: four squares in the theme. */
+.board-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    var(--board-texture) 0 0 / 100% 100%,
+    repeating-conic-gradient(var(--board-dark) 0 25%, var(--board-light) 0 50%) 0 0 / 50% 50%;
+  background-blend-mode: hard-light, normal;
+}
+
+/* The accent's own button keeps its look whatever board is picked. */
+.picker [data-board='accent'] .board-thumb {
+  --board-light: #f7f8f8;
+  --board-dark: var(--accent);
+  --board-texture: none;
+}
+
+/* A theme's swatch: its accent, on a ring of the page while picked. */
+.picker [data-theme] i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 1px #ffffff40;
+}

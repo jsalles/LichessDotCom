@@ -1,0 +1,52 @@
+/* A broadcast's side: one card with the round's name and its games (broadcast/games.css), and
+ * the chat under them. Lichess sizes the games and the chat inline (its resize handles): those
+ * heights are kept. */
+
+main.analyse.has-relay-tour > .relay-tour__side {
+  grid-area: side;
+  display: flex !important;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 16px;
+  background: var(--ln-ext-bg-panel);
+}
+
+/* ---- Handles and chat --- */
+
+main.analyse.has-relay-tour .relay-tour__side .vertical-resize {
+  flex: none;
+  height: 14px !important;
+  border-top: 1px solid var(--ln-ext-border);
+}
+
+main.analyse.has-relay-tour .relay-tour__side .vertical-resize hr {
+  width: 32px !important;
+  height: 4px !important;
+  margin: 4px auto 0 !important;
+  border: none !important;
+  border-radius: 2px;
+  background: var(--ln-ext-lift-15) !important;
+}
+
+/* The handle under the chat sized it against nothing: the side ends with the chat, which
+ * takes what the games leave, whatever height Lichess saved for it. */
+main.analyse.has-relay-tour .relay-tour__side .mchat + .vertical-resize {
+  display: none;
+}
+
+main.analyse.has-relay-tour .relay-tour__side .mchat {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+main.analyse.has-relay-tour .relay-tour__side .mchat__content {
+  background: transparent !important;
+}

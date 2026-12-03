@@ -1,0 +1,79 @@
+/* ---- Below 1020px --- */
+
+/* Phones and tablets held upright: one column, the board and the panel (racer/side-narrow.css)
+   on the first screen, the highscores and the about link under them. */
+@media (max-width: 1019.98px) {
+  html[data-ln-ext-has~='storm-play'] #main-wrap > main {
+    --ln-ext-board: min(
+      100vw - 16px,
+      max(280px, 100dvh - var(---site-header-height, 60px) - 236px)
+    );
+
+    display: grid;
+    grid-template-columns: var(--ln-ext-board);
+    grid-template-areas: 'board' 'side' 'scores' 'high' 'about';
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 0 32px;
+  }
+
+  main > .storm--play {
+    display: contents !important;
+  }
+
+  main > .storm--play .puz-board {
+    grid-area: board;
+  }
+
+  /* The board takes the column's width here, whatever its handle says. */
+  main > .storm--play cg-resize {
+    display: none;
+  }
+
+  /* The panel's smaller tile (racer/side-narrow.css): storm/run.css comes after it. */
+  main > .storm--play .puz-side__top::before {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 12px;
+    background-size: 34px, auto !important;
+  }
+
+  html[data-ln-ext-has~='storm-play'] main > .storm-play-scores {
+    grid-area: scores;
+    margin: 0 !important;
+  }
+
+  html[data-ln-ext-has~='storm-play'] main > .storm-dashboard__high__periods {
+    grid-area: high;
+    margin: 0 !important;
+  }
+
+  html[data-ln-ext-has~='storm-play'] main > .storm__about__link {
+    grid-area: about;
+    margin: 0 !important;
+  }
+}
+
+/* ---- On its side --- */
+
+/* A tablet or a phone on its side: the panel beside a board as tall as the screen. */
+@media (max-width: 1019.98px) and (orientation: landscape) {
+  html[data-ln-ext-has~='storm-play'] #main-wrap > main {
+    --ln-ext-board: max(
+      240px,
+      min(100dvh - var(---site-header-height, 60px) - 16px, 100vw - 16px - 12px - 280px)
+    );
+
+    grid-template-columns: var(--ln-ext-board) minmax(280px, 400px);
+    grid-template-rows: 1fr repeat(3, auto);
+    grid-template-areas:
+      'board side'
+      'board scores'
+      'board high'
+      'board about';
+  }
+
+  html[data-ln-ext-has~='storm-play'] main > .storm__about__link {
+    justify-self: start;
+  }
+}

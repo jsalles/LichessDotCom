@@ -1,0 +1,78 @@
+/* ---- A setting's menu --- */
+
+/* The settings' card with a menu rather than a switch (content/settings/select-row.ts): a grey
+ * button; its chevron and list are every select's (dropdowns/native-select.css). */
+.ln-ext-setting__select {
+  flex: none;
+  min-width: 150px;
+  height: 36px;
+  padding: 0 12px !important;
+  border: none !important;
+  border-radius: 9px !important;
+  background-color: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text-strong) !important;
+  font: 600 13.5px var(--ln-ext-font);
+  cursor: pointer;
+}
+
+.ln-ext-setting__select:hover {
+  background-color: var(--ln-ext-btn-grey-hover) !important;
+}
+
+.ln-ext-setting__select:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 2px;
+}
+
+/* An option's icon: a rating's glyph in its color (content/settings/rating-row.ts), or a
+ * Hugeicon. Chrome's customizable select shows it, in the list and in the button. */
+.ln-ext-setting__option-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.ln-ext-setting__option-icon::before {
+  content: var(--ln-ext-perf-glyph, none);
+  color: var(--ln-ext-speed-color);
+  font-family: lichess;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ln-ext-setting__option-icon .ln-ext-hi {
+  width: 17px;
+  height: 17px;
+}
+
+.ln-ext-setting__option-icon[data-ln-ext-pick='mostPlayed'] {
+  color: var(--ln-ext-yellow);
+}
+
+.ln-ext-setting__option-icon[data-ln-ext-pick='hidden'] {
+  color: var(--ln-ext-text-dim);
+}
+
+[data-ln-ext-setting='classStyle'] .ln-ext-setting__option-icon {
+  color: var(--ln-ext-green);
+}
+
+.ln-ext-setting__select selectedcontent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* On a phone the menu takes a row of its own, under the text. */
+@media (max-width: 640px) {
+  .ln-ext-setting {
+    flex-wrap: wrap;
+  }
+
+  .ln-ext-setting__select {
+    flex: 1 0 100%;
+  }
+}

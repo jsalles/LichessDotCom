@@ -1,0 +1,41 @@
+/* ---- Streamers --- */
+
+/* Streamers' side menu: an icon tile per link (tiles in headings-menus.css). The streamer
+ * kit's link goes to the about page. */
+.subnav[data-ln-ext-nav~='streamers'] a[href$='/streamer'],
+main.page-menu[data-ln-ext-menu~='streamers'][data-ln-ext-nav-active$='/streamer'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/live-streaming-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
+}
+
+.subnav[data-ln-ext-nav~='streamers'] a[href$='/streamer/edit'],
+main.page-menu[data-ln-ext-menu~='streamers'][data-ln-ext-nav-active$='/streamer/edit'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-edit-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
+}
+
+.subnav[data-ln-ext-nav~='streamers'] a[href*='/blog/'],
+main.page-menu[data-ln-ext-menu~='streamers'][data-ln-ext-nav-active*='/blog/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-group.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='streamers'] a[href$='/about'],
+main.page-menu[data-ln-ext-menu~='streamers'][data-ln-ext-nav-active$='/about'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/package.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+/* A streamer's page: its side (the stream's chat and the menu) stays put while the page
+ * scrolls, scrolling on its own when taller than the window. Lichess stretched it down the
+ * page's whole height. Desktop only: below 1020px Lichess's top bar holds the top edge. */
+@media (min-width: 1020px) {
+  main.streamer-show > .page-menu__menu {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(var(--ln-ext-main-h, 100dvh) - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}

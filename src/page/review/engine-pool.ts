@@ -1,35 +1,18 @@
-import { clamp } from '#shared/math.ts';
+import { engineCount as countEngines } from '#shared/review-engine/device.ts';
 import type { Analysis } from '#page/lichess/analysis.ts';
 import { EnginePool } from './engine/pool.ts';
+import { reviewEngine } from './engine/review-engine.ts';
 import { Stockfish } from './engine/stockfish.ts';
 import { isComplete } from './game/records.ts';
 import type { Session } from './session.ts';
 
-/** More engines barely help: the game's analysis is then held up by the cloud and the page. */
-const MAX_ENGINES = 3;
-/** Gigabytes of memory per engine, so a small machine keeps room for the rest of the browser. */
-const GIGABYTES_PER_ENGINE = 2;
-/** Without the device's memory (Firefox doesn't tell), no more than this. */
-const UNKNOWN_MEMORY_ENGINES = 2;
+/** The engines the settings make: one per core, each with its threads. */
+export const engineCount = (): number => countEngines(reviewEngine());
 
-/** The device's memory in gigabytes, rounded down by the browser (at most 8), if it tells. */
-function deviceMemory(): number | null {
-  const memory: unknown = Reflect.get(navigator, 'deviceMemory');
-  return typeof memory === 'number' && memory > 0 ? memory : null;
-}
-
-/** One engine per core but one, left to the page, as far as the memory allows. */
-export function engineCount(): number {
-  const memory = deviceMemory();
-  const byMemory =
-    memory === null ? UNKNOWN_MEMORY_ENGINES : Math.floor(memory / GIGABYTES_PER_ENGINE);
-  const byCores = (navigator.hardwareConcurrency || 2) - 1;
-  return clamp(Math.min(byCores, byMemory), 1, MAX_ENGINES);
-}
-
-/** Lichess's Stockfish, booted for a game. */
+/** Lichess's Stockfish, booted for a game: the network, threads and table the settings pick. */
 export async function bootEngine(chess960: boolean): Promise<Stockfish> {
-  const engine = new Stockfish({ chess960 });
+  const { engine: kind, threads, hash } = reviewEngine();
+  const engine = new Stockfish({ chess960, engine: kind, threads, hash });
   await engine.boot();
   return engine;
 }
@@ -42,7 +25,7 @@ async function bootMore(pool: EnginePool, chess960: boolean, count: number): Pro
       pool.add(await bootEngine(chess960));
     } catch (error) {
       // The browser short of memory, say: the engines already up carry on.
-      console.warn('[LichessDotCom] an extra engine failed to boot', error);
+      console.warn('[LichessNeo] an extra engine failed to boot', error);
       return;
     }
   }
@@ -71,13 +54,22 @@ export async function startEngines({
 }
 
 /**
- * The page's engines, booted once: the game's analysis and the moves played
- * off it share them. A pool that failed stays failed.
+ * The page's engines: the game's analysis and the moves played off it share
+ * them. A pool that failed to boot stays failed; one that lost every engine
+ * (each gone quiet, on a busy machine) is booted again, or every search to
+ * come would fail until the page is reloaded.
  */
-export function engineFor(session: Session, analysis: Analysis): Promise<EnginePool> {
+export async function engineFor(session: Session, analysis: Analysis): Promise<EnginePool> {
   // Once the game is analysed (or read from the cache), only the moves played
   // and Explain need an engine.
-  const count = isComplete(session.work) ? 1 : engineCount();
-  session.engine ??= startEngines({ chess960: analysis.chess960, count });
+  const start = (): Promise<EnginePool> =>
+    startEngines({
+      chess960: analysis.chess960,
+      count: isComplete(session.work) ? 1 : engineCount(),
+    });
+  const current = (session.engine ??= start());
+  const pool = await current;
+  // Two searches may find it empty at once: the first boots the new one.
+  if (pool.size === 0 && session.engine === current) session.engine = start();
   return session.engine;
 }

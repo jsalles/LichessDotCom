@@ -20,10 +20,10 @@
   margin: 0 !important;
   padding: 6px 16px 6px 12px;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 2px 6px #0000004d;
-  color: #262421 !important;
-  font-family: var(--cdc-font) !important;
+  background: var(--ln-ext-white);
+  box-shadow: 0 2px 6px var(--ln-ext-shade-30);
+  color: var(--ln-ext-ink) !important;
+  font-family: var(--ln-ext-font) !important;
   font-size: 34px !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -34,7 +34,8 @@
   content: '';
   width: 24px;
   height: 24px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/stopwatch.svg') center /
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/stop-watch.svg') center /
     contain no-repeat;
 }
 
@@ -89,8 +90,8 @@
 :is(.racer, .storm) .puz-combo__counter__value {
   width: auto !important;
   margin: 0 !important;
-  color: #fff;
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-strong);
+  font-family: var(--ln-ext-font) !important;
   font-size: 34px !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -98,15 +99,15 @@
 }
 
 :is(.racer, .storm) .puz-combo__counter__combo {
-  color: var(--cdc-text-dim) !important;
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-family: var(--ln-ext-font) !important;
   font-size: 11px !important;
   font-weight: 800 !important;
   letter-spacing: 0.08em !important;
 }
 
 :is(.racer, .storm).puz-mod-move .puz-combo__counter__value {
-  color: var(--cdc-green-hover);
+  color: var(--ln-ext-good-hover);
 }
 
 :is(.racer, .storm) .puz-combo__bars {
@@ -119,22 +120,22 @@
   flex: 0 0 16px !important;
   border: none !important;
   border-radius: 999px !important;
-  background: #1a1917 !important;
-  box-shadow: inset 0 1px 3px #00000080;
+  background: var(--ln-ext-neutral-1) !important;
+  box-shadow: inset 0 1px 3px var(--ln-ext-shade-50);
   overflow: hidden;
 }
 
 :is(.racer, .storm) .puz-combo__bar__in {
   border-radius: 999px !important;
-  background: var(--cdc-btn-green) !important;
+  background: var(--ln-ext-btn-primary) !important;
   box-shadow:
     inset 0 1px 0 #ffffff4d,
-    0 0 12px #81b64c99 !important;
+    0 0 12px color-mix(in srgb, var(--ln-ext-accent) 60%, transparent) !important;
 }
 
 :is(.racer, .storm) .puz-combo__bar__in-full {
   border-radius: 999px !important;
-  background: var(--cdc-green-hover) !important;
+  background: var(--ln-ext-good-hover) !important;
 }
 
 /* The bonus levels: pills instead of skewed tabs. */
@@ -149,9 +150,9 @@
   margin: 0 !important;
   border: none !important;
   border-radius: 999px !important;
-  background: var(--cdc-bg-raised) !important;
+  background: var(--ln-ext-bg-raised) !important;
   box-shadow: none !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 12px !important;
   font-weight: 800 !important;
   line-height: 24px !important;
@@ -163,9 +164,9 @@
 }
 
 :is(.racer, .storm) .puz-combo__level.active {
-  background: var(--cdc-btn-green) !important;
-  box-shadow: var(--cdc-btn-green-shadow) !important;
-  color: #fff !important;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
+  color: var(--ln-ext-white) !important;
 }
 
 /* ---- After the race --- */
@@ -181,7 +182,7 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-size: 22px;
   font-weight: 800;
 }
@@ -193,11 +194,17 @@
   width: 24px;
   height: 24px;
   border-radius: 5px;
-  background: conic-gradient(#fff 25%, #1b1a18 0 50%, #fff 0 75%, #1b1a18 0) 0 0 / 12px 12px;
-  box-shadow: 0 0 0 1px #ffffff40;
+  background: conic-gradient(
+      var(--ln-ext-white) 25%,
+      var(--ln-ext-ink) 0 50%,
+      var(--ln-ext-white) 0 75%,
+      var(--ln-ext-ink) 0
+    )
+    0 0 / 12px 12px;
+  box-shadow: 0 0 0 1px var(--ln-ext-lift-25);
 }
 
-/* "Your rank: 1/2", on a gold pill with a trophy. */
+/* "Your rank: 1/2", on a gold pill with a trophy, dark on the gold (white can't be read there). */
 .racer .race__post__rank {
   display: inline-flex;
   align-items: center;
@@ -205,21 +212,26 @@
   gap: 8px;
   padding: 6px 14px 6px 8px;
   border-radius: 999px;
-  background: linear-gradient(#f5c451, #d9951f);
+  background: linear-gradient(var(--ln-ext-orange-dark), var(--ln-ext-orange-darker));
   box-shadow:
     inset 0 1px 0 #ffffff66,
-    0 1px 4px #0000005c;
-  color: #fff;
+    0 1px 4px var(--ln-ext-shade-35);
+  color: var(--ln-ext-ink);
   font-size: 15px;
   font-weight: 800;
-  text-shadow: 0 1px 1px #0000004d;
+}
+
+/* The light scheme's darker orange shades are too deep for dark text. */
+html.light .racer .race__post__rank {
+  background: linear-gradient(var(--ln-ext-orange), var(--ln-ext-orange-dark));
 }
 
 .racer .race__post__rank::before {
   content: '';
   width: 22px;
   height: 22px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/trophy.svg') center / contain
+  background: currentColor;
+  mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/champion.svg') center / contain
     no-repeat;
 }
 
@@ -246,10 +258,10 @@
 .racer .racer__countdown {
   gap: 24px;
   padding: 24px 32px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 18px !important;
-  background: #262522eb !important;
-  box-shadow: 0 16px 40px #000000b3 !important;
+  background: color-mix(in srgb, var(--ln-ext-bg-panel-dark) 92%, transparent) !important;
+  box-shadow: var(--ln-ext-float-shadow, 0 16px 40px var(--ln-ext-shade-70)) !important;
   backdrop-filter: blur(6px);
 }
 
@@ -260,8 +272,8 @@
   margin: 0 !important;
   padding: 10px;
   border-radius: 999px !important;
-  background: #151412 !important;
-  box-shadow: inset 0 2px 6px #000;
+  background: var(--ln-ext-neutral-1) !important;
+  box-shadow: inset 0 2px 6px var(--ln-ext-shade-90);
 }
 
 .racer .racer__countdown__lights light {
@@ -269,15 +281,15 @@
 }
 
 .racer .racer__countdown__lights light.green {
-  background: var(--cdc-green-hover) !important;
+  background: var(--ln-ext-good-hover) !important;
 }
 
 .racer .racer__countdown__seconds {
   min-width: 1.2ch;
   justify-content: center;
   margin: 0 !important;
-  color: #fff !important;
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-strong) !important;
+  font-family: var(--ln-ext-font) !important;
   font-size: 110px !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;

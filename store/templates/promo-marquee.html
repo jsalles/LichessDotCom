@@ -1,105 +1,122 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="size" content="1400x560">
+<meta name="languages" content="en,fr">
+<script>document.documentElement.lang = location.hash.slice(1) || 'en';</script>
 <link rel="stylesheet" href="store.css">
 <style>
   body {
     --w: 1400px;
     --h: 560px;
-    --glow-x: 0%;
-    --glow-y: 0%;
-    --grid-x: 20%;
+    --glow-x: 75%;
+    --glow-y: 30%;
+    --grid-x: 15%;
     --grid-y: 0%;
   }
 
   header {
-    position: absolute;
-    top: 86px;
-    left: 72px;
-    width: 560px;
-    display: grid;
-    justify-items: start;
-    gap: 18px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  .brand img {
-    width: 64px;
-    height: 64px;
-    margin: -8px 0 -8px -8px;
+    top: 96px;
+    left: 76px;
+    width: 540px;
   }
 
   h1 {
-    font-size: 64px;
+    font-size: 68px;
+    line-height: 1.02;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 8px;
+  .sub {
+    max-width: 470px;
   }
 
-  .tags .chip {
-    font-size: 15px;
-    padding: 6px 14px 6px 6px;
-    box-shadow: 0 0 0 1px #ffffff1f;
+  .chip.coaches {
+    top: 440px;
+    left: 76px;
   }
 
-  .tags .badge,
-  .tags .tile {
-    --size: 26px;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 13px;
+  .stage {
+    top: 40px;
+    left: 640px;
+    width: 800px;
+    height: 430px;
+    perspective: 1100px;
   }
 
-  .tags .badge {
-    border-radius: 50%;
-  }
-
-  .tags svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .window {
-    top: 70px;
-    left: 700px;
+  .stage > .window {
     width: 820px;
-    transform: rotate(-4deg);
+    transform: rotateY(-24deg) rotateX(4deg);
   }
 
-  .coach {
-    top: 380px;
-    left: 610px;
-    transform: rotate(-2deg);
+  .window > div img {
+    left: -110px;
+    top: -10px;
+    width: 1000px;
+  }
+
+  .say {
+    top: 64px;
+    right: 70px;
+    padding: 20px 28px;
+    border-radius: 20px;
+    transform: rotate(3deg);
+  }
+
+  .say .move {
+    gap: 12px;
+    font-size: 30px;
+  }
+
+  .say .move b {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 25px;
+  }
+
+  /* The coaches line up along the window's bottom edge, as on a stage. */
+  .squad {
+    left: 560px;
+    bottom: -14px;
+    width: 900px;
+    height: 240px;
+  }
+
+  .squad img {
+    position: absolute;
+    filter: drop-shadow(0 16px 22px #00000099);
   }
 </style>
 
 <header>
-  <span class="brand"><img src="../../public/icons/icon128.png">LichessDotCom</span>
-  <h1>Lichess, made <em>modern</em></h1>
-  <p class="sub">A roomy layout, playful pages, your own board, pieces and sounds, and a Game Review, on free, open-source Lichess.</p>
-  <div class="tags">
-    <span class="chip"><span class="badge" style="--c: #1cb3c8">!!</span>Game Review</span>
-    <span class="chip"><span class="tile" style="--c: #81b64c"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></span>37 boards, 40 piece sets</span>
-    <span class="chip"><span class="tile" style="--c: #f7a531"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></span>Your own sounds</span>
-  </div>
+  <p class="brand"><img src="../../public/icons/icon128.png">Lichess Neo</p>
+  <h1 lang="en">Lichess, <em>made modern</em></h1>
+  <h1 lang="fr">Lichess, <em>version moderne</em></h1>
+  <p class="sub" lang="en">A roomy layout, playful pages, and a coach who goes over every game with you.</p>
+  <p class="sub" lang="fr">Une mise en page aérée, des pages ludiques, et un coach qui revoit chaque partie avec vous.</p>
 </header>
+<p class="chip coaches"><span class="tile pink i-happy"></span><span lang="en">Pick your coach</span><span lang="fr">Choisissez votre coach</span></p>
 
-<div class="window">
-  <div class="bar"><i></i><i></i><i></i><span><b>lichess.org</b>/hHL3BlgR</span></div>
-  <div class="crop" style="--s: 0.6482; --x: 175; --y: 0; --cw: 1265; --ch: 900"><img src="shots/review.webp"></div>
+<div class="stage">
+  <div class="window">
+    <p><span>lichess.org<b>/game/zR8HRccT/black</b></span></p>
+    <div>
+      <img lang="en" src="shots/review-brilliant-en.webp">
+      <img lang="fr" src="shots/review-brilliant-fr.webp">
+    </div>
+  </div>
+</div>
+<div class="say">
+  <p class="move"><b>!!</b><span lang="en">Qxe3, brilliant!</span><span lang="fr">Dxe3, brillant !</span></p>
 </div>
 
-<div class="crop float coach" style="--s: 1.05; --x: 1000; --y: 58; --cw: 430; --ch: 124"><img src="shots/review.webp"></div>
+<div class="squad">
+  <img src="coaches/coach-4-delight.webp" style="left: 0; bottom: 8px; height: 150px">
+  <img src="coaches/coach-14-happy.webp" style="left: 110px; bottom: 14px; height: 176px">
+  <img src="coaches/coach-2-delight.webp" style="left: 216px; bottom: 6px; height: 200px">
+  <img src="coaches/robot-2-delight.webp" style="left: 430px; bottom: 0; height: 196px">
+  <img src="coaches/coach-24-delight.webp" style="left: 560px; bottom: 10px; height: 170px">
+  <img src="coaches/coach-26-delight.webp" style="left: 680px; bottom: 24px; height: 160px">
+  <img src="coaches/coach-5-happy.webp" style="left: 780px; bottom: 4px; height: 150px">
+  <img src="coaches/icon-pion-full.webp" style="left: 350px; bottom: -6px; height: 156px">
+</div>

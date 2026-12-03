@@ -2,6 +2,12 @@
 @import './hero.css';
 @import './counters-and-actions.css';
 @import './rating-cards.css';
+@import './rating-strip.css';
+@import './perf-stat/index.css';
 @import './chart-and-about.css';
+@import './links-and-teams.css';
+@import './medals.css';
+@import './medal-coins.css';
+@import './recent-games.css';
 @import './tabs-and-activity.css';
 @import './games.css';

@@ -11,6 +11,7 @@ const { privateKey } = generateKeyPairSync('rsa', {
 
 const ITEM = `${API}/v2/publishers/publisher/items/${ITEM_ID}`;
 const STATUS = `${ITEM}:fetchStatus`;
+const CANCEL = `${ITEM}:cancelSubmission`;
 const UPLOAD = `${API}/upload/v2/publishers/publisher/items/${ITEM_ID}:upload`;
 const PUBLISH = `${ITEM}:publish`;
 const ZIP = new Uint8Array([80, 75, 5, 6]);
@@ -61,6 +62,15 @@ const nothingInReview = {
   body: { publishedItemRevisionStatus: { distributionChannels: [{ crxVersion: '0.1.290' }] } },
 };
 
+const inReview = {
+  body: {
+    submittedItemRevisionStatus: {
+      state: 'PENDING_REVIEW',
+      distributionChannels: [{ crxVersion: '0.1.294' }],
+    },
+  },
+};
+
 describe('publishToChromeWebStore', () => {
   it('uploads the zip, then submits it for review', async () => {
     const requests = fakeStore({
@@ -78,7 +88,8 @@ describe('publishToChromeWebStore', () => {
     const { lines, done } = publish();
     await done;
     expect(lines).toEqual([
-      'On the store: 0.1.290. Sending 0.1.295.',
+      'On the store: 0.1.290.',
+      'Sending 0.1.295.',
       '::warning::SLOW: Review may take longer.',
       '0.1.295 submitted: PENDING_REVIEW.',
     ]);
@@ -92,24 +103,39 @@ describe('publishToChromeWebStore', () => {
     expect(submit?.init.body).toBe('{"publishType":"DEFAULT_PUBLISH"}');
   });
 
-  it('stops while another version is in review, before uploading', async () => {
+  it('takes the place of a version in review', async () => {
     const requests = fakeStore({
-      [STATUS]: [
-        {
-          body: {
-            submittedItemRevisionStatus: {
-              state: 'PENDING_REVIEW',
-              distributionChannels: [{ crxVersion: '0.1.294' }],
-            },
-          },
-        },
-      ],
+      [STATUS]: [inReview],
+      [CANCEL]: [{ body: {} }],
+      [UPLOAD]: [{ body: { uploadState: 'SUCCEEDED', crxVersion: '0.1.295' } }],
+      [PUBLISH]: [{ body: { state: 'PENDING_REVIEW' } }],
     });
     const { lines, done } = publish();
-    await expect(done).rejects.toThrow(
-      '0.1.294 is still in review: wait for it, or cancel it in the dashboard, then run this again',
+    await done;
+    expect(lines).toEqual([
+      'On the store: nothing yet.',
+      'Cancelled the review of 0.1.294: 0.1.295 takes its place.',
+      'Sending 0.1.295.',
+      '0.1.295 submitted: PENDING_REVIEW.',
+    ]);
+    expect(requests.map(request => request.url)).toEqual([
+      TOKEN_URL,
+      STATUS,
+      CANCEL,
+      UPLOAD,
+      PUBLISH,
+    ]);
+    expect(requests.find(request => request.url === CANCEL)?.init.method).toBe('POST');
+  });
+
+  it('stops if the review in progress cannot be cancelled', async () => {
+    const requests = fakeStore({
+      [STATUS]: [inReview],
+      [CANCEL]: [{ status: 429, body: { error: { message: 'too many cancellations' } } }],
+    });
+    await expect(publish().done).rejects.toThrow(
+      `POST ${CANCEL}: 429 {"error":{"message":"too many cancellations"}}`,
     );
-    expect(lines).toEqual(['On the store: nothing yet. Sending 0.1.295.']);
     expect(requests.map(request => request.url)).not.toContain(UPLOAD);
   });
 

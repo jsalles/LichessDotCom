@@ -1,186 +1,259 @@
 /* ---- Move list --- */
 
-@media (min-width: 1020px) {
-  /* Stripes per move number (data-cdc-even, from the review): the comment cards in
-     between vary in height. */
-  html.cdc-review-moves main.analyse .tview2-column > [data-cdc-even] {
-    background: #2a2926 !important;
-  }
+/* Stripes per move number (data-ln-ext-even, from the review): the comment cards in
+   between vary in height. */
+html.ln-ext-review-moves main.analyse .tview2-column > [data-ln-ext-even] {
+  background: var(--ln-ext-neutral-3) !important;
+}
 
-  /* Hide Lichess's comments and computer lines, and the "..." fillers around them, but keep
-     the one of a game starting with Black and those around our variations (.cdc-var). */
-  html.cdc-review-moves
-    main.analyse
-    .tview2-column
-    > :is(
-      interrupt:not(:has(line.cdc-var)),
-      move.empty:not(
-          :nth-child(2),
-          :has(+ interrupt line.cdc-var),
-          interrupt:has(line.cdc-var) + index + move.empty
-        ),
-      interrupt:not(:has(line.cdc-var)) + index:has(+ move.empty)
-    ),
-  html.cdc-review-moves main.analyse .tview2 interrupt :is(comment, line:not(.cdc-var)) {
-    display: none !important;
-  }
+/* Hide Lichess's comments and computer lines, and the "..." fillers around them, but keep
+   the one of a game starting with Black and those around our variations (.ln-ext-var). */
+html.ln-ext-review-moves
+  main.analyse
+  .tview2-column
+  > :is(
+    interrupt:not(:has(line.ln-ext-var)),
+    move.empty:not(
+        :nth-child(2),
+        :has(+ interrupt line.ln-ext-var),
+        interrupt:has(line.ln-ext-var) + index + move.empty
+      ),
+    interrupt:not(:has(line.ln-ext-var)) + index:has(+ move.empty)
+  ),
+html.ln-ext-review-moves
+  main.analyse
+  .tview2
+  interrupt
+  :is(comment, line:not(.ln-ext-var, .ln-ext-var-host)) {
+  display: none !important;
+}
 
-  /* With its comment hidden, a card keeps the neutral color, not the move's. */
-  html.cdc-review-moves main.analyse .tview2-column > interrupt {
-    --cdc-note: #5d5b58 !important;
-  }
+/* A computer line that a variation of the user's branches off shows as the way to it, its
+   own moves dimmed: an empty card otherwise. */
+html.ln-ext-review-moves main.analyse .tview2 line.ln-ext-var-host > move {
+  color: var(--ln-ext-text-dim) !important;
+}
 
-  html.cdc-review-moves main.analyse .tview2-column > index {
-    flex: 0 0 40px !important;
-    justify-content: flex-start !important;
-    height: 30px;
-    padding-left: 10px;
-    box-sizing: border-box;
-    background: transparent !important;
-    color: var(--cdc-text-dim) !important;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 30px !important;
-  }
+/* With its comment hidden, a card keeps the neutral color, not the move's. */
+html.ln-ext-review-moves main.analyse .tview2-column > interrupt {
+  --ln-ext-note: var(--ln-ext-neutral-9) !important;
+}
 
-  html.cdc-review-moves main.analyse .tview2-column > index::after {
-    content: '.';
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > index {
+  flex: 0 0 40px !important;
+  justify-content: flex-start !important;
+  height: 30px;
+  padding-left: 10px;
+  box-sizing: border-box;
+  background: transparent !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 30px !important;
+}
 
-  html.cdc-review-moves main.analyse .tview2-column > move {
-    position: relative;
-    flex: 0 0 26% !important;
-    align-items: center;
-    height: 30px;
-    padding: 0 0 0 26px !important;
-    box-sizing: border-box;
-    background: transparent !important;
-    color: var(--cdc-text) !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    line-height: 30px !important;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > index::after {
+  content: '.';
+}
 
-  html.cdc-review-moves main.analyse .tview2-column > move san {
-    padding: 0 4px;
-    border-radius: 3px;
-    line-height: 22px;
-  }
+/* The game's phases (view/move-list-phases.ts): the row a phase starts on drops below a heading
+   with its name. The column holds the heading, laid where the row's number would be. */
+html.ln-ext-review-moves main.analyse .tview2-column {
+  position: relative;
+}
 
-  html.cdc-review-moves main.analyse .tview2-column > move:hover san {
-    background: #ffffff14;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > index[data-ln-ext-phase],
+html.ln-ext-review-moves main.analyse .tview2-column > index[data-ln-ext-phase] + move,
+html.ln-ext-review-moves main.analyse .tview2-column > index[data-ln-ext-phase] + move + move {
+  margin-top: 30px;
+}
 
-  html.cdc-review-moves main.analyse .tview2-column > move.active san {
-    background: #ffffff26;
-    box-shadow: inset 0 -2px 0 #ffffff33;
-    color: #fff;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > index[data-ln-ext-phase]::before {
+  content: attr(data-ln-ext-phase);
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  margin-top: -30px;
+  height: 30px;
+  padding-top: 8px;
+  box-sizing: border-box;
+  border-bottom: 1px dashed var(--ln-ext-lift-15);
+  color: var(--ln-ext-text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
 
-  /* No Lichess glyphs or per-move engine evals: the badges replace them. */
-  html.cdc-review-moves main.analyse .tview2 > move :is(glyph, eval) {
-    display: none !important;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > move {
+  position: relative;
+  flex: 0 0 26% !important;
+  align-items: center;
+  height: 30px;
+  padding: 0 0 0 26px !important;
+  box-sizing: border-box;
+  background: transparent !important;
+  color: var(--ln-ext-text) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 30px !important;
+}
 
-  html.cdc-review-moves main.analyse .tview2 > move[data-cdc-badge]::before {
-    content: '';
-    position: absolute;
-    left: 6px;
-    top: 6px;
-    width: 18px;
-    height: 18px;
-    background: var(--cdc-class-icon) center / contain no-repeat;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > move san {
+  padding: 0 4px;
+  border-radius: 3px;
+  line-height: 22px;
+}
 
-  /* A badged move takes its color (the last book move too). */
-  html.cdc-review-moves main.analyse .tview2 > move[data-cdc-badge] {
-    color: var(--cdc-class-color) !important;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > move:hover san {
+  background: var(--ln-ext-lift-8);
+}
 
-  /* The free board keeps Lichess's list, variations included: the badge goes inline
-     before the move, as in the review's variations. */
-  html.cdc-review-live main.analyse .tview2 move[data-cdc-badge] san::before,
-  html.cdc-review-moves main.analyse .tview2 interrupt move[data-cdc-badge] san::before {
-    content: '';
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    margin-right: 4px;
-    vertical-align: -3px;
-    background: var(--cdc-class-icon) center / contain no-repeat;
-  }
+html.ln-ext-review-moves main.analyse .tview2-column > move.active san {
+  background: var(--ln-ext-lift-15);
+  color: var(--ln-ext-text-strong);
+}
 
-  html.cdc-review-live main.analyse .tview2 move[data-cdc-badge],
-  html.cdc-review-moves main.analyse .tview2 interrupt move[data-cdc-badge] {
-    color: var(--cdc-class-color) !important;
-  }
+/* A piece's figurine (Lichess's chess font) sat flush against its square: a hair of room,
+   on the moves that lead with a piece (data-ln-ext-piece, view/move-list.ts), not a pawn's file. */
+html:is(.ln-ext-review-moves, .ln-ext-review-live)
+  main.analyse
+  .tview2
+  move[data-ln-ext-piece]
+  san {
+  display: inline-block;
+}
 
-  /* ---- Opening --- */
+html:is(.ln-ext-review-moves, .ln-ext-review-live)
+  main.analyse
+  .tview2
+  move[data-ln-ext-piece]
+  san::first-letter {
+  margin-right: 2px;
+}
 
-  /* The review appends the opening's name to Lichess's panel (a flex column); order puts
-     it between the engine and the moves. Signed out, there's none. */
-  #cdc-opening {
-    display: none;
-  }
+/* No Lichess glyphs or per-move engine evals: the badges replace them. */
+html.ln-ext-review-moves main.analyse .tview2 > move :is(glyph, eval) {
+  display: none !important;
+}
 
-  html.cdc-review-live.cdc-opening-on
-    main.analyse
-    .analyse__tools
-    > :not(.ceval, .pv_box, #cdc-opening) {
-    order: 2;
-  }
+html.ln-ext-review-moves main.analyse .tview2 > move[data-ln-ext-badge]::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  background: var(--ln-ext-class-icon) center / contain no-repeat;
+}
 
-  html.cdc-review-live.cdc-opening-on main.analyse #cdc-opening {
-    order: 1;
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-    height: 36px;
-    padding: 0 12px;
-    border-bottom: 1px solid var(--cdc-border);
-    background: var(--cdc-bg-panel);
-    color: var(--cdc-text);
-    font-family: var(--cdc-font);
-    font-size: 13px;
-    line-height: 1;
-  }
+/* A badged move takes its color (the last book move too). */
+html.ln-ext-review-moves main.analyse .tview2 > move[data-ln-ext-badge] {
+  color: var(--ln-ext-class-color) !important;
+}
 
-  #cdc-opening .cdc-opening__icon {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    background: var(--cdc-class-icon) center / contain no-repeat;
-  }
+/* The free board keeps Lichess's list, variations included: the badge goes inline
+   before the move, as in the review's variations. */
+html.ln-ext-review-live main.analyse .tview2 move[data-ln-ext-badge] san::before,
+html.ln-ext-review-moves main.analyse .tview2 interrupt move[data-ln-ext-badge] san::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: -3px;
+  background: var(--ln-ext-class-icon) center / contain no-repeat;
+}
 
-  /* The ECO code as a small book-colored pill. */
-  #cdc-opening .cdc-opening__eco {
-    flex: none;
-    padding: 3px 6px;
-    border-radius: 4px;
-    background: rgba(176, 138, 99, 0.16);
-    color: #b08a63;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-  }
+html.ln-ext-review-live main.analyse .tview2 move[data-ln-ext-badge],
+html.ln-ext-review-moves main.analyse .tview2 interrupt move[data-ln-ext-badge] {
+  color: var(--ln-ext-class-color) !important;
+}
 
-  #cdc-opening .cdc-opening__name {
-    min-width: 0;
-    overflow: hidden;
-    color: var(--cdc-text-dim);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+/* ---- Opening --- */
 
-  #cdc-opening .cdc-opening__name b {
-    color: var(--cdc-text-strong);
-    font-weight: 700;
-  }
+/* The review appends the opening's name to Lichess's panel (a flex column); order puts
+   it between the engine and the moves. Signed out, the free board has none. */
+#ln-ext-opening {
+  display: none;
+}
 
-  /* Narrow white column, black gets the rest. */
-  html.cdc-review-moves main.analyse .tview2-column > move + move {
-    flex: 0 0 calc(74% - 40px) !important;
-  }
+html:is(.ln-ext-review-live, .ln-ext-review-moves).ln-ext-opening-on
+  main.analyse
+  .analyse__tools
+  > :not(.ceval, .pv_box, #ln-ext-opening) {
+  order: 2;
+}
+
+html:is(.ln-ext-review-live, .ln-ext-review-moves).ln-ext-opening-on main.analyse #ln-ext-opening {
+  order: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ln-ext-border);
+  background: var(--ln-ext-bg-panel);
+  color: var(--ln-ext-text);
+  font-family: var(--ln-ext-font);
+  font-size: 13px;
+  line-height: 1;
+}
+
+#ln-ext-opening .ln-ext-opening__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--ln-ext-class-icon) center / contain no-repeat;
+}
+
+/* The ECO code as a small book-colored pill. */
+#ln-ext-opening .ln-ext-opening__eco {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(186, 153, 120, 0.16);
+  color: #ba9978;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+#ln-ext-opening .ln-ext-opening__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ln-ext-text-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#ln-ext-opening .ln-ext-opening__name b {
+  color: var(--ln-ext-text-strong);
+  font-weight: 700;
+}
+
+/* Two even columns, each with room for its moves' cost bars. */
+html.ln-ext-review-moves main.analyse .tview2-column > move {
+  flex-basis: calc(50% - 20px) !important;
+}
+
+/* What a move gave away (data-ln-ext-cost, --ln-ext-cost from 0 to 1, view/move-list.ts), as a
+   bar in its class's color at the end of its cell. */
+html.ln-ext-review-moves main.analyse .tview2-column > move[data-ln-ext-cost]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 40px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--ln-ext-class-color, var(--ln-ext-text-dim)) calc(var(--ln-ext-cost) * 100%),
+    var(--ln-ext-lift-8) 0
+  );
 }

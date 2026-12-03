@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { FINISHED_GAME, openLichess } from './support/lichess.ts';
+import { BOT_CHECKED, FINISHED_GAME, openLichess } from './support/lichess.ts';
 import {
   recordReview,
   REVIEW_CACHE,
@@ -24,17 +24,18 @@ test(
   'analyses a game with the engine, then keeps its review',
   { tag: '@slow' },
   async ({ page }) => {
+    test.skip(true, BOT_CHECKED);
     test.setTimeout(ANALYSIS_MS + 60_000);
     const { panel, start } = reviewParts(page);
     await openLichess(page, FINISHED_GAME.path);
-    const percent = panel.locator('.cdc-summary-graph .cdc-summary-pct');
+    const percent = panel.locator('.ln-ext-summary-graph .ln-ext-summary-pct');
     await expect(percent).toHaveText(/^\d+%$/);
     const started = await progress(percent);
     await expect.poll(() => progress(percent), { timeout: ANALYSIS_MS }).toBeGreaterThan(started);
     // The quick pass drafts the review within seconds: it can start before the end.
     await expect(start).toBeEnabled();
     await expect(percent).toHaveCount(0, { timeout: ANALYSIS_MS });
-    await expect(panel.locator('.cdc-review__top .cdc-acc--w')).toHaveText(/^\d{1,3}\.\d$/);
+    await expect(panel.locator('.ln-ext-review__top .ln-ext-acc--w')).toHaveText(/^\d{1,3}\.\d$/);
 
     await expect.poll(() => storedReview(page, FINISHED_GAME.id)).not.toBeNull();
     const stored = await storedReview(page, FINISHED_GAME.id);
@@ -44,7 +45,7 @@ test(
       return;
     }
     // A new key (the cache's version bumped) leaves the other tests without a cache.
-    expect(stored.storageKey, 'the key changed: record again with CDC_RECORD_REVIEW=1').toBe(
+    expect(stored.storageKey, 'the key changed: record again with LN_EXT_RECORD_REVIEW=1').toBe(
       REVIEW_CACHE.storageKey,
     );
     expect(stored.records).toHaveLength(REVIEW_CACHE.records.length);

@@ -11,7 +11,7 @@ export type Target = 'chrome' | 'chrome-store' | 'firefox';
  */
 export const BASE_VERSION = '0.2';
 
-const GECKO_ID = 'lichessdotcom@theophile-wallez.github.io';
+const GECKO_ID = 'lichess-neo@theophile-wallez.github.io';
 const LICHESS = ['https://lichess.org/*'];
 
 const ContentScriptSchema = z.strictObject({
@@ -57,21 +57,24 @@ export const OUTPUT = {
   background: 'background.js',
   content: 'content.js',
   page: 'page.js',
+  /** The coach's 3D mascots, loaded by the content script when a coach shows. */
+  mascot: 'coach-mascot.js',
+  /** The board's wave, loaded by the content script when a wave plays. */
+  wave: 'board-wave.js',
   styles: 'content.css',
 } satisfies Record<string, string>;
 
 export function createManifest(target: Target, version: string): Manifest {
   const manifest: Manifest = {
     manifest_version: 3,
-    name: 'LichessDotCom',
+    name: 'Lichess Neo',
     version,
     description: '__MSG_extDescription__',
     default_locale: 'en',
     icons: { '16': 'icons/icon16.png', '48': 'icons/icon48.png', '128': 'icons/icon128.png' },
-    // Storage serves a dev build's auto-reload and drops an old version's sound
-    // cache (see the background worker). The Chrome Web Store's installs never
-    // had that cache, and it turns down a permission they don't need.
-    ...(target === 'chrome-store' ? {} : { permissions: ['storage'] }),
+    // Storage keeps the extension's settings (synced with the user's browsers),
+    // serves a dev build's auto-reload and drops an old version's sound cache.
+    permissions: ['storage'],
     // Firefox runs no extension service worker, only background scripts.
     background:
       target === 'firefox'
@@ -93,7 +96,16 @@ export function createManifest(target: Target, version: string): Manifest {
     ],
     web_accessible_resources: [
       {
-        resources: ['img/coaches/*', 'img/icons/*'],
+        resources: [
+          OUTPUT.mascot,
+          OUTPUT.wave,
+          'img/boards/*',
+          'img/coaches/*',
+          'img/hugeicons/*',
+          'img/pieces/*',
+          'img/sidebar/*',
+          'pages/rating-study.html',
+        ],
         matches: LICHESS,
       },
     ],
@@ -102,9 +114,8 @@ export function createManifest(target: Target, version: string): Manifest {
   return {
     ...manifest,
     browser_specific_settings: {
-      // Firefox keeps an extension's storage under its id, and AMO signs by
-      // it. 140 is the first desktop version with the data collection field,
-      // 142 on Android.
+      // Firefox keeps an extension's storage under its id. 140 is the first desktop
+      // version with the data collection field, 142 on Android.
       gecko: {
         id: GECKO_ID,
         strict_min_version: '140.0',

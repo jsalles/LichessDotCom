@@ -1,0 +1,322 @@
+/* ---- Below 1020px --- */
+
+/* Phones and tablets get the desktop's parts (bars, clocks, captured pieces, actions, moves,
+ * game info, chat, the game's end) in one column that scrolls: the bars and the board on the
+ * first screen, the rest under them. Lichess's coordinates stay on the board here. */
+
+@media (max-width: 1019.98px) {
+  main.round {
+    --ln-ext-bar: 56px;
+    --ln-ext-coords-off: 0px;
+    --ln-ext-gap: 12px;
+    --ln-ext-board: calc(100vw - 16px);
+    --ln-ext-board-h: calc(var(--ln-ext-board) * var(--ln-ext-board-ratio, 1));
+    --ln-ext-bar-bot: var(--ln-ext-bar);
+    --ln-ext-chat-h: 360px;
+
+    display: grid !important;
+    grid-template-columns: var(--ln-ext-board) !important;
+    /* TV's channels first (styles/tv); a row with nothing in it takes no room. */
+    grid-template-rows:
+      auto calc(var(--ln-ext-bar) + var(--ln-ext-board-headroom)) auto var(--ln-ext-board-h) auto
+      var(--ln-ext-bar-bot)
+      auto auto auto auto !important;
+    grid-template-areas:
+      'tv'
+      'user-top'
+      'pocket-top'
+      'board'
+      'pocket-bot'
+      'user-bot'
+      'controls'
+      'moves'
+      'meta'
+      'chat' !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 4px 0 32px !important;
+  }
+
+  main.round .rcontrols {
+    margin-top: 8px !important;
+    border-radius: 6px;
+  }
+
+  main.round :is(i5d, rm6) {
+    margin-top: 12px !important;
+    border-radius: 6px !important;
+  }
+
+  /* The page scrolls here: the game info shows, with a chat too, and as tall as it needs. */
+  main.round .round__side > .game__meta {
+    display: block !important;
+    grid-area: meta !important;
+    margin-top: 12px !important;
+    border-radius: 6px;
+  }
+
+  main.round .mchat {
+    height: var(--ln-ext-chat-h);
+    margin-top: 12px !important;
+    border-top: 0;
+    border-radius: 6px !important;
+  }
+
+  /* No gutter beside a phone's board, and no room in the player's bar beside the name: the
+   * tools end the move buttons' row (move-list.css keeps it last in the moves), which leaves
+   * them room. */
+  main.round > .ln-ext-board-tools {
+    grid-area: moves !important;
+    flex-direction: row !important;
+    align-self: end;
+    gap: 6px;
+    width: auto !important;
+    /* Over the crosstable, which ends the moves too (moves-extras.css). */
+    margin: 0 0 calc(var(--ln-ext-crosstable-h, 0px) + 8px) !important;
+    margin-inline-end: 8px !important;
+  }
+
+  main.round :is(i5d, rm6) bo3 {
+    padding-inline-end: calc(8px + 2 * 44px + 6px) !important;
+  }
+
+  main.round .ln-ext-board-tools__btn {
+    width: 44px;
+    height: 40px;
+    border-radius: 5px;
+    background: var(--ln-ext-btn-grey);
+    box-shadow: var(--ln-ext-btn-grey-shadow);
+    color: var(--ln-ext-text);
+  }
+
+  main.round .ln-ext-board-tools__btn::before,
+  main.round .ln-ext-board-tools__btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  main.round .ruser-bottom {
+    --ln-ext-clock-room: 152px;
+  }
+
+  /* A touch screen has no hover to reveal the buttons under the cog. */
+  main.round
+    .ln-ext-board-tools:not(.ln-ext-board-tools--hover)
+    .ln-ext-board-tools__btn:not(.ln-ext-board-tools__btn--menu) {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Crazyhouse: a row of pockets over and under the board. */
+  main.round .pocket {
+    flex-direction: row;
+    justify-self: center;
+    width: auto !important;
+    height: calc(var(--ln-ext-board) * 0.09375);
+    margin: 4px 0 !important;
+  }
+
+  main.round .pocket-top {
+    grid-area: pocket-top !important;
+  }
+
+  main.round .pocket-bottom {
+    grid-area: pocket-bot !important;
+  }
+}
+
+/* ---- Clock on the left --- */
+
+/* Lichess's "clock on the left" (a touch device's setting) puts the clocks at the board's left
+ * edge in its one-column layout: the bars are mirrored, the avatar and the name at the right. */
+@media (max-width: 799.29px) {
+  html[data-ln-ext-has~='round-swap-clock'] main.round .ruser {
+    justify-self: end;
+    margin: calc(var(--ln-ext-off) + 8px) var(--ln-ext-inset-r, 0px) 0 0 !important;
+    padding: 0 50px 0 0 !important;
+  }
+
+  html[data-ln-ext-has~='round-swap-clock'] main.round .ruser::before {
+    left: auto;
+    right: 0;
+  }
+
+  html[data-ln-ext-has~='round-swap-clock'] main.round :is(.ln-ext-captured, .expiration) {
+    justify-self: end;
+    margin-right: calc(50px + var(--ln-ext-inset-r, 0px)) !important;
+    margin-left: 0 !important;
+  }
+
+  html[data-ln-ext-has~='round-swap-clock'] main.round .rclock {
+    justify-self: start;
+    margin-right: 0 !important;
+    margin-left: var(--ln-ext-inset-l, 0px) !important;
+  }
+
+  html[data-ln-ext-has~='round-swap-clock'] main.round .rclock > :not(.time, .bar) {
+    order: 1;
+  }
+}
+
+/* ---- Phones' moves --- */
+
+/* Below 800px Lichess renders the moves as one row (`.col1-moves`): chips that scroll
+ * sideways, the move buttons under them. */
+@media (max-width: 799.29px) {
+  main.round :is(i5d, rm6) .col1-moves {
+    display: flex !important;
+    align-items: center;
+    height: 44px;
+    padding: 0 4px !important;
+    background: none !important;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves > .fbt {
+    display: none !important;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves :is(aPp, l4x) {
+    display: flex !important;
+    flex: 1 !important;
+    align-items: center !important;
+    gap: 2px;
+    min-width: 0;
+    padding: 0 !important;
+    overflow: auto hidden !important;
+    background: none !important;
+    scrollbar-width: none;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves :is(qZM, i5z, Z7yx, kwdb) {
+    flex: none;
+    min-height: 0 !important;
+    padding: 5px 7px !important;
+    background: none !important;
+  }
+
+  /* The result ends the row on one line, its words after it. */
+  main.round :is(i5d, rm6) .col1-moves .result-wrap {
+    display: flex !important;
+    flex: none;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    white-space: nowrap;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves .result-wrap > p {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves .result-wrap .result {
+    color: var(--ln-ext-text-strong);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves .result-wrap .status {
+    color: var(--ln-ext-text-dim);
+    font-size: 13px;
+  }
+
+  /* The move times (game-over.css) need the list's column: none in a row. */
+  main.round :is(i5d, rm6) .col1-moves [data-ln-ext-time]::before,
+  main.round :is(i5d, rm6) .col1-moves [data-ln-ext-time]::after {
+    content: none !important;
+  }
+
+  main.round :is(i5d, rm6) .col1-moves :is(Z7yx, kwdb):is(.a1t, .active) {
+    border-radius: 6px;
+    background: var(--ln-ext-accent) !important;
+    color: var(--ln-ext-white) !important;
+  }
+}
+
+/* ---- Tablets --- */
+
+/* The board as big as the first screen allows with its bars and actions, a gutter beside it
+ * for the tools, as on desktop; the moves scroll in their own list. */
+@media (min-width: 600px) and (max-width: 1019.98px) {
+  main.round {
+    --ln-ext-gap: 24px;
+    --ln-ext-board: min(
+      100vw - 96px,
+      (100dvh - var(---site-header-height, 50px) - 2 * var(--ln-ext-bar) - 88px) /
+        (var(--ln-ext-board-ratio, 1) + var(--ln-ext-board-rise, 0))
+    );
+  }
+
+  main.round :is(i5d, rm6) {
+    max-height: 320px;
+  }
+
+  main.round :is(i5d, rm6) > :is(aPp, l4x) {
+    min-height: 180px;
+  }
+
+  main.round > .ln-ext-board-tools {
+    grid-area: board !important;
+    flex-direction: column !important;
+    align-self: start;
+    width: 30px !important;
+    margin: 0 -40px 0 0 !important;
+  }
+
+  main.round :is(i5d, rm6) bo3 {
+    padding-inline-end: 8px !important;
+  }
+
+  main.round .ln-ext-board-tools__btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: var(--ln-ext-bg-raised);
+    box-shadow: none;
+  }
+
+  main.round .ln-ext-board-tools__btn::before,
+  main.round .ln-ext-board-tools__btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  main.round .ruser-bottom {
+    --ln-ext-clock-room: 152px;
+  }
+}
+
+/* A phone on its side: the board as tall as the screen, its bars above and under it. */
+@media (max-width: 1019.98px) and (max-height: 599.98px) {
+  main.round {
+    --ln-ext-board: min(
+      100vw - 96px,
+      (100dvh - 16px) / (var(--ln-ext-board-ratio, 1) + var(--ln-ext-board-rise, 0))
+    );
+  }
+}
+
+/* A phone's bar has no room for the first-move countdown's words between the name and
+ * the clock, in any language: the pill keeps its alarm clock and its count. The words
+ * stay in the page, for screen readers. */
+@media (max-width: 599.98px) {
+  main.round .expiration {
+    --ln-ext-expiration-words: 0px;
+  }
+}
+
+/* The phone's row of move buttons ends with the tools: a third, Zen's, in a game the user
+ * plays. A tablet has them beside the board; the phone's game info and cog menu keep the
+ * bookmark. */
+@media (max-width: 599.98px) {
+  main.round .ln-ext-board-tools__btn--bookmark {
+    display: none;
+  }
+
+  body.zenable main.round :is(i5d, rm6) bo3 {
+    padding-inline-end: calc(8px + 3 * 44px + 2 * 6px) !important;
+  }
+}

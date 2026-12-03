@@ -14,7 +14,7 @@ export interface PhaseNames {
 export const PLOT_TOP = 18;
 
 // A name's width at the phases' font (10.5px bold), near enough to keep two apart.
-const nameWidth = (name: string): number => name.length * 6.2;
+export const nameWidth = (name: string): number => name.length * 6.2;
 const NAME_GAP = 4;
 
 export interface PhaseLabel {
@@ -25,18 +25,27 @@ export interface PhaseLabel {
 
 /**
  * Where each phase's name goes: right of its line, or left of it when the next
- * name would cover it, or nowhere when neither side has room.
+ * name or the plot's edge would cut it, or nowhere when neither side has room.
  */
-export function phaseLabels(lines: readonly { x: number; name: string }[]): PhaseLabel[] {
-  return lines.flatMap((line, i): PhaseLabel[] => {
-    const next = lines[i + 1];
+export function phaseLabels(
+  lines: readonly { x: number; name: string }[],
+  plotWidth: number,
+): PhaseLabel[] {
+  const labels: PhaseLabel[] = [];
+  // Where the last name placed ends: one moved left of its line must not cover it.
+  let taken = 0;
+  for (const [i, line] of lines.entries()) {
+    const limit = lines[i + 1]?.x ?? plotWidth;
     const width = nameWidth(line.name);
-    if (!next || line.x + NAME_GAP + width + NAME_GAP <= next.x)
-      return [{ x: line.x + NAME_GAP, name: line.name, anchor: 'start' }];
-    if (line.x - NAME_GAP - width >= 0)
-      return [{ x: line.x - NAME_GAP, name: line.name, anchor: 'end' }];
-    return [];
-  });
+    if (line.x + NAME_GAP + width + NAME_GAP <= limit) {
+      labels.push({ x: line.x + NAME_GAP, name: line.name, anchor: 'start' });
+      taken = line.x + NAME_GAP + width;
+    } else if (line.x - NAME_GAP - width >= taken + NAME_GAP) {
+      labels.push({ x: line.x - NAME_GAP, name: line.name, anchor: 'end' });
+      taken = line.x;
+    }
+  }
+  return labels;
 }
 
 /** A dashed line where the middlegame and the endgame start, named at the top. */
@@ -52,15 +61,15 @@ export function phasesMarkup(
   const lines = starts.flatMap(([ply, name]) => (ply === null ? [] : [{ x: scale.x(ply), name }]));
   const marks = lines.map(
     ({ x }) =>
-      html`<line class="cdc-gchart__phase" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${PLOT_TOP}" y2="${size.height}"/>`,
+      html`<line class="ln-ext-gchart__phase" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${PLOT_TOP}" y2="${size.height}"/>`,
   );
-  const labels = phaseLabels(lines).map(
+  const labels = phaseLabels(lines, size.width).map(
     ({ x, name, anchor }) =>
-      html`<text class="cdc-gchart__phase-name" x="${x.toFixed(1)}" y="12" text-anchor="${anchor}">${name}</text>`,
+      html`<text class="ln-ext-gchart__phase-name" x="${x.toFixed(1)}" y="12" text-anchor="${anchor}">${name}</text>`,
   );
   return [...marks, ...labels];
 }
 
-/** The move on the board, moved by `followPly`; the guide and the dot, by the hover. */
+/** The move on the board, moved by `PlyChart.follow`; the guide and the dot, by the hover. */
 export const overlayMarkup = ({ height }: PlotSize): SafeHtml =>
-  html`<line class="cdc-gchart__ply" x1="0" x2="0" y1="${PLOT_TOP}" y2="${height}"/><g class="cdc-rchart__hover"><line class="cdc-rchart__guide" x1="0" x2="0" y1="${PLOT_TOP}" y2="${height}"/><circle class="cdc-rchart__dot" r="4.5" cx="0" cy="0"/></g>`;
+  html`<line class="ln-ext-gchart__ply" x1="0" x2="0" y1="${PLOT_TOP}" y2="${height}"/><g class="ln-ext-rchart__hover"><line class="ln-ext-rchart__guide" x1="0" x2="0" y1="${PLOT_TOP}" y2="${height}"/><circle class="ln-ext-rchart__dot" r="4.5" cx="0" cy="0"/></g>`;

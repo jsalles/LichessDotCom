@@ -1,49 +1,96 @@
-import { html, type SafeHtml, trustedHtml } from '#shared/html.ts';
+import ArrowDataTransferHorizontalIcon from '@hugeicons/core-free-icons/ArrowDataTransferHorizontalIcon';
+import ArrowDown01Icon from '@hugeicons/core-free-icons/ArrowDown01Icon';
+import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
+import ArrowLeft02Icon from '@hugeicons/core-free-icons/ArrowLeft02Icon';
+import ArrowLeftDoubleIcon from '@hugeicons/core-free-icons/ArrowLeftDoubleIcon';
+import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
+import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
+import ArrowRightDoubleIcon from '@hugeicons/core-free-icons/ArrowRightDoubleIcon';
+import ArrowTurnBackwardIcon from '@hugeicons/core-free-icons/ArrowTurnBackwardIcon';
+import BookOpen01Icon from '@hugeicons/core-free-icons/BookOpen01Icon';
+import ArrowUpRight01Icon from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
+import CloudCheckIcon from '@hugeicons/core-free-icons/CloudCheckIcon';
+import CloudLoadingIcon from '@hugeicons/core-free-icons/CloudLoadingIcon';
+import CloudUploadIcon from '@hugeicons/core-free-icons/CloudUploadIcon';
+import CloudAlertIcon from '@hugeicons/core-free-icons/CloudAlertIcon';
+import Robot01Icon from '@hugeicons/core-free-icons/Robot01Icon';
+import FireIcon from '@hugeicons/core-free-icons/FireIcon';
+import HelpCircleIcon from '@hugeicons/core-free-icons/HelpCircleIcon';
+import Idea01Icon from '@hugeicons/core-free-icons/Idea01Icon';
+import PauseIcon from '@hugeicons/core-free-icons/PauseIcon';
+import PlayIcon from '@hugeicons/core-free-icons/PlayIcon';
+import ReloadIcon from '@hugeicons/core-free-icons/ReloadIcon';
+import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+import Settings02Icon from '@hugeicons/core-free-icons/Settings02Icon';
+import StarIcon from '@hugeicons/core-free-icons/StarIcon';
+import Target02Icon from '@hugeicons/core-free-icons/Target02Icon';
+import Book02Icon from '@hugeicons/core-free-icons/Book02Icon';
+import Calendar03Icon from '@hugeicons/core-free-icons/Calendar03Icon';
+import ChessPawnIcon from '@hugeicons/core-free-icons/ChessPawnIcon';
+import Compass01Icon from '@hugeicons/core-free-icons/Compass01Icon';
+import CrownIcon from '@hugeicons/core-free-icons/CrownIcon';
+import Delete02Icon from '@hugeicons/core-free-icons/Delete02Icon';
+import GitBranchIcon from '@hugeicons/core-free-icons/GitBranchIcon';
+import HelpSquareIcon from '@hugeicons/core-free-icons/HelpSquareIcon';
+import RepeatIcon from '@hugeicons/core-free-icons/RepeatIcon';
+import StopWatchIcon from '@hugeicons/core-free-icons/StopWatchIcon';
+import Sword01Icon from '@hugeicons/core-free-icons/Sword01Icon';
+import Tick02Icon from '@hugeicons/core-free-icons/Tick02Icon';
+import { hugeicon } from '#shared/hugeicons.ts';
+import { html, type SafeHtml } from '#shared/html.ts';
 import { formatEval } from '#page/review/evaluation/format.ts';
 import type { PositionRecord } from '#page/review/evaluation/score.ts';
-import type { ReviewLanguage } from '#page/review/i18n/types.ts';
-import type { Mode } from '#page/review/session.ts';
+import { hash } from '#page/review/coach/hash.ts';
+import type { Ways } from '#page/review/i18n/types.ts';
 
 // Markup the panel's modes share: icons, the header, the score chip.
 
-const ICON_PATHS = {
-  first: '<path d="M5 4h3v16H5zM20 4v16L9 12z"/>',
-  prev: '<path d="M15.6 3.5 7.1 12l8.5 8.5 2.3-2.3-6.2-6.2 6.2-6.2z"/>',
-  play: '<path d="M7 3.5v17L20.5 12z"/>',
-  pause: '<path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>',
-  next: '<path d="M8.4 3.5 16.9 12l-8.5 8.5-2.3-2.3 6.2-6.2-6.2-6.2z"/>',
-  last: '<path d="M16 4h3v16h-3zM4 4v16l11-8z"/>',
-  star: '<path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 2a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zm0 2.2-1.6 3.6-3.9.4 2.9 2.6-.8 3.9 3.4-2 3.4 2-.8-3.9 2.9-2.6-3.9-.4z"/>',
-  bulb: '<path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zM9 19.5h6V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/>',
-  arrow: '<path d="M3 10.5h13.1l-5.3-5.3L13 3l9 9-9 9-2.2-2.2 5.3-5.3H3z"/>',
-};
+const ICONS = {
+  first: ArrowLeftDoubleIcon,
+  prev: ArrowLeft01Icon,
+  play: PlayIcon,
+  pause: PauseIcon,
+  next: ArrowRight01Icon,
+  last: ArrowRightDoubleIcon,
+  star: StarIcon,
+  bulb: Idea01Icon,
+  hint: HelpCircleIcon,
+  arrow: ArrowRight02Icon,
+  retry: ReloadIcon,
+  book: BookOpen01Icon,
+  back: ArrowTurnBackwardIcon,
+  swap: ArrowDataTransferHorizontalIcon,
+  robot: Robot01Icon,
+  search: Search01Icon,
+  fire: FireIcon,
+  settings: Settings02Icon,
+  cloud: CloudUploadIcon,
+  cloudDone: CloudCheckIcon,
+  cloudFailed: CloudAlertIcon,
+  cloudBusy: CloudLoadingIcon,
+  open: ArrowUpRight01Icon,
+  target: Target02Icon,
+  studies: Book02Icon,
+  calendar: Calendar03Icon,
+  games: ChessPawnIcon,
+  plan: Compass01Icon,
+  crown: CrownIcon,
+  prune: Delete02Icon,
+  branch: GitBranchIcon,
+  quiz: HelpSquareIcon,
+  review: RepeatIcon,
+  blitz: StopWatchIcon,
+  trap: Sword01Icon,
+  tick: Tick02Icon,
+} as const;
 
-export type IconName = keyof typeof ICON_PATHS;
+export type IconName = keyof typeof ICONS;
 
 export const svgIcon = (name: IconName): SafeHtml =>
-  html`<svg class="cdc-i" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">${trustedHtml(ICON_PATHS[name])}</svg>`;
+  hugeicon(ICONS[name], { className: 'ln-ext-i' });
 
-// Icons drawn at one size, because the font's "←" is a sliver next to its "✕".
-const strokeIcon = (path: string): SafeHtml =>
-  html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-const BACK_ICON = strokeIcon('M19 12H5M11 5l-7 7 7 7');
-const CLOSE_ICON = strokeIcon('M6 6l12 12M18 6 6 18');
-export const CHEVRON_ICON = strokeIcon('M6 9l6 6 6-6');
-
-/** The panel's header; `back` is the mode its back button returns to, null for none. */
-export function header(title: string, back: Mode | null, language: ReviewLanguage): SafeHtml {
-  const { ui } = language;
-  const backButton =
-    back === null
-      ? trustedHtml('<span></span>')
-      : html`<button class="cdc-review__back" data-cdc="${back}" data-cdc-tip="${ui.back}" aria-label="${ui.back}">${BACK_ICON}</button>`;
-  return html`<div class="cdc-review__head">
-      ${backButton}
-      <div class="cdc-review__title"><span class="cdc-review__star">★</span>${title}</div>
-      <button class="cdc-review__close" data-cdc="normal" data-cdc-tip="${ui.close}" aria-label="${ui.close}">${CLOSE_ICON}</button>
-    </div>`;
-}
+export const BACK_ICON = hugeicon(ArrowLeft02Icon);
+export const CHEVRON_ICON = hugeicon(ArrowDown01Icon);
 
 function blackIsBetter(record: PositionRecord | null | undefined): boolean {
   if (!record) return false;
@@ -54,7 +101,20 @@ function blackIsBetter(record: PositionRecord | null | undefined): boolean {
 
 /** The score, dark when Black is better. */
 export const evalChip = (record: PositionRecord | null | undefined): SafeHtml =>
-  html`<span class="cdc-bubble__eval${blackIsBetter(record) ? ' cdc-bubble__eval--black' : ''}">${formatEval(record)}</span>`;
+  html`<span class="ln-ext-bubble__eval${blackIsBetter(record) ? ' ln-ext-bubble__eval--black' : ''}">${formatEval(record)}</span>`;
 
 export const bubbleTitle = (text: string): SafeHtml =>
-  html`<p class="cdc-bubble__title">${text}</p>`;
+  html`<p class="ln-ext-bubble__title">${text}</p>`;
+
+/**
+ * The coach waiting for the engine, in one of its ways to say it: the same for
+ * a move each time, another for the next move, the turn the game's own.
+ */
+export const thinkingWords = (ways: Ways, ply: number, gameId: string): string =>
+  ways[(hash(gameId) + ply) % ways.length] ?? ways[0];
+
+/** The coach waiting for the engine: the verdict's row, a spinner for its icon, lines for its comment. */
+export const thinkingMarkup = (text: string): SafeHtml =>
+  html`<div class="ln-ext-bubble__row"><span class="ln-ext-cls-icon ln-ext-bubble__spin" aria-hidden="true"></span>
+      <p class="ln-ext-bubble__title">${text}</p></div>
+    <div class="ln-ext-bubble__wait" aria-hidden="true"><span></span><span></span></div>`;

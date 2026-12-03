@@ -1,4 +1,4 @@
-/* Study lists (.study-index: all, search, a player's studies) as a grid of cards.
+/* Study lists (.study-index: all, search, a player's studies) as a grid of cards (card.css).
    The compact list view becomes dense rows in the same grid. */
 
 /* ---- Toolbar --- */
@@ -67,12 +67,68 @@
   font-size: 20px !important;
 }
 
-/* List view on: the toggle looks pressed, not like a green action. */
+/* List view on: the toggle looks pressed, not like an action. */
 .study-index .box__top form[action*='list-format'] .button.active {
-  background: var(--cdc-btn-grey-hover) !important;
+  background: var(--ln-ext-btn-grey-hover) !important;
   box-shadow:
-    inset 0 0 0 1px var(--cdc-card-border-hover),
-    var(--cdc-btn-grey-shadow) !important;
+    inset 0 0 0 1px var(--ln-ext-card-border-hover),
+    var(--ln-ext-btn-grey-shadow) !important;
+}
+
+/* The side menu: a Hugeicon per link on a tile of its color (pages/headings-menus.css).
+ * Signed in, it also lists the user's studies, those they're in, public, private and liked. */
+.subnav[data-ln-ext-nav~='studies'] a[href*='/study/all'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/study/all'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/book-open-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href*='/study/mine/'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/study/mine/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href*='/study/member/'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/study/member/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-group.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href*='/study/public/'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/study/public/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/globe-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-green);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href*='/study/private/'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/study/private/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/square-lock-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-red);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href*='/study/likes/'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/study/likes/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/favourite.svg');
+  --ln-ext-nav-color: var(--ln-ext-pink);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href$='/study/topic'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active$='/study/topic'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/tag-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href$='/study/staff-picks'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active$='/study/staff-picks'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/star.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='studies'] a[href*='/blog/'],
+main.page-menu[data-ln-ext-menu~='studies'][data-ln-ext-nav-active*='/blog/'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/help-circle.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
 }
 
 /* Only the studies scroll: the menu and toolbar stay put.
@@ -92,7 +148,8 @@
     /* Wider than the grid to cover the cards' shadows, but within the page's 1vw gutter. */
     margin-inline: calc(-1 * min(12px, 1vw)) !important;
     padding-inline: min(12px, 1vw) !important;
-    background: var(--cdc-bg-page);
+    background: var(--ln-ext-bg-page);
+    box-shadow: var(--ln-ext-pin-cover);
   }
 
   .study-index .box__top::after {
@@ -101,7 +158,7 @@
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;
@@ -129,107 +186,6 @@
   grid-column: 1 / -1;
 }
 
-/* ---- Card --- */
-
-.study-index .studies .study {
-  display: flex;
-  flex-direction: column;
-  padding: 16px !important;
-  border: 1px solid var(--cdc-card-border) !important;
-  border-radius: 10px;
-  background: var(--cdc-bg-panel);
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s !important;
-}
-
-.study-index .studies .study:hover {
-  border-color: var(--cdc-card-border-hover) !important;
-  background: var(--cdc-card-hover) !important;
-  box-shadow: var(--cdc-card-shadow-hover);
-}
-
-.study-index .studies .study .top {
-  gap: 12px !important;
-}
-
-/* The flair (or Lichess's study icon) on a tile, like team avatars. */
-.study-index .studies .study__icon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
-  background: #81b64c26;
-  color: var(--cdc-green) !important;
-  font-size: 24px !important;
-}
-
-.study-index .studies .study__icon img {
-  width: 28px;
-  height: 28px;
-  margin: 0 !important;
-}
-
-.study-index .studies .study .top .study-name {
-  color: #fff !important;
-  font-size: 16px !important;
-  font-weight: 800 !important;
-  line-height: 1.35;
-}
-
-.study-index .studies .study .top span {
-  margin-top: 2px;
-  color: var(--cdc-text-dim) !important;
-  font-size: 12px !important;
-  font-weight: 600;
-}
-
-.study-index .studies .study .top .private {
-  color: var(--cdc-brag, #e3aa24);
-}
-
-.study-index .studies .study .body {
-  display: grid !important;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 16px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid #ffffff0f;
-  font-size: 13px !important;
-}
-
-.study-index .studies .study .chapters,
-.study-index .studies .study .members {
-  min-width: 0;
-  max-width: none !important;
-  margin: 0 !important;
-}
-
-/* A block, not Lichess's flex row: flex clips mid-letter, a block gets an ellipsis. */
-.study-index .studies .study li {
-  display: block !important;
-  overflow: hidden;
-  padding: 2px 0;
-  color: #c8c7c4 !important;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.study-index .studies .study .members li {
-  color: var(--cdc-text-dim) !important;
-}
-
-.study-index .studies .study li::before {
-  margin-inline-end: 6px !important;
-  color: var(--cdc-font-dimmer) !important;
-  font-size: 11px !important;
-}
-
 /* ---- List view rows --- */
 
 .study-index .studies.compact {
@@ -243,7 +199,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 14px;
   font-weight: 700;
 }
@@ -271,10 +227,10 @@
 
 .study-index .nostudies {
   padding: 48px 16px;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 10px;
-  background: var(--cdc-bg-panel);
-  color: var(--cdc-text-dim);
+  background: var(--ln-ext-bg-panel);
+  color: var(--ln-ext-text-dim);
   font-size: 18px !important;
   font-weight: 600;
 }
@@ -291,6 +247,6 @@
 /* Lichess's mobile layout runs the list edge to edge: give the cards a margin. */
 @media (max-width: 799.98px) {
   .study-index.box {
-    padding: 0 12px 24px !important;
+    padding: 0 8px 24px !important;
   }
 }

@@ -1,0 +1,250 @@
+/* ---- Summary: moves and phases --- */
+
+/* The summary's rows per move class and its phases' radar (view/summary-moves.ts,
+   view/summary-radar.ts), the bars and shapes in the sides' colors (summary-players.css). */
+
+.ln-ext-sum-h {
+  margin: 16px 0 10px;
+  color: var(--ln-ext-text-strong);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ln-ext-sum-moves {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 0;
+  border-radius: 14px;
+  background: var(--ln-ext-lift-2);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-sum-move {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 96px 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+}
+
+.ln-ext-sum-move + .ln-ext-sum-move {
+  border-top: 1px solid var(--ln-ext-lift-3);
+}
+
+.ln-ext-sum-move__label {
+  overflow: hidden;
+  color: var(--ln-ext-text);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ln-ext-sum-split {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+}
+
+.ln-ext-sum-split > span {
+  border-radius: 999px;
+  background: var(--ln-ext-side);
+}
+
+.ln-ext-sum-move--none :is(.ln-ext-sum-split, .ln-ext-sum-move__counts) {
+  opacity: 0.35;
+}
+
+.ln-ext-sum-move__counts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.ln-ext-sum-move__counts i {
+  color: var(--ln-ext-text-dim);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* A count that goes nowhere sits where a button's number would. */
+.ln-ext-t-num {
+  padding: 2px 4px;
+  color: var(--ln-ext-side);
+  font-size: 15px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Draft counts, until every move is judged at full depth. */
+.ln-ext-sum-moves--loading .ln-ext-t-num {
+  opacity: 0.6;
+}
+
+/* A count goes to its moves: it lights up under the pointer, as the chevron does. */
+.ln-ext-t-jump {
+  margin: -2px -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s !important;
+}
+
+.ln-ext-t-jump:hover {
+  background: var(--ln-ext-lift-8);
+}
+
+.ln-ext-t-jump:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* The chevron under the rows opens the rest of them. */
+.ln-ext-review__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 36px;
+  height: 28px;
+  margin: 2px 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ln-ext-text-dim);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s !important;
+}
+
+.ln-ext-review__more:hover {
+  background: var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-review__more svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ln-ext-review__more--open svg {
+  transform: rotate(180deg);
+}
+
+/* ---- Phases --- */
+
+.ln-ext-sum-radar {
+  display: flex;
+  justify-content: center;
+  padding: 10px 8px 4px;
+  border-radius: 16px;
+  background: var(--ln-ext-lift-2);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-sum-radar svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.ln-ext-sum-radar__ring {
+  fill: none;
+  stroke: var(--ln-ext-lift-7);
+  stroke-dasharray: 3 5;
+}
+
+.ln-ext-sum-radar__ring--edge {
+  stroke: var(--ln-ext-lift-15);
+  stroke-dasharray: none;
+}
+
+.ln-ext-sum-radar__spoke {
+  stroke: var(--ln-ext-lift-6);
+}
+
+.ln-ext-sum-radar g polygon {
+  fill: color-mix(in srgb, var(--ln-ext-side) 24%, transparent);
+  stroke: var(--ln-ext-side);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.ln-ext-sum-radar g circle {
+  fill: var(--ln-ext-side);
+}
+
+/* Only the names, the "?" and the corners' hit areas take the pointer: the shapes would
+   cover the other side's corners. */
+.ln-ext-sum-radar :is(g polygon, g circle, .ln-ext-sum-radar__axis) {
+  pointer-events: none;
+}
+
+.ln-ext-sum-radar :is(.ln-ext-sum-radar__name, .ln-ext-sum-radar__how) {
+  pointer-events: auto;
+}
+
+.ln-ext-sum-radar__axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+}
+
+.ln-ext-sum-radar__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ln-ext-neutral-13);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* How the score is worked out, in the tooltip; the phases' rows have one too. */
+:is(.ln-ext-sum-radar__how, .ln-ext-sum-how) {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ln-ext-lift-8);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-lift-15);
+  color: var(--ln-ext-text-dim);
+  font-size: 9.5px;
+  font-weight: 900;
+  cursor: help;
+}
+
+:is(.ln-ext-sum-radar__how, .ln-ext-sum-how):hover {
+  background: var(--ln-ext-lift-15);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-sum-radar__scores {
+  display: flex;
+  gap: 8px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ln-ext-sum-radar__scores b {
+  color: var(--ln-ext-side);
+  font-weight: 900;
+}
+
+.ln-ext-sum-radar__hit {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}

@@ -1,0 +1,219 @@
+/* The page's top: the hero's words over the live review, the statement and
+   the review's tiles. */
+
+section h2 + .lead {
+  margin-top: 18px;
+}
+
+/* ---- the hero: the words, then the live review ---- */
+
+.hero {
+  position: relative;
+  /* Lying back, the window is wider than the screen below the fold. */
+  overflow-x: clip;
+  padding-top: clamp(56px, 8vw, 104px);
+}
+
+/* A faint board behind the words, fading out: the one place it shows. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 760px;
+  background: repeating-conic-gradient(
+      color-mix(in srgb, var(--glow) 2.4%, transparent) 0 25%,
+      transparent 0 50%
+    )
+    0 0 / 96px 96px;
+  mask: radial-gradient(ellipse 60% 70% at 30% 0%, #000, transparent);
+  pointer-events: none;
+}
+
+.hero-words {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.hero-words .install {
+  margin-top: 6px;
+}
+
+/* The page's one entrance (demo/motion/entrance.ts) hides its parts until their
+   turn. Should the script not run, they show anyway after a moment. */
+html[data-motion] :is(.hero-words > *, .hero .demo-stage) {
+  opacity: 0;
+  animation: entrance-fallback 0s 2.6s forwards;
+}
+
+@keyframes entrance-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* The window fits the screen's height: its board takes what the players' bars and the
+   page's own header leave, and the window narrows with it, so its panel keeps its width. */
+.hero .demo-stage {
+  --board-fit: calc(100dvh - 260px);
+
+  width: min(1480px, 100% - 48px, var(--board-fit) + 660px + var(--rail-w));
+}
+
+/* The headline's words come in one by one, each with the headline's gradient. */
+.hero-word {
+  display: inline-block;
+  background: var(--headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero h1:has(.hero-word) {
+  background: none;
+}
+
+/* The window lies back, larger, and stands up to its size as it scrolls into view. */
+.demo {
+  transform-origin: 50% 0;
+}
+
+/* ---- the statement ---- */
+
+.statement {
+  padding: clamp(104px, 14vw, 176px) 0 0;
+}
+
+.statement p {
+  max-width: 24em;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.statement span {
+  color: var(--faint);
+}
+
+/* ---- the review's tiles ---- */
+
+.bento-section {
+  padding-top: clamp(96px, 12vw, 160px);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* The graph's row is as tall as the graph: the coach's cards take what the summary leaves. */
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow: hidden;
+  padding: 26px 28px;
+  border-radius: 22px;
+  background: linear-gradient(
+    oklch(calc(var(--l0) + 18.5% * var(--lk)) var(--tint) var(--hue)),
+    oklch(calc(var(--l0) + 16.5% * var(--lk)) var(--tint) var(--hue))
+  );
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1px color-mix(in srgb, var(--glow) 3.9%, transparent);
+}
+
+.tile p {
+  max-width: 30em;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tile > img:not(.tile__picture) {
+  margin-top: 14px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 18px 40px color-mix(in srgb, var(--shadow) 50.2%, transparent);
+}
+
+.tile--summary {
+  grid-column: 1 / 4;
+  grid-row: 1 / 3;
+}
+
+.tile--graph {
+  grid-column: 4 / 7;
+}
+
+.tile--retry {
+  grid-column: 4 / 7;
+  grid-template-rows: auto auto minmax(390px, 1fr);
+}
+
+/* The graph, larger than the review's. */
+.tile-graph {
+  height: 150px;
+  margin-top: 14px;
+  cursor: default;
+}
+
+/* The coach's cards, each coach standing on its card's edge, as a feed: new ones rise
+   at the bottom, old ones fade out at the top (demo/motion/feed.ts). */
+.tile-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  /* As tall as the tile leaves it, whatever cards it holds. */
+  contain: size;
+  overflow: clip;
+  margin-top: 14px;
+  mask: linear-gradient(transparent, #000 56px);
+}
+
+.mini-card {
+  position: relative;
+  flex: none;
+  min-height: 104px;
+  overflow: hidden;
+  padding: 12px 14px 12px 124px;
+  border-radius: 14px;
+  background: linear-gradient(
+    oklch(calc(var(--l0) + 20.5% * var(--lk)) var(--tint) var(--hue)),
+    oklch(calc(var(--l0) + 18.5% * var(--lk)) var(--tint) var(--hue))
+  );
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mini-card[data-entering] {
+  z-index: -1;
+}
+
+.mini-card__coach {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  width: 88px;
+  aspect-ratio: 124 / 114;
+}
+
+.mini-card__coach::before {
+  content: '';
+  position: absolute;
+  /* Its still (site/coaches) has room above the bust's frame, for a tall coach's top. */
+  inset: auto -25% 0;
+  height: calc(100% * 150 / 114);
+  background: var(--still) bottom center / auto 100% no-repeat;
+}
+
+.mini-card .demo-say__words {
+  font-size: 14px;
+}

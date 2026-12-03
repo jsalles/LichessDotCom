@@ -1,24 +1,29 @@
-import { closestTo, createElement, queryOne, setData } from '#shared/dom.ts';
-import { setHtml } from '#shared/html.ts';
+import { createElement, queryOne, setData, setStyleProperty } from '#shared/dom.ts';
+import { html, setHtml, type SafeHtml } from '#shared/html.ts';
+import { mateBadgeMarkup } from '#shared/mate-badge.ts';
 import { badgesMarkup, kingBadges } from './badges.ts';
-import { kingCells } from './board.ts';
-import { actionsMarkup, cardMarkup } from './card.ts';
+import { boardWrap, kingCells } from './board.ts';
+import { cardMarkup, endCardInput, RESULT_MOODS } from './card.ts';
+import { foldButtonMarkup, foldingCardMarkup, foldOnClick } from './card-fold.ts';
 import { CHIP_STAGGER_MS, createChips, type Chips } from './chips.ts';
-import { CONFETTI_COUNT, confettiEndMs, confettiMarkup, confettiPieces } from './confetti.ts';
-import { isFollowUpAction, pressFollowUp, readFollowUp } from './follow-up.ts';
+import { countUp } from './count-up.ts';
+import { type FinalMate, mateCells } from './mate.ts';
 import type { Outcome } from './outcome.ts';
 import type { PlayerSummary } from './quick-review.ts';
-import { formatAccuracy, type GameOverTexts } from './texts.ts';
+import { accuracyDecimals, formatAccuracy, type GameOverTexts } from './texts.ts';
 import { createVoice, type Voice } from './voice.ts';
 
-// The game over on the board (styles/game/game-end.css): the kings' badges,
-// the winner's confetti and the card, in one layer over the board that lets
-// clicks through but on the card. The badges show large for a moment, then
-// shrink to pips on the kings' corners as the card comes in. They follow the
-// kings as the player steps through the moves or flips the board.
+// The game over (styles/game/game-end.css, game-end-card.css): the kings'
+// badges and the end's animation (end-animation.ts) in a layer over the board that lets clicks
+// through, and the card at the head of Lichess's follow-up buttons. The badges
+// show large for a moment, then shrink to pips on the kings' corners as the
+// coach starts speaking. They follow the kings as the player steps through the
+// moves or flips the board. A mate shows the board's mate badge instead, on the
+// final position only.
 
 const SYNC_MS = 250;
-/** How long the large badges show before the card comes. */
+const FOLLOW_UP = '.rcontrols .follow-up';
+/** How long the large badges show before the coach speaks. */
 export const SETTLE_MS = 1500;
 /** The counts spin at least this long, even when the moves were counted at once. */
 export const MIN_SPIN_MS = 1200;
@@ -29,7 +34,8 @@ export interface GameOverInput {
   readonly texts: GameOverTexts;
   readonly coachId: number;
   readonly opponent: string;
-  readonly reviewHref: string;
+  /** The mate the game ended on, if it did. */
+  readonly mate: FinalMate | null;
 }
 
 export interface GameOverView {
@@ -41,76 +47,101 @@ export interface GameOverView {
   readonly failed: () => void;
 }
 
-function addConfetti(layer: HTMLElement): void {
-  const pieces = confettiPieces(CONFETTI_COUNT, Math.random);
-  layer.insertAdjacentHTML('beforeend', confettiMarkup(pieces).value);
-  const confetti = layer.lastElementChild;
-  setTimeout(() => confetti?.remove(), confettiEndMs(pieces));
-}
-
 interface Layer {
   readonly root: HTMLElement;
   readonly kings: HTMLElement;
+  /** The box that folds the card, at the head of Lichess's buttons, and the chevron at their end. */
+  readonly top: HTMLElement | null;
+  readonly unfold: HTMLElement | null;
   readonly card: HTMLElement | null;
-  readonly counts: HTMLElement | null;
-  readonly actions: HTMLElement | null;
+  /** The accuracy and the counts, which go without figures. */
+  readonly stats: HTMLElement | null;
+  readonly accuracy: HTMLElement | null;
   readonly voice: Voice | null;
   readonly chips: Chips | null;
 }
 
 function buildLayer(input: GameOverInput): Layer {
-  const root = createElement('div', { className: 'cdc-end' });
-  const kings = createElement('div', { className: 'cdc-end__kings' });
+  const root = createElement('div', { className: 'ln-ext-end' });
+  const kings = createElement('div', { className: 'ln-ext-end__kings' });
   root.append(kings);
-  if (input.outcome.result === 'win') addConfetti(root);
-  root.insertAdjacentHTML('beforeend', cardMarkup(input).value);
-  const card = queryOne(root, '.cdc-end__card', HTMLElement);
+  const holder = createElement('div');
+  const { texts } = input;
+  setHtml(
+    holder,
+    html`${foldingCardMarkup(cardMarkup(endCardInput(input)), texts)}${foldButtonMarkup(texts, 'unfold')}`,
+  );
+  const card = queryOne(holder, '.ln-ext-end__card', HTMLElement);
   const part = (name: string): HTMLElement | null =>
-    card ? queryOne(card, `.cdc-end__${name}`, HTMLElement) : null;
+    card ? queryOne(card, `.ln-ext-end__${name}`, HTMLElement) : null;
   const [bubble, counts] = [part('bubble'), part('counts')];
   return {
     root,
     kings,
+    top: queryOne(holder, '.ln-ext-end__top', HTMLElement),
+    unfold: queryOne(holder, '.ln-ext-end__fold--unfold', HTMLElement),
     card,
-    counts,
-    actions: part('actions'),
+    stats: part('stats'),
+    accuracy: card ? queryOne(card, '.ln-ext-end__accuracy b', HTMLElement) : null,
     voice: bubble ? createVoice(bubble, input.coachId) : null,
     chips: counts ? createChips(counts) : null,
   };
 }
 
-/** Redraws the badges and the buttons when the kings or Lichess's buttons change. */
-function followBoard(layer: Layer, input: GameOverInput): void {
+interface KingsView {
+  /** Changes with what the layer shows. */
+  readonly key: string;
+  readonly markup: () => SafeHtml;
+}
+
+/** What the kings' layer shows as the board is now. */
+function kingsView(input: GameOverInput): () => KingsView {
   const badges = kingBadges(input.outcome, input.texts);
-  let kingsKey = '';
-  let actionsKey = '';
+  const { mate, main } = input;
+  // An analysis board draws its mate itself (page/board): only a dev preview gets here.
+  if (mate && main.classList.contains('analyse')) return () => ({ key: '', markup: () => html`` });
+  if (mate) {
+    const label = input.texts.kingLabels.mate;
+    return () => {
+      const wrap = boardWrap(main);
+      const cells = wrap && mateCells(wrap, mate);
+      setData(main, 'lnExtMate', cells ? '' : null);
+      return {
+        key: JSON.stringify(cells),
+        markup: () => (cells ? mateBadgeMarkup({ ...cells, label }) : html``),
+      };
+    };
+  }
+  return () => {
+    const cells = kingCells(main);
+    return { key: JSON.stringify(cells), markup: () => badgesMarkup(badges, cells) };
+  };
+}
+
+/**
+ * Keeps the card at the head of Lichess's follow-up buttons, which Lichess may
+ * draw again, and redraws the badges when the kings move.
+ */
+function followPage(layer: Layer, input: GameOverInput): void {
+  const kings = kingsView(input);
+  let kingsKey: string | null = null;
   const sync = (): void => {
-    const cells = kingCells(input.main);
-    const key = JSON.stringify(cells);
-    if (key !== kingsKey) setHtml(layer.kings, badgesMarkup(badges, cells));
+    const { key, markup } = kings();
+    if (key !== kingsKey) setHtml(layer.kings, markup());
     kingsKey = key;
-    const followUp = readFollowUp(input.reviewHref);
-    const next = JSON.stringify(followUp);
-    if (layer.actions && next !== actionsKey)
-      setHtml(layer.actions, actionsMarkup(followUp, input.texts));
-    actionsKey = next;
+    const followUp = queryOne(input.main, FOLLOW_UP, HTMLElement);
+    const { top, unfold } = layer;
+    if (!followUp || !top || top.parentElement === followUp) return;
+    followUp.prepend(top);
+    // Before Lichess's buttons, whose analysis link must stay the last (chips.ts); CSS puts it after them.
+    if (unfold) top.after(unfold);
+    setData(followUp, 'lnExtEndCard', '');
   };
   sync();
   const timer = setInterval(() => {
     if (layer.root.isConnected) sync();
     else clearInterval(timer);
   }, SYNC_MS);
-}
-
-function listen(layer: Layer): void {
-  layer.root.addEventListener('click', event => {
-    if (closestTo(event.target, '.cdc-end__close', HTMLElement)) {
-      layer.chips?.stop();
-      layer.card?.remove();
-    }
-    const action = closestTo(event.target, '[data-cdc-end]', HTMLElement)?.dataset.cdcEnd;
-    if (isFollowUpAction(action)) pressFollowUp(action);
-  });
 }
 
 /** The figures a card shows: two summaries that read the same change nothing. */
@@ -120,22 +151,45 @@ const shownAs = (summary: PlayerSummary): string =>
     summary.counts,
   ]);
 
+/** Counts the accuracy up to `summary`'s, from `from`; returns where it ends. */
+function showAccuracy(element: HTMLElement | null, summary: PlayerSummary, from: number): number {
+  if (!element) return from;
+  if (summary.accuracy === null) {
+    element.textContent = '–';
+    return 0;
+  }
+  // As many tenths all along as at the end, and the room the end takes, right-aligned
+  // (game-end-stats.css): the digits change, not where the "%" stands.
+  const decimals = accuracyDecimals(summary.accuracy);
+  const format = (figure: number): string => formatAccuracy(figure, decimals);
+  setStyleProperty(element, 'min-width', null);
+  const shown = element.textContent;
+  element.textContent = format(summary.accuracy);
+  setStyleProperty(element, 'min-width', `${element.offsetWidth}px`);
+  element.textContent = shown;
+  countUp(element, { from, to: summary.accuracy }, format);
+  return summary.accuracy;
+}
+
 /** What the card shows and the coach says, once the card has come in. */
 function cardView(layer: Layer, input: GameOverInput, settled: Promise<void>): GameOverView {
-  const { card, counts, voice, chips } = layer;
+  const { card, stats, accuracy: accuracyNumber, voice, chips } = layer;
+  const dropStats = (): void => stats?.remove();
   const { outcome, texts } = input;
   const later = (show: () => void): void => {
     void settled.finally(() => {
       if (card?.isConnected) show();
     });
   };
-  const mood = outcome.result === 'win' ? 'happy' : 'neutral';
+  const mood = RESULT_MOODS[outcome.result];
   const words = (summary: PlayerSummary | null): string => {
     const accuracy = summary?.accuracy ?? null;
     return texts.verdict(outcome.result, accuracy === null ? null : formatAccuracy(accuracy));
   };
   let spunAt: number | null = null;
   let shown: PlayerSummary | null = null;
+  // Where the accuracy's count stands: the review's figure glides on from the quick look's.
+  let counted = 0;
   const afterSpin = (show: () => void): void =>
     later(() => {
       const left = spunAt === null ? 0 : spunAt + MIN_SPIN_MS - Date.now();
@@ -152,8 +206,10 @@ function cardView(layer: Layer, input: GameOverInput, settled: Promise<void>): G
     verdict: summary =>
       afterSpin(() => {
         shown = summary;
-        if (summary) chips?.reveal(summary, texts);
-        else counts?.remove();
+        if (summary) {
+          chips?.reveal(summary, texts);
+          counted = showAccuracy(accuracyNumber, summary, counted);
+        } else dropStats();
         // The counts come in first, then the coach speaks.
         voice?.typeOut(words(summary), mood, summary ? CHIP_STAGGER_MS * 3 : 0);
       }),
@@ -162,27 +218,32 @@ function cardView(layer: Layer, input: GameOverInput, settled: Promise<void>): G
         if (!shown || shownAs(shown) === shownAs(summary)) return;
         shown = summary;
         chips?.update(summary, texts);
+        counted = showAccuracy(accuracyNumber, summary, counted);
         voice?.say(words(summary), mood);
       }),
     failed: () =>
       afterSpin(() => {
         chips?.stop();
-        counts?.remove();
+        dropStats();
         voice?.say(texts.failed, 'neutral');
       }),
   };
 }
 
 export function mountGameOver(input: GameOverInput): GameOverView {
+  // A dev preview shows it again: the last one goes, its card too.
+  input.main.querySelector(':scope > .ln-ext-end')?.remove();
+  input.main.querySelector('.ln-ext-end__top')?.remove();
+  input.main.querySelector('.ln-ext-end__fold--unfold')?.remove();
   const layer = buildLayer(input);
-  setData(input.main, 'cdcEnd', '');
+  setData(input.main, 'lnExtEnd', '');
   input.main.append(layer.root);
-  followBoard(layer, input);
-  listen(layer);
-  // What the card shows waits for it to come in.
+  foldOnClick(input.main);
+  followPage(layer, input);
+  // What the card shows waits for the badges to settle.
   const settled = new Promise<void>(resolve => {
     setTimeout(() => {
-      layer.root.classList.toggle('cdc-end--settled', true);
+      layer.root.classList.toggle('ln-ext-end--settled', true);
       resolve();
     }, SETTLE_MS);
   });

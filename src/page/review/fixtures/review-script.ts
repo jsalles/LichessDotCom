@@ -26,7 +26,9 @@ export interface Step {
 const element = (selector: string): Element | null => document.querySelector(selector);
 
 function dispatch(selector: string, type: string, clientX = 0): void {
-  element(selector)?.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX }));
+  const target = element(selector);
+  if (!target) throw new Error(`No element matches ${selector}`);
+  target.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX }));
 }
 
 /** Clicks what `selector` finds, then lets the page run for `wait` ms. */
@@ -76,6 +78,8 @@ export interface Scenario {
   readonly serverAnalysis?: boolean;
   /** Signed out: the masters database refuses every lookup. */
   readonly signedOut?: boolean;
+  /** The tree's root ply, as Lichess has it for a game from a position: 0 unless given. */
+  readonly rootPly?: number;
   readonly steps: readonly Step[];
 }
 
@@ -106,6 +110,8 @@ function stubNetwork(game: FixtureGame, scenario: Scenario): void {
     'fetch',
     vi.fn<(url: string) => Promise<Response>>(async url => {
       if (url.startsWith('/game/export/')) return Response.json(exportFor(game, scenario));
+      // The opening theory's study, with no chapter: no move of the game has theory.
+      if (url.startsWith('/api/study/')) return new Response('');
       // The cloud knows the first two positions only.
       const index = game.nodes.findIndex(node => url.includes(encodeURIComponent(node.fen)));
       if (index < 0 || index > 1) return new Response('', { status: 404 });
@@ -170,17 +176,19 @@ export function setUp(scenario: Scenario): Driver {
   const root = document.documentElement;
   root.lang = scenario.lang;
   localStorage.clear();
-  // The original's storage keys and format, spelled out rather than taken from
-  // the port: a change to them would orphan the caches users have.
-  localStorage.setItem('cdc-coach', String(game.coach));
-  const positions = scenario.synthetic ? game.nodes.slice(0, 1) : game.nodes;
+  // The storage keys and format, spelled out rather than taken from the port: a
+  // change to them orphans the caches users have (v2 left the original's v1 behind).
+  localStorage.setItem('ln-ext-coach', String(game.coach));
+  const shift = scenario.rootPly ?? 0;
+  const nodes = game.nodes.map(node => ({ ...node, ply: node.ply + shift }));
+  const positions = scenario.synthetic ? nodes.slice(0, 1) : nodes;
   if (scenario.cached)
     localStorage.setItem(
-      `cdc-review:${game.id}:${positions.length}:v1`,
+      `ln-ext-review:${game.id}:${positions.length}:v3`,
       JSON.stringify(z.encode(z.array(StoredRecordCodec), [...game.records])),
     );
   const id = scenario.synthetic ? 'synthetic' : game.id;
-  history.pushState({}, '', scenario.synthetic ? '/analysis' : `/${game.id}`);
+  history.pushState({}, '', scenario.synthetic ? '/analysis' : `/game/${game.id}`);
   const ctrl = fakeController({
     id,
     positions,
@@ -192,7 +200,7 @@ export function setUp(scenario: Scenario): Driver {
   });
   mountFakePage(ctrl);
   document.head.innerHTML =
-    '<style>.cdc-review__graph, #cdc-review-graph { padding: 4px 8px } .cdc-bubble__sub { line-height: 18px }</style>';
+    '<style>.ln-ext-review__graph, #ln-ext-review-graph { padding: 4px 8px } .ln-ext-bubble__sub { line-height: 18px }</style>';
   Object.assign(window, {
     site: {
       analysis: ctrl,
@@ -226,7 +234,7 @@ export interface ScenarioHooks {
 }
 
 /** Runs the script, and what the review shows after each step, by the step's name. */
-export async function runScenario(
+async function runScenario(
   scenario: Scenario,
   { boot, arrows }: ScenarioHooks,
 ): Promise<Record<string, ReviewSnapshot>> {
@@ -237,14 +245,15 @@ export async function runScenario(
     if (state !== null) posted.push(state);
   });
   const cacheKey = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).find(
-    key => key?.startsWith('cdc-review:'),
+    key => key?.startsWith('ln-ext-review:'),
   );
   boot();
   const snapshots: Record<string, ReviewSnapshot> = {};
   for (const step of scenario.steps) {
     await step.run(driver);
     const key =
-      cacheKey ?? `cdc-review:${fixtureGame(scenario.game).id}:${driver.ctrl.mainline.length}:v1`;
+      cacheKey ??
+      `ln-ext-review:${fixtureGame(scenario.game).id}:${driver.ctrl.mainline.length}:v3`;
     snapshots[step.name] = snapshotReview({
       arrows: arrows(),
       coach: `${posted.length} ${posted.at(-1) ?? ''}`,

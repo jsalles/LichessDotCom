@@ -1,62 +1,89 @@
-/* ---- Voice bar and crosstable --- */
+/* ---- What sits over the panel --- */
 
 /* Lichess's voice input (#voice-bar, with the "voice move" preference) and the players'
  * crosstable (in .round__underboard, under the board) join the moves' panel: the bar on top, as
  * in Lichess's own column, the crosstable under the move buttons. The moves make room for them,
- * keyed on `data-cdc-has` (content/layout/has-flags.ts), by their measured heights
- * (content/layout/moves-extras-height.ts). */
+ * keyed on `data-ln-ext-has` (content/layout/has-flags.ts), by their measured heights
+ * (content/layout/moves-extras-height.ts). From 1020px the crosstable and the keyboard-move
+ * input stand over the controls, at the panel's bottom, and the part on show leaves all three
+ * their room (`--ln-ext-panel-bottom`, panel-tabs.css). */
+
+main.round #voice-bar {
+  grid-area: moves !important;
+  align-self: start;
+  z-index: 3;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--ln-ext-border);
+  border-radius: 6px 6px 0 0;
+  background: var(--ln-ext-bg-panel-dark);
+}
+
+main.round #voice-status-row {
+  border-radius: 6px 6px 0 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ln-ext-text);
+  font-family: var(--ln-ext-font);
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+html[data-ln-ext-has~='round-voice'] main.round :is(i5d, rm6) {
+  padding-top: var(--ln-ext-voice-h, 0px) !important;
+}
+
+/* Only the crosstable: a signed-in player's other games stay out, as the panel has no room. */
+main.round .round__underboard {
+  display: contents !important;
+}
+
+main.round .round__underboard > :not(.crosstable) {
+  display: none !important;
+}
+
+/* In our look (theme/crosstable.css), under the move buttons. */
+main.round .round__underboard > .crosstable {
+  grid-area: moves !important;
+  align-self: end;
+  z-index: 2;
+  height: auto !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ln-ext-border) !important;
+  border-radius: 0 0 6px 6px !important;
+  background: var(--ln-ext-bg-panel) !important;
+}
+
+/* At a game's end Lichess leaves an empty one before the new one. */
+main.round .round__underboard > .crosstable:empty {
+  display: none !important;
+}
+
+/* Below 1020px the crosstable is the moves' only overlay at the bottom. */
+@media (max-width: 1019.98px) {
+  html[data-ln-ext-has~='round-crosstable'] main.round :is(i5d, rm6) {
+    padding-bottom: var(--ln-ext-crosstable-h, 0px) !important;
+  }
+}
+
+/* ---- Over the controls --- */
 
 @media (min-width: 1020px) {
-  main.round #voice-bar {
-    grid-area: moves !important;
-    align-self: start;
-    z-index: 3;
-    margin: 0 !important;
-    border-bottom: 1px solid var(--cdc-border);
-    border-radius: 6px 6px 0 0;
-    background: var(--cdc-bg-panel-dark);
-  }
-
-  main.round #voice-status-row {
-    border-radius: 6px 6px 0 0;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: var(--cdc-text);
-    font-family: var(--cdc-font);
-    font-size: 14px !important;
-    font-weight: 600;
-  }
-
-  html[data-cdc-has~='round-voice'] main.round :is(i5d, rm6) {
-    padding-top: var(--cdc-voice-h, 0px) !important;
-  }
-
-  /* Only the crosstable: a signed-in player's other games stay on Lichess's phone layout. */
-  main.round .round__underboard {
-    display: contents !important;
-  }
-
-  main.round .round__underboard > :not(.crosstable) {
-    display: none !important;
-  }
-
-  /* In our look (theme/crosstable.css), under the move buttons. */
   main.round .round__underboard > .crosstable {
+    margin-bottom: var(--ln-ext-ctrl-h) !important;
+  }
+
+  /* The keyboard-move input (a preference) goes above the crosstable, over the part on show. */
+  main.round .keyboard-move {
     grid-area: moves !important;
     align-self: end;
-    z-index: 2;
-    height: auto !important;
-    border: 0 !important;
-    border-top: 1px solid var(--cdc-border) !important;
-    border-radius: 0 0 6px 6px !important;
-    background: var(--cdc-bg-panel) !important;
+    z-index: 3;
+    margin: 0 0 calc(var(--ln-ext-ctrl-h) + var(--ln-ext-crosstable-h, 0px)) !important;
+    padding: 6px 8px;
+    border-top: 1px solid var(--ln-ext-border);
+    background: var(--ln-ext-bg-panel);
   }
+}
 
-  html[data-cdc-has~='round-crosstable'] main.round :is(i5d, rm6) {
-    padding-bottom: var(--cdc-crosstable-h, 0px) !important;
-  }
-
-  body.zenable.zen main.round .round__underboard > .crosstable {
-    display: none !important;
-  }
+body.zenable.zen main.round .round__underboard > .crosstable {
+  display: none !important;
 }

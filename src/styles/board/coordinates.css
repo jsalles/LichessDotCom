@@ -6,74 +6,83 @@ coords {
   opacity: 1 !important;
 }
 
-/* Mobile only (desktop always draws them outside): ranks top-left, files bottom-right, in the
- * opposite square's color. */
+/* Inside below 1020px, and on a desktop too when that's the user's pick (`coords-in` in
+ * `data-ln-ext-prefs`, content/layout/lichess-prefs.ts): ranks top-left, files bottom-right, in
+ * the opposite square's color, or a pack's (content/packs/apply.ts). From 799.3px Lichess draws
+ * "outside" ones past the board's edge, off a board as wide as the screen and under its bar. */
+body:is(.coords-in, .coords-out) .is2d coords .coord-dark,
+body:is(.coords-in, .coords-out) .is2d coords.files .coord-dark {
+  color: var(---cg-ccw) !important;
+}
+
+body:is(.coords-in, .coords-out) .is2d coords .coord-light,
+body:is(.coords-in, .coords-out) .is2d coords.files .coord-light {
+  color: var(---cg-ccb) !important;
+}
+
+/* Ranks move to the left edge, which puts each on the opposite color. */
+body:is(.coords-in, .coords-out) .is2d coords.ranks .coord-dark {
+  color: var(---cg-ccb) !important;
+}
+
+body:is(.coords-in, .coords-out) .is2d coords.ranks .coord-light {
+  color: var(---cg-ccw) !important;
+}
+
+body:is(.coords-in, .coords-out) coords.ranks {
+  left: 0 !important;
+  right: auto !important;
+  top: 0 !important;
+  width: 12.5% !important;
+  height: 100% !important;
+}
+
+body:is(.coords-in, .coords-out) coords.ranks coord {
+  transform: none !important;
+  padding: 0.25em 0 0 0.3em;
+  text-align: left;
+}
+
+body:is(.coords-in, .coords-out) coords.files {
+  bottom: 0 !important;
+  left: 0 !important;
+  height: auto !important;
+}
+
+/* Same 0.25em inset as the ranks. */
+body:is(.coords-in, .coords-out) coords.files coord {
+  padding: 0 0.3em 0.25em 0 !important;
+  text-align: right;
+}
+
 @media (max-width: 1019.98px) {
-  body.coords-in .is2d coords .coord-dark,
-  body.coords-in .is2d coords.files .coord-dark {
-    color: var(---cg-ccw) !important;
-  }
-
-  body.coords-in .is2d coords .coord-light,
-  body.coords-in .is2d coords.files .coord-light {
-    color: var(---cg-ccb) !important;
-  }
-
-  /* Ranks move to the left edge, which puts each on the opposite color. */
-  body.coords-in .is2d coords.ranks .coord-dark {
-    color: var(---cg-ccb) !important;
-  }
-
-  body.coords-in .is2d coords.ranks .coord-light {
-    color: var(---cg-ccw) !important;
-  }
-
-  body.coords-in coords.ranks {
-    left: 0 !important;
-    right: auto !important;
-    top: 0 !important;
-    width: 12.5% !important;
-    height: 100% !important;
-  }
-
-  body.coords-in coords.ranks coord {
-    transform: none !important;
-    padding: 0.25em 0 0 0.3em;
-    text-align: left;
-  }
-
-  body.coords-in coords.files {
-    bottom: 0 !important;
-    left: 0 !important;
-    height: auto !important;
-  }
-
-  /* Same 0.25em inset as the ranks. */
-  body.coords-in coords.files coord {
-    padding: 0 0.3em 0.25em 0 !important;
-    text-align: right;
+  /* Lichess's room for the files below an "outside" board. */
+  body.coords-out .main-board {
+    margin-bottom: 0;
   }
 }
 
-/* Below 1020px "outside" coordinates stay where Lichess puts them: moved left of the board,
- * they fell off phone screens. Inside, a pack's board colors them (content/packs/apply.ts). */
-
-/* Desktop: always outside. Lichess swaps `coords-out` for `coords-in` while its eval gauge
- * shows, so they jumped in and out between moves. Layouts leave room for both classes. */
+/* Desktop: outside, unless the user picked inside. Lichess swaps `coords-out` for `coords-in`
+ * while its eval gauge shows, so they jumped in and out between moves: the class says nothing
+ * of the pick. Layouts leave room for both classes. */
 @media (min-width: 1020px) {
-  body:is(.coords-in, .coords-out) {
-    --cdc-coords-size: clamp(13px, 1.7vh, 16px);
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) {
+    --ln-ext-coords-size: clamp(13px, 1.7vh, 16px);
   }
 
-  body:is(.coords-in, .coords-out) coords {
-    font-size: var(--cdc-coords-size) !important;
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) coords {
+    font-size: var(--ln-ext-coords-size) !important;
   }
 
-  body:is(.coords-in, .coords-out) .is2d coords coord {
-    color: var(--cdc-text-dim) !important;
+  html:not([data-ln-ext-prefs~='coords-in'])
+    body:is(.coords-in, .coords-out)
+    .is2d
+    coords
+    :is(coord, .coord-dark, .coord-light) {
+    color: var(--ln-ext-text-dim) !important;
   }
 
-  body:is(.coords-in, .coords-out) coords.ranks {
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) coords.ranks {
     top: 0 !important;
     left: calc(-0.6em - 10px) !important;
     right: auto !important;
@@ -82,13 +91,14 @@ coords {
     text-align: center;
   }
 
-  body:is(.coords-in, .coords-out) coords.ranks coord {
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) coords.ranks coord {
     padding: 0 !important;
     transform: translateY(42%) !important;
+    text-align: inherit;
   }
 
   /* As far below the squares as the ranks stand left of them. */
-  body:is(.coords-in, .coords-out) coords.files {
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) coords.files {
     top: calc(100% + 6px) !important;
     bottom: auto !important;
     left: 0 !important;
@@ -97,12 +107,13 @@ coords {
     text-align: center !important;
   }
 
-  body:is(.coords-in, .coords-out) coords.files coord {
+  html:not([data-ln-ext-prefs~='coords-in']) body:is(.coords-in, .coords-out) coords.files coord {
     padding: 0 !important;
+    text-align: inherit;
   }
 
   /* The margin Lichess gives an "outside" board, for the files. */
-  body.coords-in .main-board {
+  html:not([data-ln-ext-prefs~='coords-in']) body.coords-in .main-board {
     margin-bottom: 12px;
   }
 }
@@ -110,34 +121,39 @@ coords {
 /* ---- Eval bar --- */
 
 /* Lichess's eval bar drawn like the Game Review's, the score from content/analysis/eval-gauge.ts.
- * Registered so it slides. Lichess flips it for Black, which would flip the score: turn the
- * gradient instead. */
-@property --eval-percent {
+ * Lichess registers its --eval-percent (Black's share) as not inherited: ours copies it for the
+ * fill, and slides. Lichess flips the bar for Black, which would flip the score: turn the fill. */
+@property --ln-ext-gauge-black {
   syntax: '<percentage>';
   inherits: true;
   initial-value: 50%;
 }
 
 .eval-gauge {
+  --ln-ext-gauge-black: var(--eval-percent, 50%);
   box-sizing: border-box;
-  width: var(--cdc-gauge-w, 15px) !important;
+  width: var(--ln-ext-gauge-w, 15px) !important;
   overflow: hidden;
-  border-radius: 3px !important;
-  background: linear-gradient(
-    to bottom,
-    #403d39 var(--eval-percent),
-    #fff var(--eval-percent)
-  ) !important;
-  transition: --eval-percent 0.3s ease !important;
+  border-radius: 6px !important;
+  background: #3a393e !important;
+  transition: --ln-ext-gauge-black 0.3s ease !important;
+}
+
+/* White's share, rounded at the frontier too. */
+.eval-gauge::before {
+  content: '';
+  position: absolute;
+  inset: var(--ln-ext-gauge-black) 0 0;
+  border-radius: 6px;
+  background: var(--ln-ext-white);
 }
 
 .eval-gauge.reverse {
   transform: none !important;
-  background: linear-gradient(
-    to top,
-    #403d39 var(--eval-percent),
-    #fff var(--eval-percent)
-  ) !important;
+}
+
+.eval-gauge.reverse::before {
+  inset: 0 0 var(--ln-ext-gauge-black);
 }
 
 .eval-gauge tick {
@@ -145,24 +161,27 @@ coords {
 }
 
 .eval-gauge::after {
-  content: attr(data-cdc-eval) !important;
+  content: attr(data-ln-ext-eval) !important;
   inset: auto 0 !important;
   bottom: 5px !important;
   box-shadow: none !important;
   border-radius: 0 !important;
-  color: #403d39;
-  font-family: var(--cdc-font);
+  color: #3a393e;
+  font-family: var(--ln-ext-font);
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
   text-align: center;
 }
 
-.eval-gauge:is([data-cdc-lead='black']:not(.reverse), [data-cdc-lead='white'].reverse)::after {
+.eval-gauge:is(
+    [data-ln-ext-lead='black']:not(.reverse),
+    [data-ln-ext-lead='white'].reverse
+  )::after {
   top: 5px !important;
   bottom: auto !important;
 }
 
-.eval-gauge[data-cdc-lead='black']::after {
-  color: #fff;
+.eval-gauge[data-ln-ext-lead='black']::after {
+  color: var(--ln-ext-white);
 }

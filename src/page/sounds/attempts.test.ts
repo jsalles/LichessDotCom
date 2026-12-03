@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod/mini';
-import { SquareSchema } from '#shared/chess/square-schema.ts';
+import { SquareSchema } from '#shared/testing/square-schema.ts';
 import { squareCoords } from '#shared/chess/squares.ts';
 import type { Color, Square } from '#shared/chess/types.ts';
 import { queryOne } from '#shared/dom.ts';
 import { SOUND_NAMES } from '#shared/sounds.ts';
 import { watchMoveAttempts } from './attempts.ts';
-import { addSquare, ColorSchema, renderBoard } from './fixtures/boards.ts';
+import { addSquare, ColorSchema, renderBoard } from '#shared/testing/boards.ts';
 import { fakeSoundPlayer } from './fixtures/sound-player.ts';
 import { hookSoundPlayer } from './player.ts';
 import { squareFromPoint } from './pointer-square.ts';
@@ -98,7 +98,7 @@ describe('move attempts', () => {
   it.each(attempts)('$name: plays what the original played', async attempt => {
     const { sound, calls } = fakeSoundPlayer();
     const session = createSession();
-    hookSoundPlayer(sound, new Map(SOUND_NAMES.map(name => [name, `blob:${name}`])), session);
+    hookSoundPlayer(sound, new Map(SOUND_NAMES.map(name => [name, [`blob:${name}`]])), session);
     stop = watchMoveAttempts(session);
     let board = placeBoard(renderBoard(attempt));
     for (const step of attempt.steps) {
@@ -127,7 +127,7 @@ describe('move attempts', () => {
   it('stays silent in the board editor, where a piece goes anywhere', async () => {
     const { sound, calls } = fakeSoundPlayer();
     const session = createSession();
-    hookSoundPlayer(sound, new Map(SOUND_NAMES.map(name => [name, `blob:${name}`])), session);
+    hookSoundPlayer(sound, new Map(SOUND_NAMES.map(name => [name, [`blob:${name}`]])), session);
     stop = watchMoveAttempts(session);
     const board = placeBoard(
       renderBoard({ placement: '4k3/8/8/8/8/8/4P3/4K3', orientation: 'white' }),
@@ -152,6 +152,26 @@ describe('move attempts', () => {
     addSquare(board, 'current-premove', 'e4');
     await vi.advanceTimersByTimeAsync(150);
     expect(session.lastPieces?.size).toBe(3);
+  });
+
+  // Chessground hides a selection's mark once the piece is let go, and keeps it to reuse.
+  it.each([
+    { selection: 'shown', display: '', played: [['play', 'ln-ext-premove', undefined]] },
+    { selection: 'hidden', display: 'none', played: [] },
+  ])('takes a click for a move only with a selection $selection', async ({ display, played }) => {
+    const { sound, calls } = fakeSoundPlayer();
+    const session = createSession();
+    hookSoundPlayer(sound, new Map(SOUND_NAMES.map(name => [name, [`blob:${name}`]])), session);
+    stop = watchMoveAttempts(session);
+    const board = placeBoard(
+      renderBoard({ placement: '4k3/8/8/8/8/8/4P3/4K3', orientation: 'white', selected: 'e2' }),
+    );
+    const selection = queryOne(board, 'square.selected', HTMLElement);
+    selection?.style.setProperty('display', display);
+    press('pointerdown', pointAt('e4', 'white'), board, 0);
+    addSquare(board, 'current-premove', 'e4');
+    await vi.advanceTimersByTimeAsync(150);
+    expect(calls).toEqual(played);
   });
 });
 

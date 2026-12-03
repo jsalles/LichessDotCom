@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="size" content="1280x800">
+<meta name="languages" content="en,fr">
+<script>document.documentElement.lang = location.hash.slice(1) || 'en';</script>
+<link rel="stylesheet" href="store.css">
+<style>
+  body {
+    --w: 1280px;
+    --h: 800px;
+    --glow-x: 0%;
+    --glow-y: 40%;
+    --glow2-x: 80%;
+    --glow2-y: 10%;
+  }
+
+  header {
+    top: 80px;
+    left: 60px;
+    width: 430px;
+  }
+
+  h1 {
+    font-size: 54px;
+  }
+
+  .points {
+    margin-top: 12px;
+  }
+
+  .ember {
+    top: 40px;
+    left: 560px;
+    width: 500px;
+    transform: rotate(-6deg);
+  }
+
+  .blossom {
+    top: 56px;
+    left: 800px;
+    width: 460px;
+    transform: rotate(5deg);
+  }
+
+  .wood {
+    top: 270px;
+    left: 590px;
+    width: 540px;
+    transform: rotate(-1deg);
+  }
+
+  /* The settings' pickers, cut out of their page: a few of the boards, the custom one first,
+     then the extension's piece sets. */
+  .boards {
+    top: 562px;
+    left: 474px;
+    display: grid;
+    grid-template-columns: repeat(5, 70px);
+    gap: 6px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #121214f2;
+    box-shadow: 0 0 0 1px #ffffff26, 0 26px 60px #000000b8, 0 8px 20px #00000080;
+    transform: rotate(-2deg);
+  }
+
+  .boards img {
+    width: 70px;
+    border-radius: 9px;
+  }
+
+  .boards img:first-child {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .boards .pieces {
+    border-radius: 0;
+  }
+
+  /* A few of the settings' color themes, each with its light and dark orbs. */
+  .themes {
+    top: 560px;
+    left: 902px;
+    display: grid;
+    grid-template-columns: repeat(3, 112px);
+    gap: 6px;
+    padding: 12px;
+    border-radius: 16px;
+    background: #0e0e10f2;
+    box-shadow: 0 0 0 1px #ffffff26, 0 26px 60px #000000b8, 0 8px 20px #00000080;
+    transform: rotate(2deg);
+  }
+
+  .themes img {
+    width: 112px;
+  }
+
+  .fennec {
+    top: 372px;
+    left: 1124px;
+    height: 160px;
+  }
+
+  .frog {
+    top: 646px;
+    left: 60px;
+    height: 126px;
+  }
+</style>
+
+<header>
+  <span class="pill"><span lang="en">Make it yours</span><span lang="fr">À votre goût</span></span>
+  <h1 lang="en">Your colors, your board, <em>your sounds</em></h1>
+  <h1 lang="fr">Vos couleurs, votre plateau, <em>vos sons</em></h1>
+  <p class="sub" lang="en">Pick a look or build your own: it follows you on every page.</p>
+  <p class="sub" lang="fr">Choisissez un style ou créez le vôtre : il vous suit sur chaque page.</p>
+  <ul class="points" lang="en">
+    <li><span class="tile purple i-paint"></span><span>Color themes<small>Each in light and dark, or make your own</small></span></li>
+    <li><span class="tile cyan i-grid"></span><span>Boards<small>Ours, Lichess’s, or one you draw</small></span></li>
+    <li><span class="tile orange i-music"></span><span>Pieces &amp; sounds<small>Ours, Lichess’s, or a pack you import</small></span></li>
+  </ul>
+  <ul class="points" lang="fr">
+    <li><span class="tile purple i-paint"></span><span>Thèmes de couleur<small>Chacun en clair et en sombre, ou le vôtre</small></span></li>
+    <li><span class="tile cyan i-grid"></span><span>Plateaux<small>Les nôtres, ceux de Lichess, ou celui que vous dessinez</small></span></li>
+    <li><span class="tile orange i-music"></span><span>Pièces et sons<small>Les nôtres, ceux de Lichess, ou un pack que vous importez</small></span></li>
+  </ul>
+</header>
+
+<div class="window ember">
+  <p><span>lichess.org<b>/training</b></span></p>
+  <img lang="en" src="shots/theme-puzzle-ember-en.webp">
+  <img lang="fr" src="shots/theme-puzzle-ember-fr.webp">
+</div>
+<div class="window blossom">
+  <p><span>lichess.org</span></p>
+  <img lang="en" src="shots/theme-home-blossom-en.webp">
+  <img lang="fr" src="shots/theme-home-blossom-fr.webp">
+</div>
+<div class="window wood">
+  <p><span>lichess.org<b>/game/HmLzqg5C/black</b></span></p>
+  <img lang="en" src="shots/wood-game-en.webp">
+  <img lang="fr" src="shots/wood-game-fr.webp">
+</div>
+
+<div class="boards">
+  <img src="shots/board-custom.webp">
+  <img src="shots/board-materials-burl.webp">
+  <img src="shots/board-backlit-midnight.webp">
+  <img src="shots/board-materials-portoro.webp">
+  <img src="shots/board-tone-ember.webp">
+  <img src="shots/board-materials-padauk.webp">
+  <img src="shots/board-materials-marble.webp">
+  <img src="shots/board-backlit-amethyst.webp">
+  <img src="shots/board-materials-cocobolo.webp">
+  <img src="shots/board-materials-zellige.webp">
+  <img class="pieces" src="shots/pieces-mochi.webp">
+  <img class="pieces" src="shots/pieces-poppy.webp">
+  <img class="pieces" src="shots/pieces-bop.webp">
+  <img class="pieces" src="shots/pieces-pebble.webp">
+  <img class="pieces" src="shots/pieces-loop.webp">
+</div>
+<div class="themes">
+  <img src="shots/theme-neo.webp">
+  <img src="shots/theme-ember.webp">
+  <img src="shots/theme-grove.webp">
+  <img src="shots/theme-blossom.webp">
+  <img src="shots/theme-iris.webp">
+  <img src="shots/theme-aurora.webp">
+</div>
+
+<img class="coach fennec" src="coaches/coach-2-delight.webp">
+<img class="coach frog" src="coaches/coach-5-happy.webp">

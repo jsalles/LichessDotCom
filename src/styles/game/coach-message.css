@@ -1,0 +1,194 @@
+/* ---- Coach's word before the first move --- */
+
+/* Lichess's message over the moves ("You play the white pieces"), said by the coach, or the
+   computer's robot (content/game/coach-message.ts), in the Game Review's coach card
+   (review/bubble.css): the coach standing on its bottom edge, its words beside it. Its icon's
+   place shows the mascot's still from the first paint; the live one, drawn over it once built,
+   hides it (`data-ln-ext-live`). */
+.ln-ext-message-coach {
+  display: none;
+}
+
+main.round .round__app .message {
+  --ln-ext-coach-h: 114px;
+  position: relative;
+  display: flex !important;
+  align-items: flex-end;
+  /* Room for its arms at its sides (the fox's reach the farthest): the card cuts it only at
+     its feet and over its hops. */
+  gap: 18px;
+  height: 136px;
+  box-sizing: border-box;
+  /* Lichess gives it a basis of its own, shorter. */
+  flex: none !important;
+  /* In from the panel's sides as its controls are. */
+  margin: 8px 8px 0 !important;
+  padding: 0 14px 0 24px !important;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ln-ext-bg-raised) !important;
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+/* The still: the coach picked at boot (data-ln-ext-coach), or the robot of the game's level. */
+main.round .round__app .message::before {
+  content: '' !important;
+  flex: none;
+  /* The stills' own shape (124 × 114), so the live one lands on its still exactly. */
+  width: calc(var(--ln-ext-coach-h) * 124 / 114);
+  height: var(--ln-ext-coach-h);
+  margin: 0 !important;
+  background: bottom center / auto 100% no-repeat;
+  /* Lichess dims its icon: the still must look as the live one will. */
+  opacity: 1 !important;
+  /* Its glyph is drawn as a Hugeicon's mask (theme/hugeicons/paint.css), which hid the still. */
+  mask: none;
+}
+
+html[data-ln-ext-coach='1'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-1.webp');
+}
+html[data-ln-ext-coach='2'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-2.webp');
+}
+html[data-ln-ext-coach='3'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-3.webp');
+}
+html[data-ln-ext-coach='4'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-4.webp');
+}
+html[data-ln-ext-coach='5'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-5.webp');
+}
+html[data-ln-ext-coach='6'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-6.webp');
+}
+html[data-ln-ext-coach='7'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-7.webp');
+}
+html[data-ln-ext-coach='8'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-8.webp');
+}
+html[data-ln-ext-coach='9'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-9.webp');
+}
+html[data-ln-ext-coach='10'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-10.webp');
+}
+html[data-ln-ext-coach='11'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-11.webp');
+}
+html[data-ln-ext-coach='12'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-12.webp');
+}
+html[data-ln-ext-coach='13'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-13.webp');
+}
+html[data-ln-ext-coach='14'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-14.webp');
+}
+html[data-ln-ext-coach='15'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-15.webp');
+}
+html[data-ln-ext-coach='16'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-16.webp');
+}
+html[data-ln-ext-coach='17'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-17.webp');
+}
+html[data-ln-ext-coach='18'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-18.webp');
+}
+html[data-ln-ext-coach='19'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-19.webp');
+}
+html[data-ln-ext-coach='20'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-20.webp');
+}
+html[data-ln-ext-coach='21'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-21.webp');
+}
+html[data-ln-ext-coach='22'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-22.webp');
+}
+html[data-ln-ext-coach='23'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-23.webp');
+}
+html[data-ln-ext-coach='24'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-24.webp');
+}
+html[data-ln-ext-coach='25'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-25.webp');
+}
+html[data-ln-ext-coach='26'] main.round .round__app .message::before {
+  background-image: url('chrome-extension://__MSG_@@extension_id__/img/coaches/mascot-26.webp');
+}
+
+/* The robot's still has room above its framing, for its antennas (theme/base.css). */
+html[data-ln-ext-ai] main.round .round__app .message::before {
+  height: calc(var(--ln-ext-coach-h) * 1.5);
+  background-image: var(--ln-ext-computer-portrait);
+}
+
+/* With no coach (coach-avatar.css), nor the computer's robot: the card holds its words alone. */
+html[data-ln-ext-coach='none'] main.round .round__app .message {
+  height: auto;
+  padding: 14px 18px !important;
+}
+
+html[data-ln-ext-coach='none'] main.round .round__app .message::before {
+  display: none !important;
+}
+
+main.round .round__app .message[data-ln-ext-live]::before {
+  background-image: none !important;
+}
+
+/* The live one, exactly over the still. Its canvas spills past the still's sides, for the arms
+   the still cuts, and above it, for its hops, as the review's (review/bubble.css), but comes in
+   cut as the still is, then opens out. */
+main.round .round__app .message > .ln-ext-message-coach {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  display: block;
+  width: calc(var(--ln-ext-coach-h) * 124 / 114);
+  height: var(--ln-ext-coach-h);
+}
+
+main.round .round__app .message > .ln-ext-message-coach canvas {
+  top: -50%;
+  left: -40%;
+  width: 180%;
+  height: 150%;
+  clip-path: inset(calc(100% / 3) calc(100% * 2 / 9) 0);
+  transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s !important;
+}
+
+main.round .round__app .message[data-ln-ext-live] > .ln-ext-message-coach canvas {
+  clip-path: inset(0);
+}
+
+/* Its words, as the review's remark on the card. */
+main.round .round__app .message > div:not(.ln-ext-mascot) {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  color: var(--ln-ext-neutral-13);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+main.round .round__app .message strong {
+  display: block;
+  /* Lichess's mobile layout sets it apart from the line before. */
+  margin: 2px 0 0 !important;
+  color: var(--ln-ext-text-strong);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+main.round .round__app .message br {
+  display: none;
+}

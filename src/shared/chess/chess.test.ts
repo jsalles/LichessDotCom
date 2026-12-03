@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   attackers,
+  checkmate,
   colorLetter,
   COLORS,
   fenTurn,
   isAttacked,
+  isInCheck,
+  isLightSquare,
+  kingSquare,
   parseFen,
   parsePlacement,
   parseSquare,
@@ -15,6 +19,7 @@ import {
   sideToMove,
   squareAt,
   squareCoords,
+  type Square,
 } from './index.ts';
 
 describe('squares', () => {
@@ -26,6 +31,13 @@ describe('squares', () => {
     expect(squareCoords('e4')).toEqual([4, 3]);
     expect(parseSquare('e2e4')).toBe('e2');
     expect(parseSquare('z9')).toBeNull();
+  });
+
+  it('tell the light ones from the dark, a1 dark', () => {
+    const dark: readonly Square[] = ['a1', 'c1', 'b2', 'd4', 'h8'];
+    const light: readonly Square[] = ['b1', 'h1', 'a8', 'e4', 'g8'];
+    expect(dark.filter(square => isLightSquare(square))).toEqual([]);
+    expect(light.filter(square => isLightSquare(square))).toEqual(light);
   });
 });
 
@@ -102,5 +114,40 @@ describe('attackers', () => {
     expect(attackers(board, 'e6', 'white')).toEqual(['knight']);
     expect(attackers(board, 'd1', 'white').toSorted()).toEqual(['king', 'queen']);
     expect(attackers(board, 'd3', 'white')).toEqual(['king']);
+  });
+});
+
+describe('checks', () => {
+  it('finds the king and whether it is attacked', () => {
+    const board = parsePlacement('4k3/8/8/8/8/8/8/4R1K1');
+    expect(kingSquare(board, 'black')).toBe('e8');
+    expect(isInCheck(board, 'black')).toBe(true);
+    expect(isInCheck(board, 'white')).toBe(false);
+    expect(isInCheck(parsePlacement('8/8/8/8/8/8/8/4R3'), 'black')).toBe(false);
+  });
+});
+
+describe('checkmate', () => {
+  it('names the mated king and the piece that moved to mate it', () => {
+    const scholar = {
+      fen: 'r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4',
+      san: 'Qxf7#',
+      uci: 'h5f7',
+    };
+    expect(checkmate(scholar)).toEqual({ king: 'e8', by: 'f7' });
+    expect(checkmate({ ...scholar, san: 'Qxf7+' })).toBeNull();
+    expect(checkmate(null)).toBeNull();
+  });
+
+  it('gives a discovered mate to the piece uncovered', () => {
+    const discovered = { fen: 'R6k/6pp/4N3/8/8/8/8/7K b - - 1 1', san: 'Ne6#', uci: 'd8e6' };
+    expect(checkmate(discovered)).toEqual({ king: 'h8', by: 'a8' });
+  });
+
+  it('names no piece where nothing attacks the king', () => {
+    expect(checkmate({ fen: 'k7/8/8/8/8/8/8/K7 b - - 0 1', san: 'Qa2#' })).toEqual({
+      king: 'a8',
+      by: null,
+    });
   });
 });

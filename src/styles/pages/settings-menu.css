@@ -1,0 +1,125 @@
+/* ---- The settings' links in the account menu (content/settings/menu.ts) --- */
+
+/* Ours, then a link for each of the settings' pages under it, always shown: each page is a
+ * click away from every account page. A page's tile is its link's, and its title's
+ * (menu-titles.css). */
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-link,
+main.account .ln-ext-settings {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/settings-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='appearance'],
+main.account .ln-ext-settings[data-ln-ext-page='appearance'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/paint-board.svg');
+  --ln-ext-nav-color: var(--ln-ext-pink);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='board'],
+main.account .ln-ext-settings[data-ln-ext-page='board'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/chess-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-green);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='coach'],
+main.account .ln-ext-settings[data-ln-ext-page='coach'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/mentoring.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='analysis'],
+main.account .ln-ext-settings[data-ln-ext-page='analysis'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/ai-search-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='play'],
+main.account .ln-ext-settings[data-ln-ext-page='play'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/flash.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='profile'],
+main.account .ln-ext-settings[data-ln-ext-page='profile'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/user-circle.svg');
+  --ln-ext-nav-color: var(--ln-ext-yellow);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='backup'],
+main.account .ln-ext-settings[data-ln-ext-page='backup'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/database-restore.svg');
+  --ln-ext-nav-color: var(--ln-ext-blue);
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='support'],
+main.account .ln-ext-settings[data-ln-ext-page='support'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/favourite.svg');
+  --ln-ext-nav-color: var(--ln-ext-pink);
+}
+
+/* The extension's own pages, Backup and Support, a step below those of what it changes. */
+@media (min-width: 800.02px) {
+  .subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink[data-ln-ext-page='backup'] {
+    margin-top: 12px !important;
+  }
+}
+
+/* Open, our link heads its pages: bright, without the picked row's fill, which goes to the
+ * page's link. */
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-link[data-ln-ext-open] {
+  color: var(--ln-ext-text-strong) !important;
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-link[data-ln-ext-open]::before {
+  background-color: color-mix(in srgb, var(--ln-ext-nav-color) 32%, transparent);
+}
+
+/* Indented under our link's tile, a line down from it. */
+.ln-ext-settings-sub__links {
+  position: relative;
+  padding-inline-start: 32px;
+}
+
+.ln-ext-settings-sub__links::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 22px;
+  inset-inline-start: 24px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ln-ext-border);
+}
+
+/* Smaller than Lichess's links: a smaller tile, its glyph centered where theirs is. */
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink {
+  gap: 10px;
+  padding: 5px 12px 5px 8px !important;
+  font-size: 14px;
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink::before {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink::after,
+.subnav[data-ln-ext-nav~='account'] a.ln-ext-settings-sublink.active::after {
+  width: 18px !important;
+  height: 18px !important;
+  margin: -9px 0 0;
+}
+
+/* Lichess's phone menu is a row that scrolls sideways: the pages' links join it. */
+@media (max-width: 800px) {
+  .ln-ext-settings-sub,
+  .ln-ext-settings-sub__links {
+    display: contents;
+  }
+
+  .ln-ext-settings-sub__links::before {
+    content: none;
+  }
+}

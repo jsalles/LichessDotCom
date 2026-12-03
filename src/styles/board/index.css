@@ -1,3 +1,11 @@
+@import './textures.css';
+@import './piece-sets.css';
+@import './piece-rings.css';
+@import './piece-ring-sets.css';
 @import './pieces.css';
+@import './backlit.css';
 @import './shapes-promotion.css';
+@import './mate.css';
 @import './coordinates.css';
+@import './still-board.css';
+@import './board-tools.css';

@@ -12,7 +12,16 @@ const RecordFields = {
   secondLineWinChance: z.nullable(z.number()),
   // The engine's best move, in its own notation.
   best: z.nullable(z.string()),
+  // Its line from here, the best move first, cut to LINE_PLIES; caches written
+  // before lines were kept have none.
+  line: z.optional(z.array(z.string())),
 };
+
+/**
+ * The plies of a line a record keeps: enough for the trades and tactics the
+ * coach reads off it, and for a pawn taken to be won back a few moves on.
+ */
+export const LINE_PLIES = 12;
 
 /** What the review knows of a position, from White's view (the cache's format is stored.ts). */
 export const PositionRecordSchema = z.union([
@@ -20,10 +29,6 @@ export const PositionRecordSchema = z.union([
   z.object({ mate: z.number(), ...RecordFields }),
 ]);
 export type PositionRecord = z.infer<typeof PositionRecordSchema>;
-
-/** Lichess's win probability curve, from White's centipawns. */
-export const winPercent = (cp: number): number =>
-  50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
 
 /** A win probability from White's view, turned to `color`'s. */
 export const forColor = (whiteWin: number, color: Color): number =>

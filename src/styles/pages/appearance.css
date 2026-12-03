@@ -1,0 +1,363 @@
+/* ---- The settings' Appearance card (content/settings/appearance.ts) --- */
+
+/* Lichess's color scheme over the color themes. Each preview is a `[data-ln-ext-palette]`:
+   it draws itself from the palette of the theme it shows (theme/palette.css). */
+
+.ln-ext-appearance {
+  --ln-ext-setting-color: var(--ln-ext-pink);
+  --ln-ext-setting-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/paint-brush-04.svg');
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 20px;
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-appearance__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.ln-ext-appearance__label {
+  margin: 6px 0 0 !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* ---- Color schemes --- */
+
+.ln-ext-schemes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ln-ext-scheme {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 10px;
+  border: none;
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+  color: var(--ln-ext-text-dim);
+  font: 600 13.5px var(--ln-ext-font);
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.ln-ext-scheme:hover {
+  color: var(--ln-ext-text-strong);
+  transform: translateY(-2px);
+}
+
+/* The hover bridge: the strip the lift leaves, and the border (styles/hover-bridges.test.ts). */
+
+.ln-ext-scheme:hover::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3px;
+}
+
+.ln-ext-scheme[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--ln-ext-accent);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-scheme:focus-visible,
+.ln-ext-orb:focus-visible {
+  outline: 2px solid var(--ln-ext-accent);
+  outline-offset: 3px;
+}
+
+.ln-ext-scheme__preview {
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--ln-ext-lift-6);
+  container-type: inline-size;
+}
+
+/* The device's scheme: its light page, then its dark one over the right half. */
+.ln-ext-scheme__preview .ln-ext-mock + .ln-ext-mock {
+  clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%);
+}
+
+/* A page in small, in cqw of its preview: the sidebar, a board, the moves and a button. */
+.ln-ext-mock {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: 17cqw 1fr 30cqw;
+  align-items: center;
+  gap: 5cqw;
+  padding-inline-end: 5cqw;
+  background: var(--ln-ext-bg-page);
+}
+
+.ln-ext-mock i,
+.ln-ext-mock b {
+  display: block;
+  border-radius: 99px;
+}
+
+.ln-ext-mock__side {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  align-self: stretch;
+  padding: 6cqw 3cqw;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: 1px 0 var(--ln-ext-sidebar-line);
+}
+
+.ln-ext-mock__side i {
+  height: 3.4cqw;
+  background: var(--ln-ext-lift-10);
+}
+
+.ln-ext-mock__side i:first-child {
+  background: color-mix(in srgb, var(--ln-ext-accent) 55%, transparent);
+}
+
+.ln-ext-mock__board {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 1.5cqw;
+  background: var(--ln-ext-board-light);
+  box-shadow: 0 1.5cqw 4cqw var(--ln-ext-shade-30);
+}
+
+/* The dark squares, as a mask: a conic gradient's squares blur at their seams. */
+.ln-ext-mock__board::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--ln-ext-board-dark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z'/%3E%3C/svg%3E")
+    0 0 / 100% 100%;
+}
+
+.ln-ext-mock__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.6cqw;
+  padding: 4cqw 3.5cqw;
+  border-radius: 3cqw;
+  background: var(--ln-ext-bg-panel);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-mock__panel i {
+  height: 2.6cqw;
+  background: var(--ln-ext-lift-15);
+}
+
+.ln-ext-mock__panel i:nth-child(2) {
+  width: 70%;
+}
+
+.ln-ext-mock__panel b {
+  height: 5.5cqw;
+  margin-top: 2cqw;
+  background: var(--ln-ext-btn-primary);
+}
+
+/* ---- Color themes --- */
+
+.ln-ext-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.ln-ext-theme {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 14px 12px;
+  border-radius: 14px;
+  background: var(--ln-ext-bg-panel-dark);
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-theme__orbs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ln-ext-theme__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.ln-ext-theme__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ln-ext-text-strong);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Copy (a built-in theme) or edit (the user's own): quiet until the card is hovered. */
+.ln-ext-theme__action,
+.ln-ext-appearance__tool {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--ln-ext-text-dim);
+  font: 600 13px var(--ln-ext-font);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    opacity 0.15s !important;
+}
+
+.ln-ext-theme__action {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.ln-ext-theme:hover .ln-ext-theme__action {
+  opacity: 1;
+}
+
+.ln-ext-theme__action:hover:not(:disabled),
+.ln-ext-appearance__tool:hover:not(:disabled) {
+  background: var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong);
+}
+
+.ln-ext-theme__action:disabled,
+.ln-ext-appearance__tool:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+/* The themes' title, with Create and Add on its right. */
+.ln-ext-appearance__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ln-ext-appearance__row .ln-ext-appearance__label {
+  flex: 1;
+  margin: 0 !important;
+}
+
+.ln-ext-appearance__tool {
+  height: 32px;
+  padding: 0 11px;
+  box-shadow: inset 0 0 0 1px var(--ln-ext-card-border);
+}
+
+.ln-ext-appearance__tool .ln-ext-hi {
+  font-size: 16px;
+}
+
+/* A theme's palette as a pearl: its page's neutrals, its accent glowing through, a gloss. */
+.ln-ext-orb {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, #ffffffb3, #fff0 34%),
+    radial-gradient(circle at 70% 76%, var(--ln-ext-accent), transparent 64%),
+    radial-gradient(circle at 38% 32%, var(--ln-ext-neutral-7), var(--ln-ext-neutral-2) 78%);
+  box-shadow:
+    inset -5px -7px 14px var(--ln-ext-shade-30),
+    0 6px 14px var(--ln-ext-shade-35);
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    outline-color 0.2s !important;
+  outline: 2.5px solid transparent;
+  outline-offset: 4px;
+}
+
+.ln-ext-orb:hover {
+  transform: scale(1.07);
+}
+
+/* Ringed in its own accent once picked. */
+.ln-ext-orb[aria-pressed='true'] {
+  outline-color: var(--ln-ext-accent);
+}
+
+/* The scheme it's picked for, in the orb's own colors. */
+.ln-ext-orb__badge {
+  position: absolute;
+  inset-inline-end: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ln-ext-neutral-2);
+  box-shadow: 0 0 0 2px var(--ln-ext-accent);
+  color: var(--ln-ext-text-strong);
+  font-size: 14px;
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.ln-ext-orb[aria-pressed='true'] .ln-ext-orb__badge {
+  transform: scale(1);
+}
+
+/* A phone: two themes a row, their pearls smaller, rather than one a row down a long page. */
+@media (max-width: 640px) {
+  .ln-ext-themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ln-ext-theme {
+    gap: 10px;
+    padding: 14px 10px 8px;
+  }
+
+  .ln-ext-theme__orbs {
+    gap: 10px;
+  }
+
+  .ln-ext-orb {
+    width: 46px;
+    height: 46px;
+  }
+}

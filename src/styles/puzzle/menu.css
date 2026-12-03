@@ -1,0 +1,174 @@
+/* ---- Header and menu --- */
+
+/* In one panel (layout.css), Lichess's side card is the panel's header: the puzzle's details
+   at the left, the user's rating and the rated switch at the right (or the sign up button, or
+   the streak's score). Its cog (content/puzzle/menu.ts) opens it whole over the panel: the
+   game, the theme and the settings, scrolling in place. */
+@media (min-width: 1259.3px) {
+  main.puzzle .puzzle__side {
+    position: relative;
+    z-index: 3;
+    grid-area: side !important;
+    align-self: start;
+    gap: 0 !important;
+    box-sizing: border-box;
+    min-width: 0 !important;
+    max-width: none !important;
+    border-radius: 12px 12px 0 0 !important;
+    background: var(--ln-ext-bg-panel) !important;
+    box-shadow: inset 0 -1px 0 var(--ln-ext-lift-8) !important;
+    transition: box-shadow 0.2s !important;
+  }
+
+  main.puzzle .puzzle__side > * {
+    flex: none;
+    padding: 16px 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ---- Shut: one row --- */
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    /* Lichess names its own areas for these blocks. */
+    grid-template-areas: 'puzzle user' !important;
+    align-content: center;
+    align-items: center;
+    column-gap: 14px;
+    height: var(--ln-ext-head-h);
+    /* The cog's room at the right. */
+    padding: 0 64px 0 18px;
+    overflow: hidden;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__metas {
+    display: contents !important;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open)
+    main.puzzle
+    .puzzle__side
+    > :not(.puzzle__side__metas, .puzzle__side__user),
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__metas > .infos:not(.puzzle),
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user > p,
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user__rating:empty,
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user__rating__casual,
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__streak__info {
+    display: none !important;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__metas .infos.puzzle {
+    grid-area: puzzle;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user {
+    grid-area: user !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user__rating strong {
+    gap: 8px;
+    font-size: 22px !important;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user .rp {
+    font-size: 14px !important;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user > a.button {
+    padding: 8px 16px !important;
+    font-size: 13px;
+  }
+
+  html:not(.ln-ext-puzzle-menu-open) main.puzzle .puzzle__side__user .cmn-toggle-wrap {
+    margin: 0 !important;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* ---- Open: the whole card --- */
+
+  html.ln-ext-puzzle-menu-open main.puzzle .puzzle__side {
+    display: flex !important;
+    flex-direction: column;
+    max-height: var(--ln-ext-board);
+    padding: 0 18px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ln-ext-lift-15) transparent;
+    border-radius: 12px !important;
+    background: var(--ln-ext-bg-raised) !important;
+    box-shadow:
+      inset 0 0 0 1px var(--ln-ext-card-border),
+      var(--ln-ext-float-shadow, 0 18px 44px var(--ln-ext-shade-65)) !important;
+  }
+
+  html.ln-ext-puzzle-menu-open main.puzzle .puzzle__side > * + * {
+    border-top: 1px solid var(--ln-ext-lift-8) !important;
+  }
+
+  /* Room for the cog. */
+  html.ln-ext-puzzle-menu-open main.puzzle .puzzle__side > :first-child {
+    padding-inline-end: 44px !important;
+  }
+
+  main.puzzle .ln-ext-puzzle-menu {
+    z-index: 4;
+    display: flex;
+    grid-area: side;
+    align-self: start;
+    justify-self: end;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: calc((var(--ln-ext-head-h) - 36px) / 2) 14px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--ln-ext-btn-grey);
+    box-shadow: var(--ln-ext-btn-grey-shadow);
+    color: var(--ln-ext-neutral-12);
+    cursor: pointer;
+  }
+
+  main.puzzle .ln-ext-puzzle-menu:hover {
+    background: var(--ln-ext-btn-grey-hover);
+    color: var(--ln-ext-text-strong);
+  }
+
+  main.puzzle .ln-ext-puzzle-menu[data-ln-ext-open] {
+    background: var(--ln-ext-neutral-3);
+    box-shadow: inset 0 2px 5px var(--ln-ext-shade-50);
+    color: var(--ln-ext-text-strong);
+  }
+
+  /* The board tools' cog (styles/game/board-extras.css). */
+  main.puzzle .ln-ext-puzzle-menu::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/settings-01.svg') center /
+      contain no-repeat;
+  }
+}
+
+/* The cog only has a card to open in one panel. */
+@media (max-width: 1259.29px) {
+  main.puzzle .ln-ext-puzzle-menu {
+    display: none;
+  }
+}

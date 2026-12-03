@@ -1,0 +1,74 @@
+/* ---- Channels' colors --- */
+
+/* The leaderboards' color for each mode (leaderboard/), on TV's channels and the current
+ * games' (tv-games.css), at every width. The class is the channel's key, which Lichess
+ * doesn't translate. */
+main:is(.round.tv-single, .tv-games) .tv-channel {
+  --ln-ext-tv: var(--ln-ext-accent);
+  --ln-ext-tv-2: var(--ln-ext-accent-dim);
+}
+
+main:is(.round.tv-single, .tv-games) .tv-channel.best {
+  --ln-ext-tv: var(--ln-ext-purple);
+  --ln-ext-tv-2: var(--ln-ext-purple-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.bullet {
+  --ln-ext-tv: #f5a93b;
+  --ln-ext-tv-2: var(--ln-ext-orange-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.blitz {
+  --ln-ext-tv: var(--ln-ext-yellow-dark);
+  --ln-ext-tv-2: var(--ln-ext-orange-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.rapid {
+  --ln-ext-tv: var(--ln-ext-accent);
+  --ln-ext-tv-2: var(--ln-ext-accent-dim);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.classical {
+  --ln-ext-tv: #45a3f5;
+  --ln-ext-tv-2: var(--ln-ext-cyan-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.ultraBullet {
+  --ln-ext-tv: #f06a4a;
+  --ln-ext-tv-2: var(--ln-ext-red-dark);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.crazyhouse {
+  --ln-ext-tv: var(--ln-ext-cyan-dark);
+  --ln-ext-tv-2: var(--ln-ext-cyan-deep);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.chess960 {
+  --ln-ext-tv: var(--ln-ext-orange-dark);
+  --ln-ext-tv-2: var(--ln-ext-orange-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.antichess {
+  --ln-ext-tv: var(--ln-ext-pink);
+  --ln-ext-tv-2: var(--ln-ext-pink-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.atomic {
+  --ln-ext-tv: var(--ln-ext-red);
+  --ln-ext-tv-2: var(--ln-ext-red-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.threeCheck {
+  --ln-ext-tv: var(--ln-ext-cyan-darker);
+  --ln-ext-tv-2: var(--ln-ext-cyan-deep);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.kingOfTheHill {
+  --ln-ext-tv: var(--ln-ext-orange-dark);
+  --ln-ext-tv-2: var(--ln-ext-orange-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.horde {
+  --ln-ext-tv: var(--ln-ext-cyan-dark);
+  --ln-ext-tv-2: var(--ln-ext-neutral-10);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.racingKings {
+  --ln-ext-tv: var(--ln-ext-cyan);
+  --ln-ext-tv-2: var(--ln-ext-cyan-dark);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.bot {
+  --ln-ext-tv: var(--ln-ext-purple-dark);
+  --ln-ext-tv-2: var(--ln-ext-purple-darker);
+}
+main:is(.round.tv-single, .tv-games) .tv-channel.computer {
+  --ln-ext-tv: var(--ln-ext-cyan-dark);
+  --ln-ext-tv-2: var(--ln-ext-cyan-darker);
+}

@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { checkmate } from '#shared/chess/mate.ts';
 import { setHtml } from '#shared/html.ts';
 import { LegacySchema } from './fixtures/schema.ts';
-import { arrowOutline, arrowPath, squareCenter, squareOnScreen } from './geometry.ts';
-import { matedKing } from './mate.ts';
-import { arrowsMarkup, fillsMarkup, mateMarkup } from './render.ts';
+import {
+  arrowOutline,
+  arrowPath,
+  occupiedBy,
+  squareCenter,
+  squareOnScreen,
+} from '#shared/board/geometry.ts';
+import { parseFen } from '#shared/chess/fen.ts';
+import { arrowsMarkup, fillsMarkup } from './render.ts';
 // What the original script drew.
 import legacyJson from './fixtures/legacy.json' with { type: 'json' };
 
@@ -39,6 +46,22 @@ describe('arrowPath', () => {
     });
     expect(arrowPath([4.5, 6.5], [4.5, 4.5])).toEqual({ from: [4.5, 6.5], tip: [4.5, 4.5] });
   });
+
+  // After 9… Qc7 in lichess.org/hSiTwSSO, seen from Black.
+  const board = parseFen('r1b1kb1r/ppqp1ppp/4pn2/2n5/2P5/P1N1BP2/1P2N1PP/R2QKB1R w KQkq - 1 10');
+  const occupied = occupiedBy(board.board.keys(), false);
+  const path = (from: 'b5' | 'c3', to: 'b5' | 'c7') =>
+    arrowPath(squareCenter(from, false), squareCenter(to, false), occupied);
+
+  it('bends the other way round when it crosses fewer pieces', () => {
+    // By b3 and b4, empty, rather than over the pawn on c4 and the knight on c5.
+    expect(path('c3', 'b5').corner).toEqual(squareCenter('b3', false));
+  });
+
+  it('keeps the long leg first when both ways cross as many pieces', () => {
+    // The pawn on b7 one way, the knight on c5 the other.
+    expect(path('b5', 'c7').corner).toEqual(squareCenter('b7', false));
+  });
 });
 
 describe('arrowsMarkup', () => {
@@ -46,7 +69,7 @@ describe('arrowsMarkup', () => {
     const host = document.createElement('div');
     setHtml(host, arrowsMarkup([{ from, to, color: '255,170,0', opacity: 0.8 }]));
     expect(host.innerHTML).toBe(
-      parsed(`<svg class="cdc-shapes__arrows" viewBox="0 0 8 8">${markup}</svg>`),
+      parsed(`<svg class="ln-ext-shapes__arrows" viewBox="0 0 8 8">${markup}</svg>`),
     );
   });
 
@@ -81,7 +104,7 @@ describe('squareOnScreen', () => {
   );
 });
 
-describe('matedKing', () => {
+describe('checkmate', () => {
   it.each(
     legacy.nodes.map(({ node, king }) => ({
       node,
@@ -90,29 +113,10 @@ describe('matedKing', () => {
       fen: node.fen,
     })),
   )('finds $king after $san in $fen, as the original did', ({ node, king }) => {
-    expect(matedKing(node)).toBe(king);
+    expect(checkmate(node)?.king ?? null).toBe(king);
   });
 
   it('needs a node', () => {
-    expect(matedKing(null)).toBeNull();
-  });
-});
-
-describe('mateMarkup', () => {
-  it('escapes the label and places the badge right of the square', () => {
-    const markup = mateMarkup({
-      king: 'e8',
-      phase: 'badge',
-      whiteAtBottom: true,
-      label: '<b>',
-    }).value;
-    expect(markup).toContain('style="left:62.5%;top:0%"');
-    const label = mateMarkup({
-      king: 'e8',
-      phase: 'label',
-      whiteAtBottom: true,
-      label: '<b>',
-    }).value;
-    expect(label).toContain('>&lt;b&gt;</div>');
+    expect(checkmate(null)).toBeNull();
   });
 });

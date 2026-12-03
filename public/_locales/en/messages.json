@@ -1,6 +1,2537 @@
 {
+  "messagesLanguage": {
+    "message": "en",
+    "description": "The language of these messages, which the content script compares with Lichess's. Never translated."
+  },
   "extDescription": {
-    "message": "A modern Lichess: a roomy layout, playful pages, your own board, pieces and sounds, and a Game Review for every game.",
+    "message": "A modern Lichess: a roomy layout, playful pages, your own board, pieces and sounds, and a Debrief for every game.",
     "description": "The extension's summary, shown in chrome://extensions and on the Chrome Web Store (132 characters at most)."
+  },
+  "sidebarCollapse": {
+    "message": "Collapse the sidebar",
+    "description": "The sidebar's toggle, while it shows its labels."
+  },
+  "navLobby": {
+    "message": "Lobby",
+    "description": "The Play section's link to the home's lobby tab, in place of Lichess's \"Create lobby game\"; Lichess's own name for that tab."
+  },
+  "sidebarExpand": {
+    "message": "Expand the sidebar",
+    "description": "The sidebar's toggle, while it shows only its icons."
+  },
+  "puzzleMenu": {
+    "message": "Puzzle details and settings",
+    "description": "The puzzle page's cog, which opens the puzzle's details, its theme and the settings."
+  },
+  "puzzleSolved": {
+    "message": "First try",
+    "description": "On a puzzle's end card: solved without a mistake."
+  },
+  "puzzleFailed": {
+    "message": "Missed",
+    "description": "On a puzzle's end card: a mistake was made or the solution was shown, so it counts as failed."
+  },
+  "settingsLink": {
+    "message": "Lichess Neo",
+    "description": "The account menu's link to the extension's settings."
+  },
+  "settingsPageAppearance": {
+    "message": "Appearance",
+    "description": "The settings' page for the color scheme, the color themes and the nav's place."
+  },
+  "settingsPageBoard": {
+    "message": "Board & sounds",
+    "description": "The settings' page for the board, the pieces and the sounds."
+  },
+  "settingsPageCoach": {
+    "message": "Coach",
+    "description": "The settings' page for the coach: which one, the home's, and its 3D."
+  },
+  "settingsPageAnalysis": {
+    "message": "Analysis",
+    "description": "The settings' page for the Game Review and the analysis board's coach."
+  },
+  "settingsGroupYou": {
+    "message": "You",
+    "description": "The settings' heading over the user's own avatar and name."
+  },
+  "settingsGroupRatings": {
+    "message": "Ratings",
+    "description": "The settings' heading over how ratings show."
+  },
+  "settingsGroupReview": {
+    "message": "Game Review",
+    "description": "The settings' heading over the Game Review's settings."
+  },
+  "settingsGroupAnalysisBoard": {
+    "message": "Analysis board",
+    "description": "The settings' heading over the free analysis board's settings."
+  },
+  "looksBoard": {
+    "message": "Board",
+    "description": "The settings' card for the board."
+  },
+  "looksBoardBody": {
+    "message": "The board of your games, puzzles and analyses.",
+    "description": "What the board card is for."
+  },
+  "looksPieces": {
+    "message": "Pieces",
+    "description": "The settings' card for the piece set."
+  },
+  "looksPiecesBody": {
+    "message": "The pieces on every board.",
+    "description": "What the pieces card is for."
+  },
+  "looksSounds": {
+    "message": "Sounds",
+    "description": "The settings' card for the sound set."
+  },
+  "looksSoundsBody": {
+    "message": "The sounds of the moves and of the games.",
+    "description": "What the sounds card is for."
+  },
+  "looksOurs": {
+    "message": "Lichess Neo",
+    "description": "Over the extension's own boards, pieces or sounds."
+  },
+  "looksPacks": {
+    "message": "Your packs",
+    "description": "Over the boards, pieces or sounds of the packs the user imported."
+  },
+  "looksPacksMine": {
+    "message": "From your files",
+    "description": "The looks card's section of the boards, pieces and sounds the user made from their own files."
+  },
+  "looksClassic": {
+    "message": "Classic",
+    "description": "Over the extension's plain boards and the packs', apart from the backlit ones."
+  },
+  "looksBacklit": {
+    "message": "Backlit",
+    "description": "Over the extension's backlit boards, whose squares light up around each move."
+  },
+  "looksWood": {
+    "message": "Wood"
+  },
+  "looksMarble": {
+    "message": "Marble"
+  },
+  "looksMisc": {
+    "message": "Miscellaneous"
+  },
+  "looksCustom": {
+    "message": "Custom"
+  },
+  "looksLichess": {
+    "message": "Lichess",
+    "description": "Over Lichess's own boards, pieces or sounds."
+  },
+  "looksLichessFailed": {
+    "message": "Lichess's list could not be loaded.",
+    "description": "In a card of the Board & sounds page, when Lichess doesn't answer."
+  },
+  "looksDeleteBoard": {
+    "message": "Delete $1",
+    "description": "The button on a saved board's tile that deletes it; $1 is its name."
+  },
+  "looksPreview": {
+    "message": "Preview",
+    "description": "The title of the Board & sounds page's preview board."
+  },
+  "looksPreviewBody": {
+    "message": "Your board, pieces and sounds, in a short game.",
+    "description": "Under the title of the Board & sounds page's preview board."
+  },
+  "looksPreviewPlay": {
+    "message": "Play the game",
+    "description": "The button that plays a short game on the preview board, to hear the sounds."
+  },
+  "settingsPageProfile": {
+    "message": "Profile & ratings",
+    "description": "The settings' page for the user's avatar and name, and how ratings show."
+  },
+  "avatarTitle": {
+    "message": "Your avatar",
+    "description": "The title of the Avatar card."
+  },
+  "avatarBody": {
+    "message": "Only visible by you.",
+    "description": "Under the title of the Avatar card."
+  },
+  "avatarModeName": {
+    "message": "My name",
+    "description": "A way to pick the avatar: the one the user's name gives."
+  },
+  "avatarModeCoach": {
+    "message": "A coach",
+    "description": "A way to pick the avatar: a coach on a color, picked by the user."
+  },
+  "avatarModePicture": {
+    "message": "A picture",
+    "description": "A way to pick the avatar: a picture of the user's."
+  },
+  "avatarNameNote": {
+    "message": "The coach and the color your name gives you: the ones everyone sees.",
+    "description": "Under the Avatar card's pills, for the avatar of the user's name."
+  },
+  "avatarCoach": {
+    "message": "Coach",
+    "description": "Over the Avatar card's coaches."
+  },
+  "avatarColor": {
+    "message": "Color",
+    "description": "Over the Avatar card's colors."
+  },
+  "avatarColorBlue": {
+    "message": "Blue",
+    "description": "An avatar's color."
+  },
+  "avatarColorPurple": {
+    "message": "Purple",
+    "description": "An avatar's color."
+  },
+  "avatarColorPink": {
+    "message": "Pink",
+    "description": "An avatar's color."
+  },
+  "avatarColorRed": {
+    "message": "Red",
+    "description": "An avatar's color."
+  },
+  "avatarColorOrange": {
+    "message": "Orange",
+    "description": "An avatar's color."
+  },
+  "avatarColorGreen": {
+    "message": "Green",
+    "description": "An avatar's color."
+  },
+  "avatarColorCyan": {
+    "message": "Cyan",
+    "description": "An avatar's color."
+  },
+  "avatarUpload": {
+    "message": "Choose a picture",
+    "description": "The button that opens a picture for the avatar."
+  },
+  "avatarPictureNote": {
+    "message": "PNG, JPEG, WebP or GIF. Cropped to a square at its center, and kept in this browser only.",
+    "description": "Under the button that opens a picture for the avatar."
+  },
+  "avatarPictureFailed": {
+    "message": "This picture could not be read.",
+    "description": "When the picture picked for the avatar can't be read."
+  },
+  "avatarEdit": {
+    "message": "Change your avatar",
+    "description": "The tooltip of the avatar on the user's own profile, which leads to the Profile customization page."
+  },
+  "nameTitle": {
+    "message": "Your name",
+    "description": "The title of the Profile customization page's Name card."
+  },
+  "nameBody": {
+    "message": "Only visible by you.",
+    "description": "Under the title of the Name card."
+  },
+  "nameSave": {
+    "message": "Save",
+    "description": "The Name card's button that keeps the name typed."
+  },
+  "nameReset": {
+    "message": "Use my username",
+    "description": "The Name card's button that goes back to the user's Lichess username."
+  },
+  "coachPickTitle": {
+    "message": "Your coach",
+    "description": "The title of the settings' coach page."
+  },
+  "coachPickBody": {
+    "message": "Your coach reviews your games, cheers you on in puzzles and reads you the practice drills' goals.",
+    "description": "What the settings' coach page is for."
+  },
+  "coachPickHello": {
+    "message": "Hi, I'm $1! Let's get better at chess together.",
+    "description": "The picked coach's hello in the settings; $1 is its name."
+  },
+  "coachNone": {
+    "message": "None",
+    "description": "The coach tile that turns the coaches off: no coach anywhere, nor the computer's robot."
+  },
+  "coachRandom": {
+    "message": "Random",
+    "description": "The coach tile that shows a coach at random on each page."
+  },
+  "coachPickNone": {
+    "message": "No coach, no robot: the tips stay, with no one to say them.",
+    "description": "The settings' stage with no coach picked."
+  },
+  "coachPickRandom": {
+    "message": "A new coach on every page! Here, it's $1.",
+    "description": "The settings' stage with a coach at random; $1 is the name of this page's."
+  },
+  "homeCoachTitle": {
+    "message": "The home's coach",
+    "description": "The title of the settings' card for the coach standing in the home page's hero."
+  },
+  "homeCoachBody": {
+    "message": "The coach who greets you on the home page. It's your coach, unless you give the home one of its own.",
+    "description": "What the home's coach card is for."
+  },
+  "homeCoachFollow": {
+    "message": "My coach",
+    "description": "The home coach mode that follows the coach every other page shows."
+  },
+  "homeCoachOwn": {
+    "message": "Another coach",
+    "description": "The home coach mode that gives the home page a coach of its own, from the tiles it opens."
+  },
+  "coachPawn": {
+    "message": "Pawn",
+    "description": "A coach's name: a pawn."
+  },
+  "coachFennec": {
+    "message": "Fennec",
+    "description": "A coach's name: a fennec fox."
+  },
+  "coachDino": {
+    "message": "Dino",
+    "description": "A coach's name: a dinosaur."
+  },
+  "coachAxolotl": {
+    "message": "Axolotl",
+    "description": "A coach's name: an axolotl."
+  },
+  "coachFrog": {
+    "message": "Frog",
+    "description": "A coach's name: a frog."
+  },
+  "coachBee": {
+    "message": "Bee",
+    "description": "A coach's name: a bee."
+  },
+  "coachOctopus": {
+    "message": "Octopus",
+    "description": "A coach's name: an octopus."
+  },
+  "coachRobot": {
+    "message": "Robot",
+    "description": "A coach's name: the computer's robot, Stockfish's mascot."
+  },
+  "coachMushroom": {
+    "message": "Mushroom",
+    "description": "A coach's name: a little mushroom."
+  },
+  "coachSnail": {
+    "message": "Snail",
+    "description": "A coach's name: a snail."
+  },
+  "coachGhost": {
+    "message": "Ghost",
+    "description": "A coach's name: a little ghost."
+  },
+  "coachCactus": {
+    "message": "Cactus",
+    "description": "A coach's name: a cactus in its pot."
+  },
+  "coachToast": {
+    "message": "Toast",
+    "description": "A coach's name: a slice of toast."
+  },
+  "coachRook": {
+    "message": "Rook",
+    "description": "A coach's name: a chess rook."
+  },
+  "coachKnight": {
+    "message": "Knight",
+    "description": "A coach's name: a chess knight, a horse."
+  },
+  "coachBishop": {
+    "message": "Bishop",
+    "description": "A coach's name: a chess bishop."
+  },
+  "coachKing": {
+    "message": "King",
+    "description": "A coach's name: a chess king."
+  },
+  "coachQueen": {
+    "message": "Queen",
+    "description": "A coach's name: a chess queen."
+  },
+  "coachBunny": {
+    "message": "Bunny",
+    "description": "A coach's name: a bunny."
+  },
+  "coachCat": {
+    "message": "Cat",
+    "description": "A coach's name: a cat."
+  },
+  "coachDragon": {
+    "message": "Dragon",
+    "description": "A coach's name: a little dragon."
+  },
+  "coachBoiledEgg": {
+    "message": "Egg",
+    "description": "A coach's name: a boiled egg in its cup."
+  },
+  "coachSoda": {
+    "message": "Soda",
+    "description": "A coach's name: a cup of soda."
+  },
+  "coachCloud": {
+    "message": "Cloud",
+    "description": "A coach's name: a little cloud."
+  },
+  "coachSlime": {
+    "message": "Slime",
+    "description": "A coach's name: a drop of slime."
+  },
+  "coachStar": {
+    "message": "Star",
+    "description": "A coach's name: a star."
+  },
+  "settingUiSounds": {
+    "message": "Interface sounds",
+    "description": "The setting that turns the extension's interface sounds on and off."
+  },
+  "settingUiSoundsBody": {
+    "message": "Little sounds as you use the extension's controls, like the notches of Stockfish's level slider. Lichess's sounds and your pack's don't change.",
+    "description": "What the interface sounds setting covers."
+  },
+  "settingCoachMotion": {
+    "message": "Animated coaches",
+    "description": "The setting that plays the coaches as 3D mascots, or keeps them still pictures."
+  },
+  "settingCoachMotionBody": {
+    "message": "Your coach moves in 3D and reacts to your moves and your clicks. Off, it stays a still picture, lighter on a modest computer.",
+    "description": "What the animated coaches setting covers."
+  },
+  "settingAnalysisCoach": {
+    "message": "Coach on the analysis board",
+    "description": "The setting that shows the coach on Lichess's free analysis board, or not."
+  },
+  "settingAnalysisCoachBody": {
+    "message": "On the analysis board, the coach judges each move you play. Off, the board is left to Lichess's engine. Your games' reviews keep their coach.",
+    "description": "What the analysis board's coach setting covers."
+  },
+  "settingCoachBoard": {
+    "message": "Coach’s drawings on the board",
+    "description": "The setting that has the coach draw its explanations on the board, or not."
+  },
+  "settingCoachBoardBody": {
+    "message": "What the coach draws on the board as it explains a move. Show them all, none, or just the ones you like.",
+    "description": "What the coach's drawings setting covers."
+  },
+  "settingClassStyle": {
+    "message": "Evaluation style",
+    "description": "The setting of how the review draws its best, excellent and good moves."
+  },
+  "settingClassStyleBody": {
+    "message": "How the review marks best, excellent and good moves: a star, a thumb up and a tick, or three, two and one dots.",
+    "description": "What the evaluation style setting covers."
+  },
+  "settingReviewRating": {
+    "message": "Show estimated Elo in summary",
+    "description": "The setting that shows, in the review's summary, the rating each side played at."
+  },
+  "settingReviewRatingBody": {
+    "message": "After a game, the review guesses the level you played at, like “You played like a 1600 Elo”.",
+    "description": "What the review's rating setting covers."
+  },
+  "classStyleIcons": {
+    "message": "Icons",
+    "description": "The evaluation style that draws a star, a thumb up and a tick."
+  },
+  "classStyleDots": {
+    "message": "Dots",
+    "description": "The evaluation style that draws three, two and one dots."
+  },
+  "drawingsAll": {
+    "message": "All",
+    "description": "The button that shows every kind of the coach's drawings."
+  },
+  "drawingsNone": {
+    "message": "None",
+    "description": "The button that hides every kind of the coach's drawings."
+  },
+  "drawingsCount": {
+    "message": "$1 of $2",
+    "description": "How many kinds of the coach's drawings are shown: $1 of the $2 there are."
+  },
+  "drawingMates": {
+    "message": "Mates",
+    "description": "The coach's drawings of a checkmate."
+  },
+  "drawingMatesBody": {
+    "message": "The net around the king",
+    "description": "What the coach draws of a mate."
+  },
+  "drawingForks": {
+    "message": "Forks",
+    "description": "The coach's drawings of a fork."
+  },
+  "drawingForksBody": {
+    "message": "Two pieces hit at once",
+    "description": "What the coach draws of a fork."
+  },
+  "drawingPins": {
+    "message": "Pins and skewers",
+    "description": "The coach's drawings of pins and skewers."
+  },
+  "drawingPinsBody": {
+    "message": "The line through the pieces",
+    "description": "What the coach draws of a pin."
+  },
+  "drawingLines": {
+    "message": "X-rays and discoveries",
+    "description": "The coach's drawings of tactics along a line."
+  },
+  "drawingLinesBody": {
+    "message": "Lures, clearances, cut lines",
+    "description": "The other line tactics the coach draws."
+  },
+  "drawingHanging": {
+    "message": "Hanging pieces",
+    "description": "The coach's drawings of a piece left to be taken."
+  },
+  "drawingHangingBody": {
+    "message": "What falls, what’s trapped",
+    "description": "What the coach draws of a hanging piece."
+  },
+  "drawingChecks": {
+    "message": "Checks",
+    "description": "The coach's drawings of checks."
+  },
+  "drawingChecksBody": {
+    "message": "Counter-checks, checks in between",
+    "description": "Which checks the coach draws."
+  },
+  "drawingThreats": {
+    "message": "Threats",
+    "description": "The coach's drawings of a piece attacked or defended."
+  },
+  "drawingThreatsBody": {
+    "message": "Pieces attacked, pieces saved",
+    "description": "What the coach draws of a threat."
+  },
+  "drawingPlans": {
+    "message": "Plans",
+    "description": "The coach's drawings of a plan: files, diagonals, outposts."
+  },
+  "drawingPlansBody": {
+    "message": "Files, diagonals, outposts",
+    "description": "What the coach draws of a plan."
+  },
+  "drawingPawns": {
+    "message": "Passed pawns",
+    "description": "The coach's drawings of a passed pawn."
+  },
+  "drawingPawnsBody": {
+    "message": "The pawn’s road, the rule of the square",
+    "description": "What the coach draws of a passed pawn."
+  },
+  "drawingEndings": {
+    "message": "Endgames",
+    "description": "The coach's drawings of an endgame's rules."
+  },
+  "drawingEndingsBody": {
+    "message": "Opposition, key squares, Lucena",
+    "description": "What the coach draws of an endgame."
+  },
+  "packsTitle": {
+    "message": "Packs",
+    "description": "The title of the settings' card for the imported packs."
+  },
+  "packsBeta": {
+    "message": "Beta",
+    "description": "The badge beside the Packs card's title: importing packs is still new."
+  },
+  "packsBody": {
+    "message": "Your own boards, pieces and sounds: drop your files on their row, or import a pack from GitHub. Click a tile to use it, or pick it in the user menu.",
+    "description": "What the packs card is for."
+  },
+  "packsEmpty": {
+    "message": "No pack imported yet.",
+    "description": "The packs card, before any import."
+  },
+  "packsUnreadable": {
+    "message": "The imported packs could not be read.",
+    "description": "The packs card, when the browser's storage fails."
+  },
+  "packsPartBoard": {
+    "message": "Board",
+    "description": "A pack holds a board."
+  },
+  "packsPartPieces": {
+    "message": "Pieces",
+    "description": "A pack holds a piece set."
+  },
+  "packsPartSounds": {
+    "message": "Sounds",
+    "description": "A pack holds sounds."
+  },
+  "packsPartBoards": {
+    "message": "$1 boards",
+    "description": "A pack holds several boards; $1 is how many."
+  },
+  "packsPartPieceSets": {
+    "message": "$1 piece sets",
+    "description": "A pack holds several piece sets; $1 is how many."
+  },
+  "packsPartSoundSets": {
+    "message": "$1 sound sets",
+    "description": "A pack holds several sound sets; $1 is how many."
+  },
+  "packsRemove": {
+    "message": "Remove",
+    "description": "The button that removes an imported pack."
+  },
+  "packsUpdate": {
+    "message": "Update",
+    "description": "The button that downloads a pack imported from GitHub again, in its latest version."
+  },
+  "packsFromZip": {
+    "message": "Local zip",
+    "description": "Where a pack imported from a zip came from, in place of its GitHub repository."
+  },
+  "packsImportedTitle": {
+    "message": "Imported packs",
+    "description": "The title over the packs imported from GitHub or a zip, and the form that imports them."
+  },
+  "packsEdit": {
+    "message": "Edit",
+    "description": "The button that opens one of the user's own boards, piece sets or sound sets in the import dialog, to change its files or its name."
+  },
+  "packsLink": {
+    "message": "Link to a pack on GitHub",
+    "description": "The placeholder of the field for a pack's link."
+  },
+  "packsImport": {
+    "message": "Import",
+    "description": "The button that imports a pack."
+  },
+  "packsPrivate": {
+    "message": "Private repository?",
+    "description": "Opens the field for a private repository's token."
+  },
+  "packsToken": {
+    "message": "GitHub token",
+    "description": "The placeholder of the token's field."
+  },
+  "packsTokenNote": {
+    "message": "A fine-grained token that can only read this repository’s contents, used for this import and never kept.",
+    "description": "Under the token's field."
+  },
+  "packsImporting": {
+    "message": "Importing…",
+    "description": "While a pack downloads."
+  },
+  "packsImported": {
+    "message": "Imported “$1”.",
+    "description": "Once a pack is imported; $1 is its name."
+  },
+  "packsUpdated": {
+    "message": "“$1” is up to date.",
+    "description": "Once a pack from GitHub is downloaded again; $1 is its name."
+  },
+  "packsEdited": {
+    "message": "Saved “$1”.",
+    "description": "Once one of the user's own items is edited; $1 is its name."
+  },
+  "packsImportFailed": {
+    "message": "The pack could not be imported.",
+    "description": "An import that failed for an unknown reason."
+  },
+  "packsNoLink": {
+    "message": "Paste a link to a pack first.",
+    "description": "Import pressed with an empty link."
+  },
+  "packsHelp": {
+    "message": "How to make a pack",
+    "description": "The link to the pack format's guide."
+  },
+  "packsOrLocal": {
+    "message": "or from your computer",
+    "description": "Between the field for a pack's link and the zones for the user's own files."
+  },
+  "packsDropPiecesHint": {
+    "message": "12 images: wK, wQ… bP",
+    "description": "How the zone for pieces wants its files."
+  },
+  "packsAddPieces": {
+    "message": "Add pieces",
+    "description": "The tile, at the end of the pieces' row, that imports a piece set from the user's files."
+  },
+  "packsDropBoardHint": {
+    "message": "An image of the whole board",
+    "description": "What the zone for a board wants."
+  },
+  "packsAddBoard": {
+    "message": "Add a board",
+    "description": "The tile, at the end of the boards' row, that imports a board from the user's files."
+  },
+  "packsDropSoundsHint": {
+    "message": "Named move-self, capture…",
+    "description": "How the zone for sounds wants its files."
+  },
+  "packsAddSounds": {
+    "message": "Add sounds",
+    "description": "The tile, at the end of the sounds' row, that imports a sound set from the user's files."
+  },
+  "packsDropPack": {
+    "message": "Import a local pack (.zip)",
+    "description": "The line that takes a pack exported as a zip."
+  },
+  "packsCompose": {
+    "message": "Make a pack to share",
+    "description": "The title of the part of the packs card that exports a pack."
+  },
+  "packsComposeHint": {
+    "message": "Pick its boards, pieces and sounds, name it, and export it as a zip anyone can drop on their own Packs card.",
+    "description": "Under the composer's title."
+  },
+  "packsComposeOpen": {
+    "message": "Pick boards, pieces and sounds, and export them as a zip to share.",
+    "description": "On the button that opens the composer, under its title."
+  },
+  "packsComposeName": {
+    "message": "The pack's name",
+    "description": "The placeholder of the field that names the pack to export."
+  },
+  "packsComposeDefault": {
+    "message": "My pack",
+    "description": "The name of the pack to export until the user changes it."
+  },
+  "packsComposeBoards": {
+    "message": "Boards",
+    "description": "The composer's group of boards."
+  },
+  "packsComposePieces": {
+    "message": "Pieces",
+    "description": "The composer's group of piece sets."
+  },
+  "packsComposeSounds": {
+    "message": "Sounds",
+    "description": "The composer's group of sound sets."
+  },
+  "packsMine": {
+    "message": "Yours",
+    "description": "Over the user's own boards, piece sets or sound sets in the composer, set apart from the imported packs' parts."
+  },
+  "packsComposeExport": {
+    "message": "Export (.zip)",
+    "description": "The button that saves the composed pack as a zip."
+  },
+  "packsShareTitle": {
+    "message": "Share it on GitHub",
+    "description": "The title of the composer's part on sharing the pack on GitHub."
+  },
+  "packsShareHint": {
+    "message": "Unzip it into a repository of this name, with this topic: others find it among the packs, and import it from its link.",
+    "description": "How to share the exported pack on GitHub so others find it."
+  },
+  "packsShareRepo": {
+    "message": "Repository",
+    "description": "Before the name the pack's GitHub repository takes."
+  },
+  "packsShareTopic": {
+    "message": "Topic",
+    "description": "Before the topic the pack's GitHub repository takes."
+  },
+  "packsShareHelp": {
+    "message": "How to share a pack",
+    "description": "The link to the guide's part on sharing a pack."
+  },
+  "packsDialogPieces": {
+    "message": "Import pieces",
+    "description": "The title of the dialog that imports a piece set."
+  },
+  "packsDialogBoard": {
+    "message": "Import a board",
+    "description": "The title of the dialog that imports a board."
+  },
+  "packsDialogSounds": {
+    "message": "Import sounds",
+    "description": "The title of the dialog that imports a sound set."
+  },
+  "packsDialogEditPieces": {
+    "message": "Edit your pieces",
+    "description": "The title of the dialog that edits a piece set."
+  },
+  "packsDialogEditBoard": {
+    "message": "Edit your board",
+    "description": "The title of the dialog that edits a board."
+  },
+  "packsDialogEditSounds": {
+    "message": "Edit your sounds",
+    "description": "The title of the dialog that edits a sound set."
+  },
+  "packsDialogPiecesHint": {
+    "message": "Those named wK, bQ… go in their square on their own. Click a square to pick its image, or drag a file onto it.",
+    "description": "Under the pieces dialog's title."
+  },
+  "packsDialogBoardHint": {
+    "message": "One image of the 64 squares, a8 at the top left. Click it to pick another.",
+    "description": "Under the board dialog's title."
+  },
+  "packsDialogSoundsHint": {
+    "message": "Those named move-self, capture… go in their row on their own. Pick only the ones you like: Lichess plays the rest.",
+    "description": "Under the sounds dialog's title."
+  },
+  "packsDialogName": {
+    "message": "Name",
+    "description": "The label of the field that names what is imported."
+  },
+  "packsDialogNamePieces": {
+    "message": "The name of these pieces",
+    "description": "The placeholder of the pieces' name field."
+  },
+  "packsDialogNameBoard": {
+    "message": "The name of this board",
+    "description": "The placeholder of the board's name field."
+  },
+  "packsDialogNameSounds": {
+    "message": "The name of these sounds",
+    "description": "The placeholder of the sounds' name field."
+  },
+  "packsDialogReplaces": {
+    "message": "Replaces your “$1”.",
+    "description": "Under the name field, when the user already has one of that name."
+  },
+  "packsDialogTaken": {
+    "message": "You already have “$1”: pick another name.",
+    "description": "Why an item edited can't take that name, another one of the same kind has it."
+  },
+  "packsDialogNoName": {
+    "message": "Give it a name.",
+    "description": "Why the import can't go yet."
+  },
+  "packsDialogMissing": {
+    "message": "Still missing: $1.",
+    "description": "Why the pieces can't be imported yet, with the pieces missing."
+  },
+  "packsDialogNoBoard": {
+    "message": "Pick an image.",
+    "description": "Why the board can't be imported yet."
+  },
+  "packsDialogNoSound": {
+    "message": "Add at least one sound.",
+    "description": "Why the sounds can't be imported yet."
+  },
+  "packsDialogLoose": {
+    "message": "Not recognized: drag each onto its slot, or tap it then its slot.",
+    "description": "Before the files whose name says no slot."
+  },
+  "packsDialogAdd": {
+    "message": "Add files",
+    "description": "The button that adds several files at once."
+  },
+  "packsDialogPick": {
+    "message": "Pick a file",
+    "description": "On a slot with no file yet."
+  },
+  "packsDialogChange": {
+    "message": "Pick another",
+    "description": "On the board's slot once it has an image."
+  },
+  "packsDialogPlay": {
+    "message": "Play",
+    "description": "The button that plays a sound."
+  },
+  "packsDialogClear": {
+    "message": "Remove",
+    "description": "The button that empties a slot."
+  },
+  "packsDialogCancel": {
+    "message": "Cancel",
+    "description": "The dialog's button that closes it without importing."
+  },
+  "packsDialogImport": {
+    "message": "Import",
+    "description": "The dialog's button that imports."
+  },
+  "packsDialogSave": {
+    "message": "Save",
+    "description": "The dialog's button that saves an item edited."
+  },
+  "packsDialogSaving": {
+    "message": "Saving…",
+    "description": "While an item edited is saved."
+  },
+  "packsDialogClose": {
+    "message": "Close",
+    "description": "The label of the dialog's close button."
+  },
+  "packsRoleKing": {
+    "message": "King",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsRoleQueen": {
+    "message": "Queen",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsRoleRook": {
+    "message": "Rook",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsRoleBishop": {
+    "message": "Bishop",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsRoleKnight": {
+    "message": "Knight",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsRolePawn": {
+    "message": "Pawn",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsSideWhite": {
+    "message": "White",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsSideBlack": {
+    "message": "Black",
+    "description": "A piece's role or side, over the pieces dialog's squares."
+  },
+  "packsNotImage": {
+    "message": "$1 is not an image.",
+    "description": "A file dropped on the pieces or the board."
+  },
+  "packsNotSound": {
+    "message": "$1 is not a sound.",
+    "description": "A file dropped on the sounds."
+  },
+  "packsSoundMoveSelf": {
+    "message": "Your move, or a move of the side you play",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundMoveOpponent": {
+    "message": "The other side’s move",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundMoveCheck": {
+    "message": "A move that gives check",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundMoveSlide": {
+    "message": "A long move",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundMoveSlideCheck": {
+    "message": "A long move that gives check",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundMoveKnight": {
+    "message": "A knight’s move",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCapture": {
+    "message": "A capture",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCaptureCheck": {
+    "message": "A capture that gives check",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCaptureSlide": {
+    "message": "A capture at the end of a long move",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCaptureSlideCheck": {
+    "message": "The same, giving check",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCastle": {
+    "message": "Castling",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundPromote": {
+    "message": "A promotion",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCapturePromote": {
+    "message": "A promotion that captures",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundCheckmate": {
+    "message": "Checkmate",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundPremove": {
+    "message": "A premove set",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundIllegal": {
+    "message": "A move the board refuses",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundNotify": {
+    "message": "A challenge, a message, a confirmation",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundTenseconds": {
+    "message": "Low time",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundGameStart": {
+    "message": "The start of a game",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsSoundGameEnd": {
+    "message": "The end of a game",
+    "description": "What the sound of that row plays on, in the sounds dialog."
+  },
+  "packsDialogMoreSounds": {
+    "message": "$1 more sounds, which few sets have",
+    "description": "The fold of the rarer sounds in the sounds dialog, with how many."
+  },
+  "packsExample": {
+    "message": "Example",
+    "description": "A link, in each zone for the user's files, to the example pack's files of that kind."
+  },
+  "appearanceTitle": {
+    "message": "Colors",
+    "description": "The title of the settings' card for the color scheme and the color themes."
+  },
+  "appearanceBody": {
+    "message": "Light or dark, as in Lichess's own Theme menu, and a color theme for each.",
+    "description": "What the appearance card is for."
+  },
+  "colorSchemeTitle": {
+    "message": "Color scheme",
+    "description": "Above the light, dark and system choices; it's Lichess's own Theme preference."
+  },
+  "schemeSystem": {
+    "message": "System",
+    "description": "The color scheme that follows the device's."
+  },
+  "schemeLight": {
+    "message": "Light",
+    "description": "The light color scheme."
+  },
+  "schemeDark": {
+    "message": "Dark",
+    "description": "The dark color scheme."
+  },
+  "themesTitle": {
+    "message": "Themes",
+    "description": "Above the color themes, each with a light and a dark side to pick."
+  },
+  "themeForLight": {
+    "message": "$1, for the light scheme",
+    "description": "A theme's light side, a button; $1 is the theme's name."
+  },
+  "themeForDark": {
+    "message": "$1, for the dark scheme",
+    "description": "A theme's dark side, a button; $1 is the theme's name."
+  },
+  "prefNeoDefault": {
+    "message": "Neo",
+    "description": "A tag on the choice Lichess Neo makes, on a Lichess preference it sets its own default for."
+  },
+  "themeNeo": {
+    "message": "Neo",
+    "description": "The default color theme: neutral greys and a blue accent."
+  },
+  "themeLichess": {
+    "message": "Lichess",
+    "description": "A color theme in Lichess's own warm greys and blue."
+  },
+  "themeOcean": {
+    "message": "Ocean",
+    "description": "A color theme in sea blues."
+  },
+  "themeGrove": {
+    "message": "Grove",
+    "description": "A color theme in forest greens."
+  },
+  "themeEmber": {
+    "message": "Ember",
+    "description": "A color theme in warm oranges."
+  },
+  "themeIris": {
+    "message": "Iris",
+    "description": "A color theme in violets."
+  },
+  "themeBlossom": {
+    "message": "Blossom",
+    "description": "A color theme in pinks."
+  },
+  "themeMidnight": {
+    "message": "Midnight",
+    "description": "A color theme in deep night blues."
+  },
+  "schemeToggleToDark": {
+    "message": "Switch to dark mode",
+    "description": "The sidebar's light / dark switch, while the page is light."
+  },
+  "schemeToggleToLight": {
+    "message": "Switch to light mode",
+    "description": "The sidebar's light / dark switch, while the page is dark."
+  },
+  "preferencesButton": {
+    "message": "Lichess preferences",
+    "description": "The sidebar's cog, a link to Lichess's own preferences."
+  },
+  "themeRuby": {
+    "message": "Ruby",
+    "description": "A color theme in deep reds."
+  },
+  "themeDune": {
+    "message": "Dune",
+    "description": "A color theme in sand and amber."
+  },
+  "themeMatcha": {
+    "message": "Matcha",
+    "description": "A color theme in tea greens."
+  },
+  "themeAurora": {
+    "message": "Aurora",
+    "description": "A color theme in teals."
+  },
+  "themeFjord": {
+    "message": "Fjord",
+    "description": "A color theme in cold steel blues."
+  },
+  "themeMocha": {
+    "message": "Mocha",
+    "description": "A color theme in coffee browns."
+  },
+  "themePlum": {
+    "message": "Plum",
+    "description": "A color theme in plum magentas."
+  },
+  "themeTwilight": {
+    "message": "Twilight",
+    "description": "A color theme of a violet dusk with an orange sun: violet greys, an orange accent."
+  },
+  "themeCreate": {
+    "message": "Create theme",
+    "description": "Opens the editor for a new color theme."
+  },
+  "themeAdd": {
+    "message": "Add theme",
+    "description": "Opens the field to paste a shared theme's code."
+  },
+  "themeCopy": {
+    "message": "Copy $1 to make your own",
+    "description": "A built-in theme's copy button; $1 is its name."
+  },
+  "themeEdit": {
+    "message": "Edit $1",
+    "description": "A theme of the user's, its edit button; $1 is its name."
+  },
+  "themeCopyName": {
+    "message": "$1 copy",
+    "description": "The name a copied theme starts with; $1 is the original's."
+  },
+  "editorNew": {
+    "message": "New theme",
+    "description": "The theme editor's title, for a new theme."
+  },
+  "editorEdit": {
+    "message": "Edit theme",
+    "description": "The theme editor's title, for one of the user's themes."
+  },
+  "editorName": {
+    "message": "Theme name",
+    "description": "The label of the theme's name field."
+  },
+  "editorUntitled": {
+    "message": "My theme",
+    "description": "The placeholder of the name field, and the name of a theme saved without one."
+  },
+  "editorTint": {
+    "message": "Background tint",
+    "description": "The slider of the hue the backgrounds and greys take."
+  },
+  "editorStrength": {
+    "message": "Tint strength",
+    "description": "The slider of how much the backgrounds and greys take the tint."
+  },
+  "editorAccent": {
+    "message": "Accent",
+    "description": "The color of links, picks and primary buttons."
+  },
+  "editorLowContrast": {
+    "message": "White text is hard to read on this accent: try a deeper one.",
+    "description": "Shown when the accent is too light for the white text of buttons."
+  },
+  "editorDelete": {
+    "message": "Delete",
+    "description": "Deletes the theme."
+  },
+  "editorDeleteConfirm": {
+    "message": "Click again to delete",
+    "description": "The delete button, after a first click."
+  },
+  "editorShare": {
+    "message": "Copy code",
+    "description": "Copies the theme's code, to share it."
+  },
+  "editorCopied": {
+    "message": "Copied",
+    "description": "The share button, once the code is copied."
+  },
+  "editorCancel": {
+    "message": "Cancel",
+    "description": "Closes the editor without saving."
+  },
+  "editorSave": {
+    "message": "Save",
+    "description": "Saves the theme."
+  },
+  "themeCodePlaceholder": {
+    "message": "Paste a theme's code",
+    "description": "The field for a shared theme's code."
+  },
+  "themeCodeAdd": {
+    "message": "Add",
+    "description": "Adds the theme of the pasted code."
+  },
+  "themeCodeInvalid": {
+    "message": "This isn't a theme's code.",
+    "description": "When the pasted text isn't a theme's code."
+  },
+  "settingRoundness": {
+    "message": "Roundness"
+  },
+  "settingRoundnessBody": {
+    "message": "How round the corners of the site’s cards, buttons and menus are. It’s Lichess’s own setting, also in its Theme menu."
+  },
+  "settingNavigation": {
+    "message": "Navigation",
+    "description": "The setting of where the site's navigation sits on a wide window."
+  },
+  "settingNavigationBody": {
+    "message": "Where the site's menu sits on a wide window: a rail of icons, a sidebar on the left with the pages of the section on show listed under it or not, or a header across the top.",
+    "description": "What the navigation setting covers."
+  },
+  "navigationSidebar": {
+    "message": "Sidebar",
+    "description": "The navigation as a sidebar on the left."
+  },
+  "navigationUnfolded": {
+    "message": "Unfolded",
+    "description": "The navigation as a sidebar listing the pages of the section on show."
+  },
+  "navigationRail": {
+    "message": "Rail",
+    "description": "The navigation as a narrow rail of icons, each with its label under it."
+  },
+  "navigationHeader": {
+    "message": "Header",
+    "description": "The navigation as a header across the top."
+  },
+  "settingSidebarRating": {
+    "message": "Rating in the sidebar",
+    "description": "The setting of which speed's rating shows beside the player's name in the sidebar."
+  },
+  "settingSidebarRatingBody": {
+    "message": "The rating beside your name, or none. By default, the speed you play the most.",
+    "description": "What the sidebar rating setting covers."
+  },
+  "settingChesscomRating": {
+    "message": "Chess.com ratings",
+    "description": "The setting that shows every rating as it would be on Chess.com."
+  },
+  "settingChesscomRatingBody": {
+    "message": "Every rating as it would be on Chess.com: in games, on profiles, in lists and leaderboards. Point at one for its Lichess rating. Bullet, blitz, rapid and classical; the others stay Lichess's.",
+    "description": "What the Chess.com ratings setting covers."
+  },
+  "settingChesscomStudy": {
+    "message": "How the ratings are converted",
+    "description": "The card that unfolds the study behind the Chess.com ratings."
+  },
+  "settingChesscomStudyBody": {
+    "message": "The study behind it: 35,515 players with an established rating on both sites, and how a namesake is told from the same player.",
+    "description": "What the study card holds."
+  },
+  "settingChesscomStudyOpen": {
+    "message": "Open in a new tab",
+    "description": "The study card's link to the study's own page."
+  },
+  "lichessRatingTip": {
+    "message": "$1 on Lichess",
+    "description": "The tooltip of a rating shown as on Chess.com; $1 is its Lichess rating."
+  },
+  "settingGameIntro": {
+    "message": "Game animations",
+    "description": "The setting of the players' intro at the start of a game."
+  },
+  "settingGameIntroBody": {
+    "message": "What plays as each game you play starts, once its players are in, and as it ends.",
+    "description": "What the game intro setting covers."
+  },
+  "animationsStart": {
+    "message": "Start",
+    "description": "Tab of the game animations' setting: the intros at a game's start."
+  },
+  "animationsEnd": {
+    "message": "End",
+    "description": "Tab of the game animations' setting: what plays as a game ends."
+  },
+  "endResultsTitle": {
+    "message": "When",
+    "description": "Heading of the results after which the end animation plays."
+  },
+  "endResultsWin": {
+    "message": "I win",
+    "description": "The end animation plays after a win only."
+  },
+  "endResultsNotLoss": {
+    "message": "I win or draw",
+    "description": "The end animation plays after a win or a draw."
+  },
+  "endResultsAll": {
+    "message": "Every game",
+    "description": "The end animation plays after every result."
+  },
+  "winColorTitle": {
+    "message": "Win colours",
+    "description": "Heading of the colours a win's ripple may take."
+  },
+  "winColorGreen": {
+    "message": "Green",
+    "description": "A win's ripple in greens."
+  },
+  "winColorRainbow": {
+    "message": "Rainbow",
+    "description": "A win's ripple in many colours."
+  },
+  "winColorOcean": {
+    "message": "Ocean",
+    "description": "A win's ripple in blues."
+  },
+  "winColorSunset": {
+    "message": "Sunset",
+    "description": "A win's ripple in oranges, pinks and purples."
+  },
+  "winColorAccent": {
+    "message": "Theme",
+    "description": "A win's ripple in the color theme's accent."
+  },
+  "endAnimationConfetti": {
+    "message": "Confetti",
+    "description": "End animation: confetti over the board."
+  },
+  "endAnimationWave": {
+    "message": "Ripple",
+    "description": "End animation: a colored wave that ripples across the board from the last square."
+  },
+  "endAnimationNone": {
+    "message": "No animation",
+    "description": "End animation: nothing plays."
+  },
+  "introNew": {
+    "message": "New",
+    "description": "The tag on an intro added lately, in the list of intros."
+  },
+  "introOff": {
+    "message": "No animation",
+    "description": "No intro at the start of a game."
+  },
+  "introSalute": {
+    "message": "Salute",
+    "description": "An intro: the two players' avatars meet on the board and high-five."
+  },
+  "introSetup": {
+    "message": "Setup",
+    "description": "An intro: the board's squares and pieces are laid out one by one."
+  },
+  "introMarch": {
+    "message": "March",
+    "description": "An intro: each army marches onto the board from its own edge."
+  },
+  "introWeave": {
+    "message": "Weave",
+    "description": "An intro: the board's ranks slide in one by one, from alternate sides, with their pieces."
+  },
+  "introWave": {
+    "message": "Wave",
+    "description": "An intro: a band of light runs up the board rank by rank, and the pieces hop as it passes."
+  },
+  "introRipple": {
+    "message": "Ripple",
+    "description": "An intro: a colored wave ripples up the board from the player's side, bending the squares and the pieces as it passes."
+  },
+  "introTicket": {
+    "message": "Ticket",
+    "description": "An intro: a ticket with both players tears in two."
+  },
+  "introCamps": {
+    "message": "Two camps",
+    "description": "An intro: each half of the board lights up in its player's color."
+  },
+  "introCredits": {
+    "message": "Credits",
+    "description": "An intro: the players' names cross the board, as a film's credits."
+  },
+  "introFaceOff": {
+    "message": "Face-off",
+    "description": "An intro: the opponent's card drops on a board of other colors and faces the player's."
+  },
+  "introPreviewPlay": {
+    "message": "Play",
+    "description": "Plays the picked game intro on the settings' preview board."
+  },
+  "introPreviewOpponent": {
+    "message": "Opponent",
+    "description": "The name of the opponent on the settings' preview of the game intro."
+  },
+  "ratingMostPlayed": {
+    "message": "Most played",
+    "description": "The default pick: the speed with the most games."
+  },
+  "ratingHidden": {
+    "message": "Hidden",
+    "description": "The pick that shows no rating beside the name."
+  },
+  "speedUltraBullet": {
+    "message": "UltraBullet",
+    "description": "A speed."
+  },
+  "speedBullet": {
+    "message": "Bullet",
+    "description": "A speed."
+  },
+  "speedBlitz": {
+    "message": "Blitz",
+    "description": "A speed."
+  },
+  "speedRapid": {
+    "message": "Rapid",
+    "description": "A speed."
+  },
+  "speedClassical": {
+    "message": "Classical",
+    "description": "A speed."
+  },
+  "speedCorrespondence": {
+    "message": "Correspondence",
+    "description": "A speed."
+  },
+  "streamersLive": {
+    "message": "Live now",
+    "description": "The streamers' page: the title of the streamers live."
+  },
+  "streamersOffline": {
+    "message": "Offline",
+    "description": "The streamers' page: the title of the others."
+  },
+  "racerTagline": {
+    "message": "Fastest wins.",
+    "description": "Puzzle Racer's home: the scene's title."
+  },
+  "racerPitch": {
+    "message": "Solve as many puzzles as you can in 90 seconds, against players from all around the world, or with your friends.",
+    "description": "Puzzle Racer's home: under the scene's title."
+  },
+  "racerStepSame": {
+    "message": "The same puzzles",
+    "description": "How a race goes: everyone gets the same puzzles."
+  },
+  "racerStepSameBody": {
+    "message": "Everyone in the race gets them, and each right move takes your car forward.",
+    "description": "Under racerStepSame."
+  },
+  "racerStepTime": {
+    "message": "90 seconds",
+    "description": "How a race goes: its length."
+  },
+  "racerStepTimeBody": {
+    "message": "Each right move is a point. The most points at the end wins.",
+    "description": "Under racerStepTime."
+  },
+  "racerStepCombo": {
+    "message": "Combos pay",
+    "description": "How a race goes: the combo bar."
+  },
+  "racerStepComboBody": {
+    "message": "Right moves in a row fill the combo bar, for bonus points. A wrong move empties it.",
+    "description": "Under racerStepCombo."
+  },
+  "openingTraining": {
+    "message": "Opening training",
+    "description": "The sidebar's link, under Learn, to the extension's page of opening practice on the analysis board."
+  },
+  "openingPractice": {
+    "message": "Practice this opening",
+    "description": "An opening’s page: the button that opens its line on the analysis board, to practice it against the opening explorer’s games."
+  },
+  "racerMore": {
+    "message": "More puzzle challenges",
+    "description": "Puzzle Racer's home: the title over links to Puzzle Storm, Puzzle Streak and the puzzle themes."
+  },
+  "racerStorm": {
+    "message": "Puzzle Storm",
+    "description": "Lichess's Puzzle Storm, by its name."
+  },
+  "racerStormBody": {
+    "message": "Alone against the clock",
+    "description": "Under racerStorm."
+  },
+  "racerStreak": {
+    "message": "Puzzle Streak",
+    "description": "Lichess's Puzzle Streak, by its name."
+  },
+  "racerStreakBody": {
+    "message": "One mistake and it's over",
+    "description": "Under racerStreak."
+  },
+  "racerThemes": {
+    "message": "Puzzle themes",
+    "description": "The puzzle themes page."
+  },
+  "racerThemesBody": {
+    "message": "Train one pattern",
+    "description": "Under racerThemes."
+  },
+  "videosCount": {
+    "message": "$1 videos · all free",
+    "description": "The video library's pill beside its title; $1 is how many videos it has."
+  },
+  "recentGamesTitle": {
+    "message": "Recent games",
+    "description": "The title of a profile's last games."
+  },
+  "recentGamesAll": {
+    "message": "See all",
+    "description": "The link from a profile's last games to the list of all its games."
+  },
+  "recentGamesWin": {
+    "message": "Win",
+    "description": "A game the profile's player won."
+  },
+  "recentGamesLoss": {
+    "message": "Loss",
+    "description": "A game the profile's player lost."
+  },
+  "recentGamesDraw": {
+    "message": "Draw",
+    "description": "A drawn game."
+  },
+  "recentGamesStockfish": {
+    "message": "Stockfish level $1",
+    "description": "The computer as an opponent; $1 is its level."
+  },
+  "recentGamesAnonymous": {
+    "message": "Anonymous",
+    "description": "An opponent who played without an account."
+  },
+  "recentGamesAnalyse": {
+    "message": "Analyse",
+    "description": "The button that opens one of the user's last games in the analysis board."
+  },
+  "recentGamesEvery": {
+    "message": "All",
+    "description": "The filter that shows the user's last games of every speed."
+  },
+  "medalsTitle": {
+    "message": "Medals",
+    "description": "The title of a profile's medals."
+  },
+  "medalGames": {
+    "message": "Games",
+    "description": "The medal for games played."
+  },
+  "medalWins": {
+    "message": "Wins",
+    "description": "The medal for games won."
+  },
+  "medalPeak": {
+    "message": "Top rating",
+    "description": "The medal for the best settled rating in a speed."
+  },
+  "medalPuzzles": {
+    "message": "Puzzles",
+    "description": "The medal for puzzles solved."
+  },
+  "medalStorm": {
+    "message": "Puzzle Storm",
+    "description": "The medal for the best Puzzle Storm score."
+  },
+  "medalStreak": {
+    "message": "Puzzle Streak",
+    "description": "The medal for the best Puzzle Streak score."
+  },
+  "medalVariants": {
+    "message": "Variants",
+    "description": "The medal for variants played (10 games or more each)."
+  },
+  "medalVeteran": {
+    "message": "Seniority",
+    "description": "The medal for the account's age."
+  },
+  "medalMarathon": {
+    "message": "Time played",
+    "description": "The medal for the hours spent playing."
+  },
+  "medalBronze": {
+    "message": "Bronze",
+    "description": "A medal won in bronze, its first step."
+  },
+  "medalSilver": {
+    "message": "Silver",
+    "description": "A medal won in silver, its second step."
+  },
+  "medalGold": {
+    "message": "Gold",
+    "description": "A medal won in gold, its third step."
+  },
+  "medalCrystal": {
+    "message": "Crystal",
+    "description": "A medal won in crystal, its last step."
+  },
+  "medalLocked": {
+    "message": "Not won yet",
+    "description": "A medal's tooltip, before its first step."
+  },
+  "medalNext": {
+    "message": "next at $1",
+    "description": "A medal's tooltip; $1 is the next step's count."
+  },
+  "medalTop": {
+    "message": "every step won",
+    "description": "A medal's tooltip, once crystal."
+  },
+  "medalNew": {
+    "message": "New",
+    "description": "The tag on a medal won since the player last looked."
+  },
+  "pdashSolved": {
+    "message": "Solved first try",
+    "description": "The share of puzzles solved without a mistake."
+  },
+  "pdashPerformance": {
+    "message": "Performance",
+    "description": "The rating the period's results are worth."
+  },
+  "pdashAgainst": {
+    "message": "vs puzzles rated $1",
+    "description": "After a gap such as \"−50\"; $1 is the average rating of the puzzles."
+  },
+  "pdashReplay": {
+    "message": "Replay them",
+    "description": "The button to replay the failed puzzles."
+  },
+  "pdashWork": {
+    "message": "Work on these",
+    "description": "The themes the player does worst in, against their level."
+  },
+  "pdashWorkSub": {
+    "message": "Lowest against their level",
+    "description": "Under \"Work on these\"."
+  },
+  "pdashStrengths": {
+    "message": "Your strengths",
+    "description": "The themes the player does best in, against their level."
+  },
+  "pdashStrengthsSub": {
+    "message": "Highest against their level",
+    "description": "Under \"Your strengths\"."
+  },
+  "pdashTrain": {
+    "message": "Train",
+    "description": "A weak theme's link to its puzzles."
+  },
+  "pdashKeep": {
+    "message": "Keep it up",
+    "description": "A strong theme's link to its puzzles."
+  },
+  "pdashByTheme": {
+    "message": "By theme",
+    "description": "The chart of every theme."
+  },
+  "pdashByThemeSub": {
+    "message": "Your performance against the puzzles' level, themes with 3 puzzles or more",
+    "description": "Under \"By theme\"."
+  },
+  "pdashPuzzles": {
+    "message": "Puzzles",
+    "description": "The chart's column of puzzles solved first try, over those played."
+  },
+  "pdashBelow": {
+    "message": "Below their level",
+    "description": "The chart's left side."
+  },
+  "pdashAbove": {
+    "message": "Above their level",
+    "description": "The chart's right side."
+  },
+  "pdashFewer": {
+    "message": "+ $1 themes with fewer than 3 puzzles",
+    "description": "Under the chart; $1 is how many themes are left out."
+  },
+  "pdashCoachMixed": {
+    "message": "Strong on $1, shaky on $2.",
+    "description": "The coach's gist; $1 is the best theme, $2 the worst."
+  },
+  "pdashCoachMixedBody": {
+    "message": "You play $2 points above the puzzles' level on $1, and $4 below it on $3: a few $3 puzzles a day would pay off fastest.",
+    "description": "The coach, after the gist; $1 and $2 are the best theme and its gap, $3 and $4 the worst's."
+  },
+  "pdashCoachStrong": {
+    "message": "Everything goes your way.",
+    "description": "The coach's gist when no theme is below its level."
+  },
+  "pdashCoachStrongBody": {
+    "message": "Your best is $1, $2 points above the puzzles' level. Harder puzzles will keep you climbing.",
+    "description": "After the gist; $1 is the best theme, $2 its gap."
+  },
+  "pdashCoachWeak": {
+    "message": "A tough stretch.",
+    "description": "The coach's gist when no theme is above its level."
+  },
+  "pdashCoachWeakBody": {
+    "message": "$1 hurts most, $2 points below the puzzles' level: a few a day would pay off fastest.",
+    "description": "After the gist; $1 is the worst theme, $2 its gap."
+  },
+  "pdashCoachEarly": {
+    "message": "Too early to tell.",
+    "description": "The coach's gist with no theme played 3 times."
+  },
+  "pdashCoachEarlyBody": {
+    "message": "Play a few more puzzles and I'll show you where you shine.",
+    "description": "After the gist, with too few puzzles."
+  },
+  "pdashCoachNext": {
+    "message": "Next tip",
+    "description": "The coach's button to its next tip, for screen readers."
+  },
+  "pdashCoachBest": {
+    "message": "$1 is your weapon.",
+    "description": "A coach tip; $1 is the best theme against its level."
+  },
+  "pdashCoachBestBody": {
+    "message": "$1 out of $2 solved first try: look for it in your games, it's where you strike.",
+    "description": "After the tip's gist; $1 puzzles solved first try out of $2."
+  },
+  "pdashCoachWorst": {
+    "message": "$1 costs you most.",
+    "description": "A coach tip; $1 is the worst theme against its level."
+  },
+  "pdashCoachWorstBody": {
+    "message": "Only $1 out of $2 solved first try. Its puzzles are one click away, in the list below.",
+    "description": "After the tip's gist; $1 puzzles solved first try out of $2."
+  },
+  "pdashCoachEasy": {
+    "message": "Too easy for you?",
+    "description": "A coach tip when most puzzles are solved first try."
+  },
+  "pdashCoachEasyBody": {
+    "message": "$1% solved first try: harder puzzles would teach you more.",
+    "description": "After the tip's gist; $1 is the share solved first try."
+  },
+  "pdashCoachHard": {
+    "message": "Take your time.",
+    "description": "A coach tip when few puzzles are solved first try."
+  },
+  "pdashCoachHardBody": {
+    "message": "$1% solved first try: check every reply of your opponent before you move.",
+    "description": "After the tip's gist; $1 is the share solved first try."
+  },
+  "pdashCoachReplay": {
+    "message": "$1 puzzles to replay.",
+    "description": "A coach tip; $1 is how many failed puzzles wait to be replayed."
+  },
+  "pdashCoachReplayBody": {
+    "message": "Going back over a miss is the fastest way to stop missing it.",
+    "description": "After the replay tip's gist."
+  },
+  "pdashCoachBack": {
+    "message": "Previous tip",
+    "description": "The coach's button back to its previous tip, for screen readers."
+  },
+  "pdashSolvedOf": {
+    "message": "$1 of $2",
+    "description": "The puzzles solved first try, $1, out of those played, $2."
+  },
+  "pdashSolvedOver": {
+    "message": "puzzles over $1",
+    "description": "Under \"18 of 41\"; $1 is the period, as \"30 days\"."
+  },
+  "pdashBest": {
+    "message": "Best theme",
+    "description": "The theme the player does best in, against its level."
+  },
+  "pdashBestAgainst": {
+    "message": "vs its level",
+    "description": "After the best theme's gap, as \"+500\"."
+  },
+  "pdashFailedOne": {
+    "message": "puzzle failed and not solved since",
+    "description": "After a count of 1, in the numbers card's foot."
+  },
+  "pdashFailed": {
+    "message": "puzzles failed and not solved since",
+    "description": "After a count of puzzles to replay, in the numbers card's foot."
+  },
+  "pdashAllClear": {
+    "message": "Nothing to replay: every miss has been solved since.",
+    "description": "The numbers card's foot when no puzzle waits to be replayed."
+  },
+  "pdashStartHere": {
+    "message": "Start here",
+    "description": "Over the first improvement area, the one to work on first."
+  },
+  "pdashBestWeapon": {
+    "message": "Your best weapon",
+    "description": "Over the first strength."
+  },
+  "pdashTrainNow": {
+    "message": "Train it now",
+    "description": "The first improvement area's link to its puzzles."
+  },
+  "pdashKeepSharp": {
+    "message": "Keep it sharp",
+    "description": "The first strength's link to its puzzles."
+  },
+  "pdashThenThese": {
+    "message": "Then these",
+    "description": "The title over the other improvement areas."
+  },
+  "pdashAlsoStrong": {
+    "message": "Also strong",
+    "description": "The title over the other strengths."
+  },
+  "pdashFactPerformance": {
+    "message": "performance",
+    "description": "Under a theme's performance, before its gap."
+  },
+  "pdashFactLevel": {
+    "message": "puzzles' level",
+    "description": "Under the average rating of a theme's puzzles."
+  },
+  "pdashFactPlayed": {
+    "message": "played",
+    "description": "Under the number of a theme's puzzles played."
+  },
+  "pdashReplayCount": {
+    "message": "Replay $1",
+    "description": "A theme's link to its failed puzzles; $1 is how many."
+  },
+  "phistKicker": {
+    "message": "Last 7 days",
+    "description": "Over the puzzle history, the period the coach speaks of."
+  },
+  "phistSolved": {
+    "message": "of $1 solved first try",
+    "description": "After the big number of puzzles solved first try; $1 is how many were played."
+  },
+  "phistRunDay": {
+    "message": "$1 in a row $2.",
+    "description": "The coach on the best run; $1 is its length, $2 \"today\" or \"yesterday\"."
+  },
+  "phistRunOn": {
+    "message": "$1 in a row on $2.",
+    "description": "The coach on the best run; $1 is its length, $2 a weekday."
+  },
+  "phistSharp": {
+    "message": "A sharp week.",
+    "description": "The coach, when most puzzles were solved first try."
+  },
+  "phistSteady": {
+    "message": "A steady week.",
+    "description": "The coach, when about half the puzzles were solved first try."
+  },
+  "phistTough": {
+    "message": "Tough puzzles this week.",
+    "description": "The coach, when few puzzles were solved first try."
+  },
+  "phistMissedOne": {
+    "message": "One still beats you: shall we go back to it?",
+    "description": "The coach, when one failed puzzle is left to retry."
+  },
+  "phistMissedMany": {
+    "message": "$1 still beat you: shall we go back to them?",
+    "description": "The coach; $1 is how many failed puzzles are left to retry."
+  },
+  "practiceAutoNextHint": {
+    "message": "Straight on to the next one once you solve it.",
+    "description": "Under a practice drill's \"Load next exercise immediately\" switch: what it does."
+  },
+  "practiceMissed": {
+    "message": "Not quite! Give it another go.",
+    "description": "The coach, when a practice exercise was missed."
+  },
+  "phistAllClear": {
+    "message": "Nothing left to retry: on to new ones.",
+    "description": "The coach, when every failed puzzle was solved since."
+  },
+  "phistNone": {
+    "message": "No puzzles these last 7 days.",
+    "description": "The coach, when no puzzle was played in the period."
+  },
+  "phistNoneBody": {
+    "message": "A few a day keep you sharp.",
+    "description": "After the coach's line on an empty week."
+  },
+  "phistRetryOne": {
+    "message": "Retry the missed one",
+    "description": "A button to Lichess's replay of the one failed puzzle."
+  },
+  "phistRetryMany": {
+    "message": "Retry the $1 missed",
+    "description": "A button to Lichess's replay of the failed puzzles; $1 is how many."
+  },
+  "phistKeepGoing": {
+    "message": "Keep going",
+    "description": "A button to the next puzzle."
+  },
+  "phistStart": {
+    "message": "Solve puzzles",
+    "description": "A button to the puzzles, after an empty week."
+  },
+  "phistToRetry": {
+    "message": "To retry",
+    "description": "The heading over the failed puzzles' boards."
+  },
+  "phistToRetrySub": {
+    "message": "Missed, not solved since",
+    "description": "Beside the heading over the failed puzzles."
+  },
+  "phistRetry": {
+    "message": "Retry",
+    "description": "Under a failed puzzle's board, its link."
+  },
+  "variationFolded": {
+    "message": "$1 moves",
+    "description": "A folded run of moves in an analysis variation, as a pill that opens it; $1 is how many (4 or more)."
+  },
+  "noticeBackOnline": {
+    "message": "Connected again",
+    "description": "The toast that says Lichess's connection is back, after it said \"Reconnecting\"."
+  },
+  "noticeClose": {
+    "message": "Close",
+    "description": "A toast's close button, read out by screen readers."
+  },
+  "teamJoined": {
+    "message": "You joined the team",
+    "description": "The toast once the user joined a team."
+  },
+  "teamLeft": {
+    "message": "You left the team",
+    "description": "The toast once the user left a team."
+  },
+  "underboardClose": {
+    "message": "Close",
+    "description": "The close button over the free analysis board's FEN and PGN fields, read out by screen readers."
+  },
+  "coachPickerTitle": {
+    "message": "Choose your coach",
+    "description": "The title of the Game Review's coach picker, opened by a click on the coach."
+  },
+  "coachPickerBody": {
+    "message": "Each coach words the review their own way. Your pick goes for the puzzles and the drills too.",
+    "description": "What the coach picker's pick does."
+  },
+  "coachPickerClose": {
+    "message": "Close",
+    "description": "The coach picker's close button, read out by screen readers."
+  },
+  "settingsPagePlay": {
+    "message": "Games",
+    "description": "The settings' page for the game intro, the chat's quick replies and the home's quick pairing cards."
+  },
+  "pairingCardsTitle": {
+    "message": "Your home cards",
+    "description": "The title of the list of the home's quick pairing cards."
+  },
+  "pairingCardsBody": {
+    "message": "The home's quick pairing shows them in this order. One click on a card's time control seeks that game.",
+    "description": "What the home cards' list is."
+  },
+  "pairingReset": {
+    "message": "Restore the defaults",
+    "description": "The button that puts back the four speed cards, as they first were."
+  },
+  "pairingMoveUp": {
+    "message": "Move up",
+    "description": "A card's button that moves it one place up, read out by screen readers."
+  },
+  "pairingMoveDown": {
+    "message": "Move down",
+    "description": "A card's button that moves it one place down, read out by screen readers."
+  },
+  "pairingRemove": {
+    "message": "Remove",
+    "description": "A card's button that takes it off the home, read out by screen readers."
+  },
+  "pairingSuggestionsTitle": {
+    "message": "Suggestions",
+    "description": "The title of the cards suggested from the player's recent games."
+  },
+  "pairingSuggestionsBody": {
+    "message": "What you've played the most lately, and doesn't have its card yet.",
+    "description": "Where the suggestions come from."
+  },
+  "pairingSuggestionsLoading": {
+    "message": "Reading your recent games…",
+    "description": "While the player's recent games are fetched for the suggestions."
+  },
+  "pairingSuggestionsNone": {
+    "message": "Everything you play often already has its card.",
+    "description": "No suggestion left."
+  },
+  "pairingGames": {
+    "message": "$1 recent games",
+    "description": "How many of the player's recent games a suggestion stands for; $1 is the number."
+  },
+  "pairingDefaultCard": {
+    "message": "A default card",
+    "description": "A suggestion that puts back one of the four speed cards."
+  },
+  "pairingAdd": {
+    "message": "Add",
+    "description": "The button that adds a suggested or made card to the home."
+  },
+  "pairingCreateTitle": {
+    "message": "Make your own card",
+    "description": "The title of the form that makes a card of the player's own."
+  },
+  "pairingCreateBody": {
+    "message": "A variant and up to four time controls of your choice, rated or not.",
+    "description": "What the form makes."
+  },
+  "pairingVariant": {
+    "message": "Variant",
+    "description": "The form's variant menu."
+  },
+  "pairingMinutes": {
+    "message": "Minutes per side",
+    "description": "The form's menu of the clock's minutes."
+  },
+  "pairingIncrement": {
+    "message": "Increment in seconds",
+    "description": "The form's menu of the clock's increment."
+  },
+  "pairingMode": {
+    "message": "Mode",
+    "description": "The form's menu of rated or casual."
+  },
+  "pairingRated": {
+    "message": "Rated",
+    "description": "A game that counts for the rating."
+  },
+  "pairingCasual": {
+    "message": "Casual",
+    "description": "A game that doesn't count for the rating."
+  },
+  "pairingFull": {
+    "message": "$1 cards at most: remove one to add another.",
+    "description": "Why nothing can be added; $1 is the most cards the home shows."
+  },
+  "pairingThere": {
+    "message": "This game already has its card.",
+    "description": "Why the made card can't be added."
+  },
+  "variantStandard": {
+    "message": "Standard",
+    "description": "A chess variant: the usual rules."
+  },
+  "variantChess960": {
+    "message": "Chess960",
+    "description": "A chess variant."
+  },
+  "variantCrazyhouse": {
+    "message": "Crazyhouse",
+    "description": "A chess variant."
+  },
+  "variantKingOfTheHill": {
+    "message": "King of the Hill",
+    "description": "A chess variant."
+  },
+  "variantThreeCheck": {
+    "message": "Three-check",
+    "description": "A chess variant."
+  },
+  "variantAntichess": {
+    "message": "Antichess",
+    "description": "A chess variant."
+  },
+  "variantAtomic": {
+    "message": "Atomic",
+    "description": "A chess variant."
+  },
+  "variantHorde": {
+    "message": "Horde",
+    "description": "A chess variant."
+  },
+  "variantRacingKings": {
+    "message": "Racing Kings",
+    "description": "A chess variant."
+  },
+  "pairingAddClock": {
+    "message": "Add a time control",
+    "description": "The form's button for another time control on the card, four at most."
+  },
+  "pairingRemoveClock": {
+    "message": "Remove this time control",
+    "description": "The cross that takes a time control off the made card, read out by screen readers."
+  },
+  "pairingEdit": {
+    "message": "Edit",
+    "description": "A card's button that opens it in the form, read out by screen readers."
+  },
+  "pairingEditTitle": {
+    "message": "Edit a card",
+    "description": "The title of the form while it changes one of the home cards."
+  },
+  "pairingEditBody": {
+    "message": "Its variant, its mode and up to four time controls, as you like.",
+    "description": "What the form changes on a card."
+  },
+  "pairingSave": {
+    "message": "Save",
+    "description": "The button that puts the card changed in the form in its place on the home."
+  },
+  "pairingCancel": {
+    "message": "Cancel",
+    "description": "The button that leaves a card as it was and empties the form."
+  },
+  "settingsPageBackup": {
+    "message": "Backup",
+    "description": "The settings' tab that exports them to a file and imports them back."
+  },
+  "settingsPageSupport": {
+    "message": "Support",
+    "description": "The settings' tab for those who'd like to help the extension: a star, a review."
+  },
+  "supportLead": {
+    "message": "Free, ad-free and open source. Two quick things help it reach more players."
+  },
+  "supportTitle": {
+    "message": "Enjoying Lichess Neo?",
+    "description": "The Support page's headline, under the coach and its stars."
+  },
+  "supportStarStep": {
+    "message": "01 · 10 sec",
+    "description": "Over the GitHub card: its place, then how long it takes."
+  },
+  "supportReviewStep": {
+    "message": "02 · 1 min",
+    "description": "Over the review card: its place, then how long it takes."
+  },
+  "supportStarTitle": {
+    "message": "Star it on GitHub",
+    "description": "The Support page's first card: a star on the project's repository."
+  },
+  "supportStarBody": {
+    "message": "The project shows up for more players and developers."
+  },
+  "supportStar": {
+    "message": "Give a star",
+    "description": "The button that opens the repository on GitHub."
+  },
+  "supportReviewTitle": {
+    "message": "Review it on $1",
+    "description": "The Support page's second card: $1 is the store's name (Chrome Web Store, Firefox Add-ons)."
+  },
+  "supportReviewBody": {
+    "message": "A few stars and a word: that's what people read before they install it."
+  },
+  "supportReviewOther": {
+    "message": "Or on $1",
+    "description": "The quieter link under the review's button: $1 is the other store's name."
+  },
+  "supportReview": {
+    "message": "Write a review",
+    "description": "The button that opens the extension's page on its store."
+  },
+  "backupExportTitle": {
+    "message": "Export my settings",
+    "description": "The card that saves every setting to a file."
+  },
+  "backupExportBody": {
+    "message": "A file with all of Lichess Neo's settings: the look, the coach, your boards, your avatar and your imported packs. Keep it to get them back after clearing your browser's data, or share it.",
+    "description": "What the export card's file holds."
+  },
+  "backupExport": {
+    "message": "Export",
+    "description": "The button that downloads the settings' file."
+  },
+  "backupExportFailed": {
+    "message": "The settings could not be read: reload the page and try again.",
+    "description": "Shown when the export fails."
+  },
+  "backupImportTitle": {
+    "message": "Import settings",
+    "description": "The card that puts a file's settings back."
+  },
+  "backupImportBody": {
+    "message": "Pick a file exported from Lichess Neo, yours or another player's. It replaces your settings; the packs you have are kept.",
+    "description": "What importing a file does."
+  },
+  "backupImport": {
+    "message": "Choose a file",
+    "description": "The button that opens the file picker."
+  },
+  "backupSummary": {
+    "message": "Backup of $1.",
+    "description": "What the picked file is: $1 is when it was made."
+  },
+  "backupSummaryPacks": {
+    "message": "Packs: $1.",
+    "description": "The packs the picked file holds: $1 is their names."
+  },
+  "backupRestore": {
+    "message": "Replace my settings",
+    "description": "The button that puts the picked file's settings in place of the current ones."
+  },
+  "backupCancel": {
+    "message": "Cancel",
+    "description": "The button that drops the picked file."
+  },
+  "backupInvalid": {
+    "message": "This file isn't a Lichess Neo backup.",
+    "description": "Shown when the picked file can't be read as a backup."
+  },
+  "backupRestoreFailed": {
+    "message": "The settings could not be saved: try again.",
+    "description": "Shown when the import fails."
+  },
+  "relayPanelGames": {
+    "message": "Games",
+    "description": "The tab of a broadcast game's panel that lists the round's other games."
+  },
+  "relayPanelLive": {
+    "message": "Live",
+    "description": "The tab of a broadcast game's panel that shows the game's live position."
+  },
+  "roundPanelMoves": {
+    "message": "Moves",
+    "description": "The game panel's tab that shows the move list."
+  },
+  "roundPanelChat": {
+    "message": "Chat",
+    "description": "The game panel's tab that shows the chat room."
+  },
+  "roundPanelGame": {
+    "message": "Game",
+    "description": "The game panel's tab that shows the game's info, where the game has no chat."
+  },
+  "cardLive": {
+    "message": "Live",
+    "description": "The hover card's badge on a player who is streaming."
+  },
+  "cardFide": {
+    "message": "FIDE $1",
+    "description": "The hover card's FIDE rating; $1 is the rating."
+  },
+  "cardPlayedHours": {
+    "message": "$1 h played",
+    "description": "How long the player has played, in hours; $1 is the number."
+  },
+  "cardPlayedMinutes": {
+    "message": "$1 min played",
+    "description": "How long the player has played, under an hour; $1 is the number of minutes."
+  },
+  "cardTop": {
+    "message": "top $1 %",
+    "description": "Where their rating stands among that speed's players; $1 is a percentage."
+  },
+  "cardHighest": {
+    "message": "best $1",
+    "description": "The highest they ever reached in that rating; $1 is the rating."
+  },
+  "cardOpponents": {
+    "message": "avg opp $1",
+    "description": "The average rating of their opponents in that speed; $1 is the rating."
+  },
+  "cardWinShare": {
+    "message": "$1 % won",
+    "description": "The share of their games won; $1 is a percentage."
+  },
+  "cardDrawShare": {
+    "message": "$1 % drawn",
+    "description": "The share of their games drawn; $1 is a percentage."
+  },
+  "cardLossShare": {
+    "message": "$1 % lost",
+    "description": "The share of their games lost; $1 is a percentage."
+  },
+  "cardStreak": {
+    "message": "$1 wins in a row",
+    "description": "The winning streak they are on; $1 is how many games."
+  },
+  "cardBeat": {
+    "message": "Beat $1 ($2)",
+    "description": "Their best win: $1 is the opponent's name, $2 that opponent's rating."
+  },
+  "zenExit": {
+    "message": "Exit Zen mode",
+    "description": "In Zen mode, the label of Lichess's Zen mode button, which leaves it."
+  },
+  "simulFormDetails": {
+    "message": "Details",
+    "description": "The simul form's card for the start time and the description."
+  },
+  "simulFormExtraTime": {
+    "message": "Your extra time",
+    "description": "The simul form's heading over the host's extra clock time, at the start and per player."
+  },
+  "simulFormClockWith": {
+    "message": "on your clock with $1 players",
+    "description": "After the host's time in the simul form's clock card (\"45 min\"); $1 is how many players."
+  },
+  "simulFormClockAlone": {
+    "message": "on your clock",
+    "description": "After the host's time in the simul form's clock card (\"20 min\"), when no time is added per player."
+  },
+  "simulFormClockOthers": {
+    "message": "Your opponents get $1 each.",
+    "description": "Below the host's time in the simul form; $1 is everyone else's initial time (\"20 min\")."
+  },
+  "simulFormPreview": {
+    "message": "Preview in the list",
+    "description": "Over the simul form's preview of the simul's card in the simuls list."
+  },
+  "simulFormYouPlay": {
+    "message": "You play",
+    "description": "The simul form's summary: the host's color."
+  },
+  "simulFormYourClock": {
+    "message": "Your clock",
+    "description": "The simul form's summary: the host's initial time."
+  },
+  "simulFormPerPlayer": {
+    "message": "$1 + $2 per player",
+    "description": "The host's initial time in the simul form's summary; $1 the time at the start, $2 the time added per player."
+  },
+  "simulFormConditions": {
+    "message": "$1 conditions",
+    "description": "The simul form's summary of its entry conditions, when several are set; $1 is how many."
+  },
+  "simulFormStarts": {
+    "message": "Starts",
+    "description": "The simul form's summary: the estimated start time."
+  },
+  "paletteSearch": {
+    "message": "Search",
+    "description": "The sidebar's search button, and the command palette's name."
+  },
+  "palettePlaceholder": {
+    "message": "Search a player, a page, an action…",
+    "description": "The command palette's field, empty."
+  },
+  "paletteGroupPages": {
+    "message": "Pages",
+    "description": "The command palette's group of the sidebar's pages."
+  },
+  "paletteGroupActions": {
+    "message": "Actions",
+    "description": "The command palette's group of actions (theme, settings…)."
+  },
+  "paletteGroupPlayers": {
+    "message": "Players",
+    "description": "The command palette's group of players found."
+  },
+  "paletteMyProfile": {
+    "message": "My profile",
+    "description": "The command palette's action to go to one's own profile."
+  },
+  "paletteNothing": {
+    "message": "Nothing found",
+    "description": "The command palette when nothing matches."
+  },
+  "paletteMove": {
+    "message": "to move",
+    "description": "The command palette's hint after the arrow keys."
+  },
+  "paletteOpen": {
+    "message": "to open",
+    "description": "The command palette's hint after the Enter key."
+  },
+  "studyChapterOf": {
+    "message": "Chapter $1 of $2",
+    "description": "Over a study's board, the chapter on show; $1 is its number, $2 how many there are. A click opens the list of chapters."
+  },
+  "studyPreviousChapter": {
+    "message": "Previous chapter",
+    "description": "The button over a study's board that opens the chapter before this one."
+  },
+  "studyNextChapter": {
+    "message": "Next chapter",
+    "description": "The button over a study's board that opens the chapter after this one."
+  },
+  "studyAddChapter": {
+    "message": "Add a chapter",
+    "description": "The button over a study's board that opens Lichess's form for a new chapter, for those who can edit the study."
+  },
+  "studyPanelInfo": {
+    "message": "Info",
+    "description": "The tab of a study's panel that shows its description, tags and sharing."
+  },
+  "stakesWin": {
+    "message": "Win",
+    "description": "The tooltip on what a rated game in play gives its player for a win, in the pill of their bar."
+  },
+  "stakesDraw": {
+    "message": "Draw",
+    "description": "The tooltip on what a rated game in play gives its player for a draw, in the pill of their bar."
+  },
+  "stakesLoss": {
+    "message": "Loss",
+    "description": "The tooltip on what a rated game in play gives its player for a loss, in the pill of their bar."
+  },
+  "settingRatingStakes": {
+    "message": "Points at stake",
+    "description": "The setting that shows, in a rated game, what each outcome does to the player's rating."
+  },
+  "settingRatingStakesBody": {
+    "message": "In a rated game, a pill by your clock shows the points a win, a draw or a loss would bring or cost you. Watching a game, each player's.",
+    "description": "What the points at stake setting covers."
+  },
+  "repliesTitle": {
+    "message": "Quick replies",
+    "description": "The title of the settings card of the chat's quick replies."
+  },
+  "repliesBody": {
+    "message": "The messages a game's chat offers in one click: $1 at most at the start and at the end, on one line, a long one cut short.",
+    "description": "What the quick replies card is; $1 is the most replies of each list."
+  },
+  "repliesReset": {
+    "message": "Put Lichess's back",
+    "description": "The button that puts back Lichess's own quick replies."
+  },
+  "repliesStart": {
+    "message": "At the start of a game",
+    "description": "The label of the quick replies offered at a game's start."
+  },
+  "repliesEnd": {
+    "message": "At the end of a game",
+    "description": "The label of the quick replies offered at a game's end."
+  },
+  "repliesMessage": {
+    "message": "Message",
+    "description": "A quick reply's field, read out by screen readers."
+  },
+  "repliesPlaceholder": {
+    "message": "A message of your own",
+    "description": "The field to write a new quick reply in."
+  },
+  "repliesAdd": {
+    "message": "Add",
+    "description": "The button that adds the message written to the quick replies."
+  },
+  "repliesLichess": {
+    "message": "From Lichess:",
+    "description": "Before Lichess's own quick replies that the list left out, to put back."
+  },
+  "repliesEmpty": {
+    "message": "None: the chat offers no message here.",
+    "description": "When a list of quick replies is empty."
+  },
+  "repliesMoveUp": {
+    "message": "Move up",
+    "description": "A quick reply's button that moves it one place up, read out by screen readers."
+  },
+  "repliesMoveDown": {
+    "message": "Move down",
+    "description": "A quick reply's button that moves it one place down, read out by screen readers."
+  },
+  "repliesRemove": {
+    "message": "Remove",
+    "description": "A quick reply's button that takes it off the list, read out by screen readers."
+  },
+  "packsPlaySet": {
+    "message": "Play the set",
+    "description": "A sound set's tile: plays its sounds one after the other."
+  },
+  "packsStopSet": {
+    "message": "Stop",
+    "description": "A sound set's tile: stops it playing."
+  },
+  "packsSoundCount": {
+    "message": "$1 sounds",
+    "description": "A sound set's tile, at rest; $1 is how many sounds it has, 2 or more."
+  },
+  "packsSoundCountOne": {
+    "message": "1 sound",
+    "description": "A sound set's tile, at rest, when it has one sound."
+  },
+  "packsSoundNameMoveSelf": {
+    "message": "Your move",
+    "description": "A sound set's tile, while its move-self sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameMoveOpponent": {
+    "message": "Their move",
+    "description": "A sound set's tile, while its move-opponent sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameMoveCheck": {
+    "message": "Check",
+    "description": "A sound set's tile, while its move-check sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameMoveSlide": {
+    "message": "Long move",
+    "description": "A sound set's tile, while its move-slide sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameMoveSlideCheck": {
+    "message": "Long move, check",
+    "description": "A sound set's tile, while its move-slide-check sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameMoveKnight": {
+    "message": "Knight move",
+    "description": "A sound set's tile, while its move-knight sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCapture": {
+    "message": "Capture",
+    "description": "A sound set's tile, while its capture sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCaptureCheck": {
+    "message": "Capture, check",
+    "description": "A sound set's tile, while its capture-check sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCaptureSlide": {
+    "message": "Long capture",
+    "description": "A sound set's tile, while its capture-slide sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCaptureSlideCheck": {
+    "message": "Long capture, check",
+    "description": "A sound set's tile, while its capture-slide-check sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCastle": {
+    "message": "Castling",
+    "description": "A sound set's tile, while its castle sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNamePromote": {
+    "message": "Promotion",
+    "description": "A sound set's tile, while its promote sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCapturePromote": {
+    "message": "Promotion, capture",
+    "description": "A sound set's tile, while its capture-promote sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameCheckmate": {
+    "message": "Checkmate",
+    "description": "A sound set's tile, while its checkmate sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNamePremove": {
+    "message": "Premove",
+    "description": "A sound set's tile, while its premove sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameIllegal": {
+    "message": "Refused move",
+    "description": "A sound set's tile, while its illegal sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameNotify": {
+    "message": "Notification",
+    "description": "A sound set's tile, while its notify sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameTenseconds": {
+    "message": "Low time",
+    "description": "A sound set's tile, while its tenseconds sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameGameStart": {
+    "message": "Game start",
+    "description": "A sound set's tile, while its game-start sound plays: what it plays on, in a few words."
+  },
+  "packsSoundNameGameEnd": {
+    "message": "Game end",
+    "description": "A sound set's tile, while its game-end sound plays: what it plays on, in a few words."
   }
 }

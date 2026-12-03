@@ -1,4 +1,4 @@
-import { queryAll, queryOne, setData, setStyleProperty } from '#shared/dom.ts';
+import { queryAll, setData, setStyleProperty } from '#shared/dom.ts';
 import type { Feature } from '#shared/features.ts';
 import { onEveryTick } from '#content/sync-loop.ts';
 
@@ -23,11 +23,11 @@ export function syncRounds(): void {
   const counts = '.swiss-home .swisses .rounds, main.swiss .swiss__meta__round';
   for (const rounds of queryAll(document, counts, HTMLElement)) {
     const text = rounds.textContent;
-    if (rounds.dataset.cdcRounds === text) continue;
-    setData(rounds, 'cdcRounds', text);
+    if (rounds.dataset.lnExtRounds === text) continue;
+    setData(rounds, 'lnExtRounds', text);
     const progress = roundsProgress(text);
     const bar = rounds.matches('.swiss__meta__round') ? rounds.parentElement : rounds;
-    if (progress !== null && bar) setStyleProperty(bar, '--cdc-progress', progress);
+    if (progress !== null && bar) setStyleProperty(bar, '--ln-ext-progress', progress);
   }
 }
 
@@ -37,18 +37,8 @@ export function syncRounds(): void {
 export function syncMedals(): void {
   for (const rank of queryAll(document, 'main.swiss .swiss__standing td.rank', HTMLElement)) {
     const text = rank.textContent.trim();
-    setData(rank, 'cdcMedal', MEDALS.has(text) ? text : null);
+    setData(rank, 'lnExtMedal', MEDALS.has(text) ? text : null);
   }
-}
-
-// From 1260px the page doesn't scroll, only its middle column does. Page keys
-// act on the focused scroller, so the column takes the focus once, unless
-// something else has it.
-export function syncFocus(): void {
-  const column = queryOne(document, 'main.swiss .swiss__main:not([tabindex])', HTMLElement);
-  if (!column || !matchMedia('(min-width: 1260px)').matches) return;
-  column.tabIndex = -1;
-  if (document.activeElement === document.body) column.focus({ preventScroll: true });
 }
 
 export const swiss: Feature = {
@@ -56,6 +46,5 @@ export const swiss: Feature = {
   start: () => {
     onEveryTick('swiss rounds', syncRounds);
     onEveryTick('swiss medals', syncMedals);
-    onEveryTick('swiss focus', syncFocus);
   },
 };

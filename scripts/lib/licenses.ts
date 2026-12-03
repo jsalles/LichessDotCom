@@ -1,6 +1,6 @@
 // Third-party code bundled into the scripts ships with its license: the
-// build fails on a bundled package that isn't listed here. Bundled files keep
-// theirs in public/licenses.
+// build fails on a bundled package that isn't listed here. A file bundled under
+// another's license goes with it in public/licenses.
 
 interface License {
   /** The package, as it's named under node_modules. */
@@ -12,7 +12,20 @@ interface License {
 }
 
 export const LICENSES: readonly License[] = [
-  { name: 'lottie-web', from: 'node_modules/lottie-web/LICENSE.md', to: 'licenses/lottie-web.md' },
+  { name: '@foleyjs/core', from: 'node_modules/@foleyjs/core/LICENSE', to: 'licenses/foley.md' },
+  // Its icons in img/hugeicons too (scripts/icons.ts).
+  {
+    name: '@hugeicons/core-free-icons',
+    from: 'node_modules/@hugeicons/core-free-icons/LICENSE.md',
+    to: 'licenses/hugeicons.md',
+  },
+  { name: 'fflate', from: 'node_modules/fflate/LICENSE', to: 'licenses/fflate.md' },
+  // Motion's packages share its MIT license.
+  { name: 'motion', from: 'node_modules/motion/LICENSE.md', to: 'licenses/motion.md' },
+  { name: 'motion-dom', from: 'node_modules/motion/LICENSE.md', to: 'licenses/motion.md' },
+  { name: 'motion-utils', from: 'node_modules/motion/LICENSE.md', to: 'licenses/motion.md' },
+  { name: 'framer-motion', from: 'node_modules/motion/LICENSE.md', to: 'licenses/motion.md' },
+  { name: 'three', from: 'node_modules/three/LICENSE', to: 'licenses/three.md' },
   { name: 'zod', from: 'node_modules/zod/LICENSE', to: 'licenses/zod.md' },
 ];
 

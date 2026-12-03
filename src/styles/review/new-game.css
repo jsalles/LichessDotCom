@@ -1,0 +1,36 @@
+/* A new game like the one reviewed (page/review/view/new-game.ts): a primary pill beside the
+   review's tabs. Seeking, it takes the game page's look (game/game-over.css). */
+
+.ln-ext-review__new {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--ln-ext-btn-primary);
+  box-shadow: var(--ln-ext-btn-primary-shadow);
+  color: var(--ln-ext-white) !important;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none !important;
+  text-shadow: 0 1px 1px #00000033;
+}
+
+/* A narrow panel from 1020px (300px at 1024): a tighter pill leaves the tabs their room. */
+@container ln-ext-review-modes (max-width: 380px) {
+  .ln-ext-review__new {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+.ln-ext-review__new:hover {
+  background: var(--ln-ext-btn-primary-hover);
+}
+
+.ln-ext-review__new[data-ln-ext-seek] {
+  background: var(--ln-ext-btn-grey);
+  color: var(--ln-ext-text-strong) !important;
+  text-shadow: none;
+}

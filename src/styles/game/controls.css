@@ -1,139 +1,214 @@
 /* ---- Controls --- */
 
+main.round .rcontrols {
+  grid-area: controls !important;
+  align-self: start;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 8px 8px;
+  background: var(--ln-ext-bg-panel);
+}
+
+/* From 1020px they stand over the panel's bottom, level with the board's lower edge: the part
+ * on show leaves them room (panel-tabs.css), so a tall one at a game's end squeezes the part
+ * rather than pushing the board or the player's bar off the screen. */
 @media (min-width: 1020px) {
   main.round .rcontrols {
-    grid-area: controls !important;
-    align-self: start;
-    box-sizing: border-box;
-    width: 100%;
-    padding: 4px 8px 8px;
-    background: var(--cdc-bg-panel);
+    grid-area: moves !important;
+    align-self: end;
+    z-index: 4;
+    border-top: 1px solid var(--ln-ext-border);
+    border-radius: 0 0 6px 6px;
+  }
+}
+
+/* While playing: equal big grey buttons, resign first, then abort or takeback, then draw.
+ * Lichess's analysis link and menu stay hidden, as on its own desktop layout.
+ * Margins, not a gap, so a folded button leaves none: the row reaches 8px past its box.
+ * Lichess centers the row: once cancel is gone, resign would jump to the middle. */
+main.round .rcontrols .ricons {
+  display: flex !important;
+  justify-content: flex-start !important;
+  margin: 4px 0 0 !important;
+  margin-inline-end: -8px !important;
+}
+
+main.round .rcontrols .ricons .fbt:is(.analysis, .board-menu-toggle-btn) {
+  display: none !important;
+}
+
+/* Each button's width is capped at its share, so the caps add up to the row and a
+ * button folding gives its room to the one opening, as the review's nav (bubble.css).
+ * A button coming back gets its room first, then fades in: it's never seen squeezed. */
+main.round .rcontrols .ricons .fbt {
+  position: static !important;
+  flex: 1 1 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto !important;
+  min-width: 0;
+  max-width: calc(100% / 3 - 8px);
+  height: 48px;
+  margin: 0 !important;
+  margin-inline-end: 8px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-neutral-12) !important;
+  font-size: 24px !important;
+  text-shadow: none !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition:
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease-out 0.2s,
+    transform 0.2s ease-out 0.2s,
+    background-color 0.15s !important;
+}
+
+main.round .rcontrols .ricons .fbt:hover:not(:disabled) {
+  background: var(--ln-ext-btn-grey-hover) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+main.round .rcontrols .ricons .fbt:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* A resignation's confirm and cancel stay where resign was; a draw's, where draw was. */
+main.round
+  .rcontrols
+  .ricons
+  :is(.resign, .act-confirm .yes:not(.draw-yes), .act-confirm .yes:not(.draw-yes) + .no) {
+  order: -1;
+}
+
+/* Confirming a resignation or a draw offer: Lichess swaps that button for confirm (red or
+ * primary) and cancel. The others fade out where they are, then their room folds away
+ * while the pair opens out to halves. */
+main.round .rcontrols .ricons.confirm > .fbt {
+  max-width: 0;
+  margin-inline-end: 0 !important;
+  opacity: 0;
+  visibility: hidden !important;
+  transform: scale(0.85) !important;
+  transition:
+    opacity 0.12s ease-in,
+    transform 0.12s ease-in,
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    visibility 0s 0.12s !important;
+}
+
+main.round .rcontrols .ricons .act-confirm {
+  display: contents;
+}
+
+main.round .rcontrols .ricons .act-confirm .fbt {
+  max-width: calc(50% - 8px);
+  transition:
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    opacity 0.2s ease-out 0.27s,
+    transform 0.2s ease-out 0.27s,
+    background-color 0.2s !important;
+}
+
+main.round .rcontrols .ricons .act-confirm .yes {
+  background: var(--ln-ext-btn-red) !important;
+  box-shadow: var(--ln-ext-btn-red-shadow);
+  color: var(--ln-ext-white) !important;
+}
+
+main.round .rcontrols .ricons .act-confirm .yes:hover {
+  background: var(--ln-ext-btn-red-hover) !important;
+}
+
+main.round .rcontrols .ricons .act-confirm .yes.draw-yes {
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow);
+}
+
+main.round .rcontrols .ricons .act-confirm .yes.draw-yes:hover {
+  background: var(--ln-ext-btn-primary-hover) !important;
+}
+
+/* The pair is drawn anew: confirm starts as the grey button it replaces, cancel folded
+ * and faded out, to fade in once it has most of its room.
+ * Cancelling draws that button anew too, from the confirm's half; on a page's first draw
+ * its share is narrower than that, so it doesn't move. */
+@starting-style {
+  main.round .rcontrols .ricons .act-confirm > .fbt.yes {
+    max-width: calc(100% / 3 - 8px);
+    background-color: var(--ln-ext-btn-grey) !important;
   }
 
-  /* While playing: equal big grey buttons, resign first, then abort or takeback, then draw.
-   * Lichess's analysis link and menu stay hidden, as on its own desktop layout. */
-  main.round .rcontrols .ricons {
-    display: flex !important;
-    gap: 8px;
-    margin: 4px 0 0 !important;
+  main.round .rcontrols .ricons .act-confirm > .fbt.no {
+    max-width: 0;
+    margin-inline-end: 0 !important;
+    opacity: 0;
+    transform: scale(0.85) !important;
   }
 
-  main.round .rcontrols .ricons .fbt:is(.analysis, .board-menu-toggle-btn) {
-    display: none !important;
+  main.round .rcontrols .ricons > .fbt:is(.resign, .draw-yes) {
+    max-width: calc(50% - 8px);
   }
+}
 
-  main.round .rcontrols .ricons .fbt {
-    position: static !important;
-    flex: 1 1 0;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    width: auto !important;
-    height: 48px;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 8px !important;
-    background: var(--cdc-btn-grey) !important;
-    box-shadow: var(--cdc-btn-grey-shadow);
-    color: #d0cfcd !important;
-    font-size: 24px !important;
-    text-shadow: none !important;
-    visibility: visible !important;
-    transform: none !important;
-    filter: none !important;
-    transition: background 0.15s !important;
-  }
+/* A draw or takeback offer: the question between a grey decline and a primary accept. */
+main.round .rcontrols .question {
+  gap: 8px;
+  margin-top: 4px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
 
-  main.round .rcontrols .ricons .fbt:hover:not(:disabled) {
-    background: var(--cdc-btn-grey-hover) !important;
-    color: #fff !important;
-  }
+main.round .rcontrols .question p {
+  flex: 1 1 auto !important;
+  margin: 0;
+  padding: 0 !important;
+  color: var(--ln-ext-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
 
-  main.round .rcontrols .ricons .fbt:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
+main.round .rcontrols .question :is(a, button) {
+  flex: 0 0 64px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 !important;
+  border-radius: 8px;
+  background: var(--ln-ext-btn-grey) !important;
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-neutral-12) !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
 
-  main.round .rcontrols .ricons :is(.resign, .act-confirm) {
-    order: -1;
-  }
+main.round .rcontrols .question :is(a, button):hover {
+  background: var(--ln-ext-btn-grey-hover) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
 
-  /* Confirming a resignation or a draw offer: only confirm (red or green) and cancel. */
-  main.round .rcontrols .ricons.confirm > .fbt {
-    display: none !important;
-  }
+main.round .rcontrols .question .yes {
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow);
+  color: var(--ln-ext-white) !important;
+}
 
-  main.round .rcontrols .ricons .act-confirm {
-    display: contents;
-  }
-
-  main.round .rcontrols .ricons .act-confirm .yes {
-    background: var(--cdc-btn-red) !important;
-    box-shadow: var(--cdc-btn-red-shadow);
-    color: #fff !important;
-  }
-
-  main.round .rcontrols .ricons .act-confirm .yes:hover {
-    background: var(--cdc-btn-red-hover) !important;
-  }
-
-  main.round .rcontrols .ricons .act-confirm .yes.draw-yes {
-    background: var(--cdc-btn-green) !important;
-    box-shadow: var(--cdc-btn-green-shadow);
-  }
-
-  main.round .rcontrols .ricons .act-confirm .yes.draw-yes:hover {
-    background: var(--cdc-btn-green-hover) !important;
-  }
-
-  /* A draw or takeback offer: the question between a grey decline and a green accept. */
-  main.round .rcontrols .question {
-    gap: 8px;
-    margin-top: 4px;
-    padding: 0 !important;
-    border: 0 !important;
-    background: none !important;
-  }
-
-  main.round .rcontrols .question p {
-    flex: 1 1 auto !important;
-    margin: 0;
-    padding: 0 !important;
-    color: var(--cdc-text);
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  main.round .rcontrols .question :is(a, button) {
-    flex: 0 0 64px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 48px;
-    padding: 0 !important;
-    border-radius: 8px;
-    background: var(--cdc-btn-grey) !important;
-    box-shadow: var(--cdc-btn-grey-shadow);
-    color: #d0cfcd !important;
-    font-size: 22px !important;
-    line-height: 1 !important;
-    cursor: pointer;
-  }
-
-  main.round .rcontrols .question :is(a, button):hover {
-    background: var(--cdc-btn-grey-hover) !important;
-    color: #fff !important;
-  }
-
-  main.round .rcontrols .question .yes {
-    background: var(--cdc-btn-green) !important;
-    box-shadow: var(--cdc-btn-green-shadow);
-    color: #fff !important;
-  }
-
-  main.round .rcontrols .question .yes:hover {
-    background: var(--cdc-btn-green-hover) !important;
-  }
+main.round .rcontrols .question .yes:hover {
+  background: var(--ln-ext-btn-primary-hover) !important;
 }

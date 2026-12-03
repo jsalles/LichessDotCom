@@ -6,13 +6,20 @@
 h1,
 .box__top h1,
 .page-menu__content h1 {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
 }
 
-.box__top h1 {
-  font-size: 1.9rem !important;
+/* A page's title, the same size everywhere, whether its h1 is the box's top or inside it
+ * (Lichess sets the first larger). */
+:root {
+  --ln-ext-title-size: 28px;
+}
+
+.box__top h1,
+h1.box__top {
+  font-size: var(--ln-ext-title-size) !important;
 }
 
 h2,
@@ -31,7 +38,7 @@ h3 {
 
 .learn-stages .categ > h2,
 .practice-app section > h2 {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 1.5em !important;
   font-weight: 800 !important;
   text-align: left !important;
@@ -39,45 +46,77 @@ h3 {
 
 /* ---- Side menus --- */
 
+/* One layout for every page with a side menu: Lichess's narrow ones (.page-small: a blog
+   post, settings) were 1000px and centered, their menu adrift mid-page. As wide as the
+   others, the menu where theirs is, and a little wider than its longest link. */
+@media (min-width: 1020px) {
+  main.page-menu.page-small {
+    justify-self: stretch !important;
+    max-width: none !important;
+  }
+
+  main.page-menu > .subnav {
+    min-width: 176px;
+  }
+}
+
+/* Below 800px Lichess sizes the one column to its content, which ran wide pages off screen. */
+@media (max-width: 799.98px) {
+  main.page-menu {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 .subnav a {
   margin-bottom: 2px;
   padding: 10px 14px !important;
   border-radius: 6px !important;
-  color: var(--cdc-text-dim) !important;
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-dim) !important;
+  font-family: var(--ln-ext-font) !important;
   font-size: 15px;
   font-weight: 600;
   text-shadow: none !important;
-  transition:
-    background-color 0.18s ease-out,
-    color 0.18s ease-out !important;
+  transition: none !important;
 }
 
 .subnav a:hover {
-  background: #ffffff0d !important;
-  color: #fff !important;
+  background: var(--ln-ext-lift-5) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
+/* In the links' weight: a bolder one widened a menu sized to its longest link, which moved
+ * the page beside it from one link's page to the next. */
 .subnav a.active {
-  background: #ffffff1a !important;
-  color: #fff !important;
-  font-weight: 700;
+  background: var(--ln-ext-lift-10) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .subnav a.active::after {
   display: none !important;
 }
 
-/* Menus with an icon tile per link; each page sets `--cdc-nav-icon` and `--cdc-nav-color`.
- * content/layout/marks.ts tags the menu (`data-cdc-nav`), as a `:has()` here slowed every
+/* Menus with an icon tile per link; each page sets `--ln-ext-nav-color` and
+ * `--ln-ext-nav-glyph`, a Hugeicon painted in that color over the tile (`::after`).
+ * content/layout/marks.ts tags the menu (`data-ln-ext-nav`), as a `:has()` here slowed every
  * board move. */
 .subnav:is(
-    [data-cdc-nav~='bots'],
-    [data-cdc-nav~='broadcast'],
-    [data-cdc-nav~='puzzles'],
-    [data-cdc-nav~='account']
+    [data-ln-ext-nav~='bots'],
+    [data-ln-ext-nav~='broadcast'],
+    [data-ln-ext-nav~='puzzles'],
+    [data-ln-ext-nav~='account'],
+    [data-ln-ext-nav~='dgt'],
+    [data-ln-ext-nav~='about'],
+    [data-ln-ext-nav~='streamers'],
+    [data-ln-ext-nav~='studies'],
+    [data-ln-ext-nav~='teams'],
+    [data-ln-ext-nav~='blog'],
+    [data-ln-ext-nav~='arena-history']
   )
   a {
+  /* The open link's variables also sit on <main> (menu-titles.css): not inherited here. */
+  --ln-ext-nav-glyph: initial;
+  --ln-ext-nav-color: initial;
+  position: relative;
   display: flex !important;
   align-items: center;
   gap: 12px;
@@ -85,10 +124,17 @@ h3 {
 }
 
 .subnav:is(
-    [data-cdc-nav~='bots'],
-    [data-cdc-nav~='broadcast'],
-    [data-cdc-nav~='puzzles'],
-    [data-cdc-nav~='account']
+    [data-ln-ext-nav~='bots'],
+    [data-ln-ext-nav~='broadcast'],
+    [data-ln-ext-nav~='puzzles'],
+    [data-ln-ext-nav~='account'],
+    [data-ln-ext-nav~='dgt'],
+    [data-ln-ext-nav~='about'],
+    [data-ln-ext-nav~='streamers'],
+    [data-ln-ext-nav~='studies'],
+    [data-ln-ext-nav~='teams'],
+    [data-ln-ext-nav~='blog'],
+    [data-ln-ext-nav~='arena-history']
   )
   a::before {
   content: '';
@@ -96,169 +142,108 @@ h3 {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background:
-    var(--cdc-nav-icon, none) center / 24px 24px no-repeat,
-    color-mix(in srgb, var(--cdc-nav-color, #fff) 16%, transparent);
+  /* A link with Lichess's glyph (`[data-icon]`) gets its Hugeicon's mask (theme/hugeicons). */
+  mask: none;
+  -webkit-text-fill-color: initial;
+  background: color-mix(
+    in srgb,
+    var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 16%,
+    transparent
+  );
   box-shadow: inset 0 1px #ffffff14;
   transition:
-    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.2s,
     box-shadow 0.2s !important;
 }
 
 .subnav:is(
-    [data-cdc-nav~='bots'],
-    [data-cdc-nav~='broadcast'],
-    [data-cdc-nav~='puzzles'],
-    [data-cdc-nav~='account']
+    [data-ln-ext-nav~='bots'],
+    [data-ln-ext-nav~='broadcast'],
+    [data-ln-ext-nav~='puzzles'],
+    [data-ln-ext-nav~='account'],
+    [data-ln-ext-nav~='dgt'],
+    [data-ln-ext-nav~='about'],
+    [data-ln-ext-nav~='streamers'],
+    [data-ln-ext-nav~='studies'],
+    [data-ln-ext-nav~='teams'],
+    [data-ln-ext-nav~='blog'],
+    [data-ln-ext-nav~='arena-history']
   )
-  a:hover::before {
-  transform: translateY(-2px) rotate(-8deg) scale(1.08);
+  a::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 13px;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0;
+  border: none;
+  background: color-mix(
+    in srgb,
+    var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 80%,
+    var(--ln-ext-text-strong)
+  );
+  /* Without a glyph, a mask that hides it all. */
+  mask: var(--ln-ext-nav-glyph, linear-gradient(#0000, #0000)) center / contain no-repeat;
+  pointer-events: none;
 }
 
 .subnav:is(
-    [data-cdc-nav~='bots'],
-    [data-cdc-nav~='broadcast'],
-    [data-cdc-nav~='puzzles'],
-    [data-cdc-nav~='account']
+    [data-ln-ext-nav~='bots'],
+    [data-ln-ext-nav~='broadcast'],
+    [data-ln-ext-nav~='puzzles'],
+    [data-ln-ext-nav~='account'],
+    [data-ln-ext-nav~='dgt'],
+    [data-ln-ext-nav~='about'],
+    [data-ln-ext-nav~='streamers'],
+    [data-ln-ext-nav~='studies'],
+    [data-ln-ext-nav~='teams'],
+    [data-ln-ext-nav~='blog'],
+    [data-ln-ext-nav~='arena-history']
+  )
+  a.active::after {
+  /* Below 800px Lichess underlines the open link with its ::after, a bar 4px high across the
+     link: the glyph keeps its own box. */
+  width: 24px !important;
+  height: 24px !important;
+  background: color-mix(
+    in srgb,
+    var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 80%,
+    var(--ln-ext-text-strong)
+  ) !important;
+  transform: none !important;
+}
+
+.subnav:is(
+    [data-ln-ext-nav~='bots'],
+    [data-ln-ext-nav~='broadcast'],
+    [data-ln-ext-nav~='puzzles'],
+    [data-ln-ext-nav~='account'],
+    [data-ln-ext-nav~='dgt'],
+    [data-ln-ext-nav~='about'],
+    [data-ln-ext-nav~='streamers'],
+    [data-ln-ext-nav~='studies'],
+    [data-ln-ext-nav~='teams'],
+    [data-ln-ext-nav~='blog'],
+    [data-ln-ext-nav~='arena-history']
   )
   a.active::before {
-  background-color: color-mix(in srgb, var(--cdc-nav-color, #fff) 32%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 32%,
+    transparent
+  );
   box-shadow:
     inset 0 1px #ffffff26,
-    0 0 0 1px color-mix(in srgb, var(--cdc-nav-color, #fff) 45%, transparent);
+    0 0 0 1px
+      color-mix(in srgb, var(--ln-ext-nav-color, var(--ln-ext-text-strong)) 45%, transparent);
 }
 
-/* Settings links have no color icon to borrow: Lichess's 3D emoji instead. The variables
- * also go on the open page, for its title's tile. */
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/profile'],
-main.account[data-cdc-nav-active$='/account/profile'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.memo.webp');
-  --cdc-nav-color: #1baaf0;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/preferences/display'],
-main.account[data-cdc-nav-active$='/preferences/display'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/activity.artist-palette.webp');
-  --cdc-nav-color: #fa742c;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/preferences/chess-clock'],
-main.account[data-cdc-nav-active$='/preferences/chess-clock'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.stopwatch.webp');
-  --cdc-nav-color: #f7c631;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/preferences/game-behavior'],
-main.account[data-cdc-nav-active$='/preferences/game-behavior'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/activity.joystick.webp');
-  --cdc-nav-color: #8a6fd8;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/preferences/privacy'],
-main.account[data-cdc-nav-active$='/preferences/privacy'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/smileys.see-no-evil-monkey.webp');
-  --cdc-nav-color: #c8915b;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/preferences/notification'],
-main.account[data-cdc-nav-active$='/preferences/notification'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.bell.webp');
-  --cdc-nav-color: #f7c631;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/kid'],
-main.account[data-cdc-nav-active$='/account/kid'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.teddy-bear.webp');
-  --cdc-nav-color: #e27ba8;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/username'],
-main.account[data-cdc-nav-active$='/account/username'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/symbols.name-badge.webp');
-  --cdc-nav-color: #e25555;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/coach/edit'],
-main.account[data-cdc-nav-active$='/coach/edit'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/people.teacher.webp');
-  --cdc-nav-color: #26c2a3;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/passwd'],
-main.account[data-cdc-nav-active$='/account/passwd'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.key.webp');
-  --cdc-nav-color: #f7c631;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/email'],
-main.account[data-cdc-nav-active$='/account/email'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.incoming-envelope.webp');
-  --cdc-nav-color: #1baaf0;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/twofactor'],
-main.account[data-cdc-nav-active$='/account/twofactor'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.mobile-phone-with-arrow.webp');
-  --cdc-nav-color: #26c2a3;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/oauth/token'],
-main.account[data-cdc-nav-active$='/account/oauth/token'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/activity.admission-tickets.webp');
-  --cdc-nav-color: #8a6fd8;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/security'],
-main.account[data-cdc-nav-active$='/account/security'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.shield.webp');
-  --cdc-nav-color: #81b64c;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/preferences/network'],
-main.account[data-cdc-nav-active$='/preferences/network'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.satellite-antenna.webp');
-  --cdc-nav-color: #1baaf0;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/dgt'],
-main.account[data-cdc-nav-active$='/dgt'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/activity.chess.webp');
-  --cdc-nav-color: #9aa3ad;
-}
-
-.subnav[data-cdc-nav~='account'] a[href$='/account/close'],
-main.account[data-cdc-nav-active$='/account/close'] .page-menu__content {
-  --cdc-nav-icon: url('https://lichess1.org/assets/flair/img/objects.door.webp');
-  --cdc-nav-color: #e25555;
-}
-
-/* A settings page's title: white rather than Lichess's green, after its link's tile. */
+/* A settings page's title: the text's color rather than Lichess's green, after its link's tile
+ * (menu-titles.css). */
 main.account .page-menu__content h1 {
-  color: #fff !important;
-}
-
-main.account:has(.subnav a.active) .page-menu__content h1:is(.box__top, .box__top > h1) {
-  display: flex !important;
-  justify-content: flex-start !important;
-  align-items: center;
-  gap: 16px;
-}
-
-main.account:has(.subnav a.active) .page-menu__content h1:is(.box__top, .box__top > h1)::before {
-  content: '' !important;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  margin: 0 !important;
-  border-radius: 13px;
-  background:
-    var(--cdc-nav-icon, none) center / 36px 36px no-repeat,
-    color-mix(in srgb, var(--cdc-nav-color, #fff) 24%, transparent);
-  box-shadow:
-    inset 0 1px #ffffff26,
-    0 0 0 1px color-mix(in srgb, var(--cdc-nav-color, #fff) 40%, transparent);
+  color: var(--ln-ext-text-strong) !important;
 }
 
 /* Two-factor's "enabled" title has its own green check; the tile replaces it. */
@@ -268,13 +253,20 @@ main.account .page-menu__content .twofactor h1 > .is-green {
 
 /* Lichess's separators are blank gaps: draw a faint line. */
 .subnav:is(
-    [data-cdc-nav~='bots'],
-    [data-cdc-nav~='broadcast'],
-    [data-cdc-nav~='puzzles'],
-    [data-cdc-nav~='account']
+    [data-ln-ext-nav~='bots'],
+    [data-ln-ext-nav~='broadcast'],
+    [data-ln-ext-nav~='puzzles'],
+    [data-ln-ext-nav~='account'],
+    [data-ln-ext-nav~='dgt'],
+    [data-ln-ext-nav~='about'],
+    [data-ln-ext-nav~='streamers'],
+    [data-ln-ext-nav~='studies'],
+    [data-ln-ext-nav~='teams'],
+    [data-ln-ext-nav~='blog'],
+    [data-ln-ext-nav~='arena-history']
   )
   .sep {
   height: 1px;
   margin: 8px 14px !important;
-  background: var(--cdc-border);
+  background: var(--ln-ext-border);
 }

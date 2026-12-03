@@ -1,0 +1,94 @@
+/* ---- The game's sheet --- */
+
+/* The tabs' share button opens Lichess's crosstable and "Share & export" over what the tab
+   shows, under the tabs (page/review/view/render.ts sets
+   ln-ext-review-sheet); the export has its own look (analysis/export.css). Below 1020px
+   they're in the page's column already, under the moves (analysis/layout-narrow.css): no
+   button. */
+
+.ln-ext-review__share.active {
+  background: var(--ln-ext-bg-raised);
+  color: var(--ln-ext-text-strong);
+}
+
+@media (max-width: 1019.98px) {
+  .ln-ext-review__share {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1020px) {
+  html.ln-ext-review-sheet main.analyse > .analyse__underboard {
+    grid-column: rtop !important;
+    z-index: 4;
+    display: block !important;
+    box-sizing: border-box;
+    min-height: 0;
+    margin: 0 0 0 var(--ln-ext-gap) !important;
+    padding: 12px;
+    overflow-y: auto;
+    border-top: 1px solid var(--ln-ext-border);
+    background: var(--ln-ext-bg-panel);
+    box-shadow: 0 -12px 24px -16px var(--ln-ext-shade-50);
+    animation: ln-ext-sheet-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.ln-ext-review-moves.ln-ext-review-sheet main.analyse > .analyse__underboard {
+    grid-row: rtop-start / tools-end !important;
+  }
+
+  html.ln-ext-review-summary.ln-ext-review-sheet main.analyse > .analyse__underboard {
+    grid-row: rtop !important;
+  }
+
+  /* Lichess's panel: its tabs, its moves and the card, down to its controls. */
+  html.ln-ext-review-normal.ln-ext-review-sheet main.analyse > .analyse__underboard {
+    grid-row: tabs-start / rtop-end !important;
+  }
+
+  /* No tabs: the crosstable, then the export. The charts are the graph's views already. */
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__menu,
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__panels > :not(.ctable, .fen-pgn) {
+    display: none !important;
+  }
+
+  /* Lichess's box around its panels: the sheet is the box. */
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__panels {
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Lichess cuts each panel at 240px and scrolls it: the sheet scrolls instead. */
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__panels > :is(.ctable, .fen-pgn) {
+    display: block !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__panels > .fen-pgn {
+    display: flex !important;
+  }
+
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__panels > .ctable {
+    order: -1;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html.ln-ext-review-sheet main.analyse .analyse__underboard__panels > .ctable:empty {
+    display: none !important;
+  }
+}
+
+@keyframes ln-ext-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

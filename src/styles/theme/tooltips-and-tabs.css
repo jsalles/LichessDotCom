@@ -2,16 +2,17 @@
 
 /* Our tooltip (content/ui/tooltip.ts), in place of the browser's title on buttons.
  * Above the button unless there's no room; a shortcut key gets a key cap. */
-.cdc-tooltip {
+.ln-ext-tooltip {
   position: fixed;
   z-index: 10000;
   max-width: 240px;
   padding: 6px 9px;
   border-radius: 5px;
-  background: #fff;
-  box-shadow: 0 2px 8px #0006;
-  color: #312e2b;
-  font: 600 12px / 16px var(--cdc-font);
+  /* The text's color, as a bubble that stands out on either scheme. */
+  background: var(--ln-ext-neutral-14);
+  box-shadow: 0 2px 8px var(--ln-ext-shade-40);
+  color: var(--ln-ext-neutral-4);
+  font: 600 12px / 16px var(--ln-ext-font);
   text-align: center;
   pointer-events: none;
   opacity: 0;
@@ -21,39 +22,57 @@
     translate 0.12s ease-out !important;
 }
 
-.cdc-tooltip[data-side='below'] {
+.ln-ext-tooltip[data-side='below'] {
   translate: 0 -3px;
 }
 
-.cdc-tooltip.cdc-tooltip--on {
+.ln-ext-tooltip.ln-ext-tooltip--on {
   opacity: 1;
   translate: 0 0;
 }
 
-.cdc-tooltip::after {
+.ln-ext-tooltip::after {
   content: '';
   position: absolute;
-  left: var(--cdc-tooltip-arrow, 50%);
+  left: var(--ln-ext-tooltip-arrow, 50%);
   top: 100%;
   border: 5px solid transparent;
-  border-top-color: #fff;
+  border-top-color: var(--ln-ext-neutral-14);
   translate: -50% 0;
 }
 
-.cdc-tooltip[data-side='below']::after {
+.ln-ext-tooltip[data-side='below']::after {
   top: auto;
   bottom: 100%;
-  border-color: transparent transparent #fff;
+  border-color: transparent transparent var(--ln-ext-neutral-14);
+}
+
+/* A variation's eval, over the move list: frosted glass, as the move's menu (#analyse-cm),
+ * without the arrow, which the blur can't reach. */
+.ln-ext-tooltip[data-ln-ext-look='glass'] {
+  padding: 4px 8px;
+  border: 1px solid var(--ln-ext-menu-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ln-ext-menu-bg) 65%, transparent);
+  box-shadow: var(--ln-ext-menu-shadow);
+  color: var(--ln-ext-text-strong);
+  font-variant-numeric: tabular-nums;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+
+.ln-ext-tooltip[data-ln-ext-look='glass']::after {
+  content: none;
 }
 
 /* Lichess styles every <kbd> (light text, a border). */
-.cdc-tooltip kbd {
+.ln-ext-tooltip kbd {
   margin-left: 6px;
   padding: 0 5px !important;
   border: none !important;
   border-radius: 3px !important;
-  background: #312e2b1a !important;
-  box-shadow: inset 0 -1px #312e2b33 !important;
+  background: color-mix(in srgb, var(--ln-ext-neutral-4) 10%, transparent) !important;
+  box-shadow: inset 0 -1px color-mix(in srgb, var(--ln-ext-neutral-4) 20%, transparent) !important;
   color: inherit !important;
   font: inherit !important;
   font-size: 11px !important;
@@ -62,29 +81,29 @@
 /* ---- Sliding tabs --- */
 
 /* One highlight per tab bar, sliding to the picked tab. content/ui/tab-bar.ts sets
- * data-cdc-tabs (pill or line), --cdc-tab-{x,y,w,h}, and data-cdc-tabs-still on
- * a reflow. Each bar's CSS styles it (--cdc-tab-bg, -shadow, -radius, -line). */
-[data-cdc-tabs] {
+ * data-ln-ext-tabs (pill or line), --ln-ext-tab-{x,y,w,h}, and data-ln-ext-tabs-still on
+ * a reflow. Each bar's CSS styles it (--ln-ext-tab-bg, -shadow, -radius, -line). */
+[data-ln-ext-tabs] {
   position: relative;
 }
 
-[data-cdc-tabs='pill'] {
+[data-ln-ext-tabs='pill'] {
   isolation: isolate;
 }
 
-[data-cdc-tabs]::before {
+[data-ln-ext-tabs]::before {
   content: '' !important;
   position: absolute !important;
   top: 0;
   left: 0;
   z-index: -1;
   box-sizing: border-box;
-  width: var(--cdc-tab-w);
-  height: var(--cdc-tab-h);
-  border-radius: var(--cdc-tab-radius, 7px);
-  background: var(--cdc-tab-bg, var(--cdc-bg-raised));
-  box-shadow: var(--cdc-tab-shadow, 0 1px 3px #00000080);
-  transform: translate(var(--cdc-tab-x), var(--cdc-tab-y));
+  width: var(--ln-ext-tab-w);
+  height: var(--ln-ext-tab-h);
+  border-radius: var(--ln-ext-tab-radius, 7px);
+  background: var(--ln-ext-tab-bg, var(--ln-ext-bg-raised));
+  box-shadow: var(--ln-ext-tab-shadow, 0 1px 3px var(--ln-ext-shade-50));
+  transform: translate(var(--ln-ext-tab-x), var(--ln-ext-tab-y));
   pointer-events: none;
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -93,18 +112,18 @@
 }
 
 /* An underline runs along the tab's bottom edge, over the tabs. */
-[data-cdc-tabs='line']::before {
+[data-ln-ext-tabs='line']::before {
   z-index: 1;
-  height: var(--cdc-tab-line, 2px);
-  border-radius: var(--cdc-tab-radius, 0);
-  background: var(--cdc-tab-bg, #fff);
+  height: var(--ln-ext-tab-line, 2px);
+  border-radius: var(--ln-ext-tab-radius, 0);
+  background: var(--ln-ext-tab-bg, var(--ln-ext-text-strong));
   box-shadow: none;
   transform: translate(
-    var(--cdc-tab-x),
-    calc(var(--cdc-tab-y) + var(--cdc-tab-h) - var(--cdc-tab-line, 2px))
+    var(--ln-ext-tab-x),
+    calc(var(--ln-ext-tab-y) + var(--ln-ext-tab-h) - var(--ln-ext-tab-line, 2px))
   );
 }
 
-[data-cdc-tabs-still]::before {
+[data-ln-ext-tabs-still]::before {
   transition: none !important;
 }

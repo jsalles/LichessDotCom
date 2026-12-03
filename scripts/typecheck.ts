@@ -10,8 +10,12 @@ const PROJECTS = [
   'src/content',
   'src/page',
   'src/background',
+  'src/styles',
   'scripts',
+  'scripts/site',
   'tests',
+  'playground',
+  'site',
   '.',
 ];
 

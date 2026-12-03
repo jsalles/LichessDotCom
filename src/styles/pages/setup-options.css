@@ -4,8 +4,9 @@
 .game-setup group.radio {
   gap: 4px;
   padding: 4px;
-  border-radius: 10px !important;
-  background: var(--cdc-setup-track);
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 11px !important;
+  background: var(--ln-ext-setup-track);
   overflow: visible !important;
 }
 
@@ -15,7 +16,7 @@
   border: none !important;
   border-radius: 7px;
   background: transparent !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 14px;
   font-weight: 700;
   transition:
@@ -23,20 +24,24 @@
     color 0.15s !important;
 }
 
-.game-setup group.radio label:not(.disabled):hover {
-  background: #ffffff0a !important;
-  color: #fff;
+@media (hover: hover) {
+  .game-setup group.radio label:not(.disabled):hover {
+    background: var(--ln-ext-lift-4) !important;
+    color: var(--ln-ext-text-strong);
+  }
 }
 
 .game-setup group.radio input:checked + label,
 .game-setup group.radio input:checked + label:not(.disabled):hover {
-  background: var(--cdc-setup-tint) !important;
-  box-shadow: var(--cdc-setup-chosen) !important;
-  color: #fff !important;
+  background: var(--ln-ext-setup-tint) !important;
+  box-shadow: var(--ln-ext-setup-chosen) !important;
+  color: var(--ln-ext-text-strong) !important;
+  /* Lichess shades the picked one's text for white on its green: ours is the text's color. */
+  text-shadow: none !important;
 }
 
 .game-setup group.radio input:focus-visible + label {
-  outline: 2px solid #fff !important;
+  outline: 2px solid var(--ln-ext-text-strong) !important;
   outline-offset: -2px;
 }
 
@@ -47,20 +52,20 @@
   group.radio
   > div:has(
     > :is(
-      #sf_level_1,
-      #sf_level_2,
-      #sf_level_3,
-      #sf_level_4,
-      #sf_level_5,
-      #sf_level_6,
-      #sf_level_7,
-      #sf_level_8
+      #sf-level-1,
+      #sf-level-2,
+      #sf-level-3,
+      #sf-level-4,
+      #sf-level-5,
+      #sf-level-6,
+      #sf-level-7,
+      #sf-level-8
     )
   ) {
   flex-basis: 0 !important;
 }
 
-.game-setup group.radio label[for^='sf_level_'] {
+.game-setup group.radio label[for^='sf-level-'] {
   flex-direction: column;
   gap: 2px;
   min-height: 46px;
@@ -69,49 +74,49 @@
   line-height: 1;
 }
 
-.game-setup group.radio label[for^='sf_level_']::after {
-  content: var(--cdc-level-elo, none);
-  color: var(--cdc-text-dim);
+.game-setup group.radio label[for^='sf-level-']::after {
+  content: var(--ln-ext-level-elo, none);
+  color: var(--ln-ext-text-dim);
   font-size: 11px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   transition: color 0.15s !important;
 }
 
-.game-setup group.radio input:checked + label[for^='sf_level_']::after {
-  color: var(--cdc-green-hover);
+.game-setup group.radio input:checked + label[for^='sf-level-']::after {
+  color: var(--ln-ext-accent-hover);
 }
 
-.game-setup label[for='sf_level_1'] {
-  --cdc-level-elo: var(--cdc-ai-level-1);
+.game-setup label[for='sf-level-1'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-1);
 }
 
-.game-setup label[for='sf_level_2'] {
-  --cdc-level-elo: var(--cdc-ai-level-2);
+.game-setup label[for='sf-level-2'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-2);
 }
 
-.game-setup label[for='sf_level_3'] {
-  --cdc-level-elo: var(--cdc-ai-level-3);
+.game-setup label[for='sf-level-3'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-3);
 }
 
-.game-setup label[for='sf_level_4'] {
-  --cdc-level-elo: var(--cdc-ai-level-4);
+.game-setup label[for='sf-level-4'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-4);
 }
 
-.game-setup label[for='sf_level_5'] {
-  --cdc-level-elo: var(--cdc-ai-level-5);
+.game-setup label[for='sf-level-5'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-5);
 }
 
-.game-setup label[for='sf_level_6'] {
-  --cdc-level-elo: var(--cdc-ai-level-6);
+.game-setup label[for='sf-level-6'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-6);
 }
 
-.game-setup label[for='sf_level_7'] {
-  --cdc-level-elo: var(--cdc-ai-level-7);
+.game-setup label[for='sf-level-7'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-7);
 }
 
-.game-setup label[for='sf_level_8'] {
-  --cdc-level-elo: var(--cdc-ai-level-8);
+.game-setup label[for='sf-level-8'] {
+  --ln-ext-level-elo: var(--ln-ext-ai-level-8);
 }
 
 /* Phones: four levels a row (eight left a lone eighth), and time tabs sized by their
@@ -121,14 +126,14 @@
     group.radio
     > div:has(
       > :is(
-        #sf_level_1,
-        #sf_level_2,
-        #sf_level_3,
-        #sf_level_4,
-        #sf_level_5,
-        #sf_level_6,
-        #sf_level_7,
-        #sf_level_8
+        #sf-level-1,
+        #sf-level-2,
+        #sf-level-3,
+        #sf-level-4,
+        #sf-level-5,
+        #sf-level-6,
+        #sf-level-7,
+        #sf-level-8
       )
     ) {
     flex: 1 0 calc(25% - 3px) !important;
@@ -148,7 +153,7 @@
   align-items: center;
   gap: 5px;
   margin-top: -8px;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 14px;
 }
 
@@ -157,12 +162,12 @@
   align-items: center;
   gap: 4px;
   margin: 0 !important;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
 }
 
 .game-setup .setup-content > div.disabled {
   opacity: 1 !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 13px;
   line-height: 1.45;
   text-align: center;
@@ -175,43 +180,47 @@
 }
 
 .game-setup .rating-range :is(.rating-min, .rating-max) {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
 }
 
 /* White / random / black: separate cards, off the segmented track. */
 .game-setup group.radio.color-cards {
   gap: 8px;
   padding: 0;
+  border: none;
   background: none;
   box-shadow: none !important;
 }
 
-.game-setup .color-cards label.card-radio {
+.game-setup .color-cards label {
   border: none !important;
   border-radius: 10px !important;
-  background: var(--cdc-bg-raised) !important;
+  background: var(--ln-ext-bg-raised) !important;
   transition:
     background-color 0.15s,
     box-shadow 0.15s !important;
 }
 
-.game-setup .color-cards label.card-radio:hover {
-  background: var(--cdc-bg-raised-hover) !important;
+@media (hover: hover) {
+  .game-setup .color-cards label:hover {
+    background: var(--ln-ext-bg-raised-hover) !important;
+  }
 }
 
-.game-setup .color-cards input:checked + label.card-radio {
-  background: var(--cdc-setup-tint) !important;
-  box-shadow: var(--cdc-setup-chosen) !important;
+.game-setup .color-cards input:checked + label {
+  background: var(--ln-ext-setup-tint) !important;
+  box-shadow: var(--ln-ext-setup-chosen) !important;
   text-shadow: none !important;
 }
 
-.game-setup .color-cards .card-radio .text {
+.game-setup .color-cards label .text {
   font-weight: 700 !important;
 }
 
 /* The footer button is the dialog's primary action. */
 .game-setup .footer {
   padding: 24px !important;
+  background: none !important;
 }
 
 .game-setup .footer .lobby__start__button.button {
@@ -220,54 +229,85 @@
   height: 56px !important;
   border: none !important;
   border-radius: 10px !important;
-  background: var(--cdc-btn-green) !important;
-  box-shadow: var(--cdc-btn-green-shadow) !important;
-  color: #fff !important;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: var(--ln-ext-btn-primary-shadow) !important;
+  color: var(--ln-ext-white) !important;
   font-size: 20px !important;
 }
 
-.game-setup .footer .lobby__start__button.button:not(.disabled):hover {
-  background: var(--cdc-btn-green-hover) !important;
+@media (hover: hover) {
+  .game-setup .footer .lobby__start__button.button:not(.disabled):hover {
+    background: var(--ln-ext-btn-primary-hover) !important;
+  }
 }
 
 dialog .game-setup .footer .lobby__start__button.button::before {
-  color: #fff !important;
+  color: var(--ln-ext-white) !important;
 }
 
 /* ---- Radio groups --- */
 
-/* Lichess's metal segmented controls (setup, coordinate trainer, preferences), flat. */
+/* Lichess's metal segmented controls (coordinate trainer, preferences) as the lobby's tabs
+ * (lobby.css): a track, the picked option raised on it. The game setup's are its own (above). */
 group.radio {
-  border-radius: 8px !important;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ln-ext-card-border);
+  border-radius: 11px !important;
+  background: var(--ln-ext-neutral-1);
   box-shadow: none !important;
 }
 
 group.radio label,
 group.radio .label {
-  border-color: var(--cdc-bg-panel) !important;
-  background: var(--cdc-bg-raised) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
   box-shadow: none !important;
-  text-shadow: none !important;
-}
-
-group.radio label:not(.disabled):hover {
-  background: var(--cdc-bg-raised-hover) !important;
-}
-
-group.radio input:checked + label,
-group.radio input:checked + label:not(.disabled):hover {
-  background: var(--cdc-green) !important;
-  box-shadow: none !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-dim) !important;
   font-weight: 700;
+  text-shadow: none !important;
+  transition:
+    background-color 0.15s,
+    color 0.15s !important;
+}
+
+@media (hover: hover) {
+  group.radio label:not(.disabled):hover {
+    background: var(--ln-ext-lift-4) !important;
+    color: var(--ln-ext-text-strong) !important;
+  }
+}
+
+/* Also on the account pages, where Lichess's own grey for it (`.account group.radio`) wins
+ * without `main`. */
+group.radio input:checked + label,
+group.radio input:checked + label:not(.disabled):hover,
+main.account group.radio input:checked + label {
+  background: var(--ln-ext-bg-raised) !important;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-50) !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* Once content/ui/tabs.ts slides a highlight under the picked option, the option's own fill
+ * goes (theme/tooltips-and-tabs.css). */
+group.radio {
+  --ln-ext-tab-bg: var(--ln-ext-bg-raised);
+  --ln-ext-tab-radius: 8px;
+}
+
+group.radio[data-ln-ext-tabs] input:checked + label,
+main.account group.radio[data-ln-ext-tabs] input:checked + label {
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* Range sliders (time controls). */
 input.range::-webkit-slider-runnable-track {
-  background: var(--cdc-bg-raised-hover) !important;
+  background: var(--ln-ext-bg-raised-hover) !important;
 }
 
 input.range::-webkit-slider-thumb {
   border: none !important;
-  background: var(--cdc-green) !important;
+  background: var(--ln-ext-accent) !important;
 }

@@ -9,55 +9,21 @@ main.puzzle .puzzle__tools {
   box-sizing: border-box;
   border: none !important;
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
   box-shadow:
-    inset 0 1px 0 #ffffff0d,
-    0 10px 28px #00000033 !important;
+    inset 0 1px 0 var(--ln-ext-lift-5),
+    0 10px 28px var(--ln-ext-shade-20) !important;
 }
 
 main.puzzle .puzzle__side > * {
   padding: 14px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 13px;
   line-height: 1.45;
 }
 
 main.puzzle .puzzle__side strong {
-  color: #fff;
-}
-
-/* Three columns: the whole side is one card split by thin rules, scrolling inside itself. */
-@media (min-width: 1259.3px) {
-  main.puzzle .puzzle__side {
-    display: flex !important;
-    flex-direction: column;
-    gap: 0 !important;
-    box-sizing: border-box;
-    min-width: 0 !important;
-    max-width: none !important;
-    height: calc(var(--cdc-board) + var(--cdc-session-h));
-    padding: 4px 18px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #ffffff26 transparent;
-    border-radius: 12px;
-    background: var(--cdc-bg-panel);
-    box-shadow:
-      inset 0 1px 0 #ffffff0d,
-      0 10px 28px #00000033;
-  }
-
-  main.puzzle .puzzle__side > * {
-    flex: none;
-    padding: 16px 0 !important;
-    border-radius: 0 !important;
-    background: none !important;
-    box-shadow: none !important;
-  }
-
-  main.puzzle .puzzle__side > * + * {
-    border-top: 1px solid #ffffff14 !important;
-  }
+  color: var(--ln-ext-text-strong);
 }
 
 /* Puzzle and game info: the theme picture and perf icon as tiles. */
@@ -74,31 +40,36 @@ main.puzzle .puzzle__side__metas .infos::before {
   margin: 0 !important;
   padding: 6px;
   border-radius: 12px;
-  background: var(--cdc-bg-raised);
+  background: var(--ln-ext-bg-raised);
 }
 
 main.puzzle .puzzle__side__metas .infos::before {
   display: grid;
   place-items: center;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 26px !important;
 }
 
-/* The "mix" theme has no picture, just a grey target: show a puzzle piece instead. */
+/* The puzzle's picture on a tile in the puzzles' color, like the sidebar's links. */
+main.puzzle .puzzle__side__metas .infos__angle-img {
+  padding: 7px;
+  background: color-mix(in srgb, var(--ln-ext-orange) 16%, transparent);
+  box-shadow: inset 0 1px var(--ln-ext-lift-8);
+}
+
+/* The "mix" theme has no picture, just a grey target: the sidebar's puzzle piece instead. */
 main.puzzle .puzzle__side__metas .infos__angle-img[src*='/mix.'] {
-  padding: 0;
-  background: none;
-  content: url('chrome-extension://__MSG_@@extension_id__/img/icons/puzzle-piece.svg');
+  content: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/puzzles.webp');
 }
 
 main.puzzle .puzzle__side__metas .infos.puzzle {
   margin-bottom: 10px !important;
   padding-bottom: 10px !important;
-  border-bottom: 1px solid #ffffff14 !important;
+  border-bottom: 1px solid var(--ln-ext-lift-8) !important;
 }
 
 main.puzzle .puzzle__side__metas .infos.puzzle p:first-child {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-size: 15px;
   font-weight: 800;
 }
@@ -131,14 +102,14 @@ main.puzzle .puzzle__side__metas .players .user-link {
 
 /* The rating hidden until solved: dim but readable. */
 main.puzzle .puzzle__side__metas .hidden {
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
 }
 
 /* Your puzzle rating, big, after the puzzle icon. */
 main.puzzle .puzzle__side__user__rating strong {
   flex-wrap: nowrap !important;
   gap: 12px;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: clamp(34px, 2.8vw, 44px) !important;
   white-space: nowrap;
   font-weight: 800;
@@ -151,15 +122,15 @@ main.puzzle .puzzle__side__user__rating strong::before {
   flex: none;
   width: 1em;
   height: 1em;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/puzzle-piece.svg') center /
+  background: url('chrome-extension://__MSG_@@extension_id__/img/sidebar/puzzles.webp') center /
     contain no-repeat;
 }
 
-/* In three columns the eval bar narrows the side card once the puzzle ends, so the rating
-   scales with the card (digits ~2.4em, icon 1em, change, gaps and padding 134px). */
+/* In one panel the eval bar narrows the card once the puzzle ends, so the rating scales with
+   it (digits ~2.4em, icon 1em, change, gaps and padding 134px). */
 @media (min-width: 1259.3px) {
   main.puzzle .puzzle__side__user__rating strong {
-    font-size: clamp(24px, calc((var(--cdc-side-col) - 134px) / 3.4), 44px) !important;
+    font-size: clamp(24px, calc((var(--ln-ext-panel-w) - 134px) / 3.4), 44px) !important;
   }
 }
 
@@ -180,14 +151,14 @@ main.puzzle .puzzle__side__user > a.button {
 /* The theme, as the card's title. */
 main.puzzle .puzzle__side__theme__back {
   margin-bottom: 6px !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 17px !important;
   font-weight: 800;
   transition: color 0.15s !important;
 }
 
 main.puzzle .puzzle__side__theme__back:hover {
-  color: var(--cdc-green-hover) !important;
+  color: var(--ln-ext-accent-hover) !important;
 }
 
 main.puzzle .puzzle__side__theme > p {
@@ -197,32 +168,32 @@ main.puzzle .puzzle__side__theme > p {
 /* Replaying failed puzzles (from the dashboard): the title like a theme's, over a progress bar. */
 main.puzzle .puzzle__side__replay > a {
   margin-bottom: 10px !important;
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
   font-size: 17px !important;
   font-weight: 800 !important;
   transition: color 0.15s !important;
 }
 
 main.puzzle .puzzle__side__replay > a:hover {
-  color: var(--cdc-green-hover) !important;
+  color: var(--ln-ext-accent-hover) !important;
 }
 
 main.puzzle .puzzle__side__replay__bar {
   height: 30px !important;
   border-radius: 999px !important;
-  background: #ffffff12 !important;
-  box-shadow: inset 0 1px 2px #00000066;
-  color: #fff;
+  background: var(--ln-ext-lift-7) !important;
+  box-shadow: inset 0 1px 2px var(--ln-ext-shade-40);
+  color: var(--ln-ext-text-strong);
   font-size: 14px;
   font-weight: 800 !important;
-  text-shadow: 0 1px 1px #00000066;
+  text-shadow: 0 1px 1px var(--ln-ext-shade-40);
 }
 
 main.puzzle .puzzle__side__replay__bar::before {
   min-width: 30px;
   border-radius: 999px;
-  background: var(--cdc-btn-green) !important;
-  box-shadow: inset 0 1px 0 #9ccd5e;
+  background: var(--ln-ext-btn-primary) !important;
+  box-shadow: inset 0 1px 0 var(--ln-ext-accent);
 }
 
 /* Daily puzzle: a plain title like any theme's, not a box in Lichess's accent color. */

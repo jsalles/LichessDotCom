@@ -18,6 +18,8 @@ const ControllerSchema = z.object({
   nodeList: z.unknown(),
   mainline: z.unknown(),
   onMainline: z.unknown(),
+  // The game's own moves, fixed before Lichess restores the moves played after its end.
+  gamePath: z.optional(z.unknown()),
   jumpToMain: method<[ply: number]>(),
   userJump: method<[path: string]>(),
   getOrientation: method<[]>(),
@@ -31,6 +33,10 @@ const ControllerSchema = z.object({
   toggleRetro: z.optional(z.unknown()),
   hasFullComputerAnalysis: z.optional(z.unknown()),
   explorer: z.optional(z.unknown()),
+  toggleExplorer: z.optional(z.unknown()),
+  flip: z.optional(z.unknown()),
+  changePgn: z.optional(z.unknown()),
+  settings: z.optional(z.unknown()),
 });
 
 export type Controller = z.infer<typeof ControllerSchema>;
@@ -55,6 +61,10 @@ export const GameDataSchema = z.object({
     id: z.string(),
     speed: lenient(z.string()),
     variant: z.object({ key: z.string() }),
+    // Set once a game is won; none for a draw or a game going on.
+    winner: lenient(z.enum(['white', 'black'])),
+    // How it ended, as lila's chess.Status names it ("mate", "resign"…).
+    status: lenient(z.object({ name: z.string() })),
   }),
   player: PlayerSchema,
   opponent: PlayerSchema,
@@ -69,6 +79,8 @@ export const GameCourseSchema = z.object({
     moveCentis: lenient(z.array(z.number())),
     division: lenient(z.object({ middle: lenient(z.number()), end: lenient(z.number()) })),
   }),
+  // The time control, in seconds; none for correspondence or an imported game.
+  clock: lenient(z.object({ increment: z.number() })),
 });
 
 export type GameCourse = z.infer<typeof GameCourseSchema>;
@@ -84,10 +96,3 @@ export const MasterOpeningSchema = z.object({
 });
 
 export type MasterOpening = z.infer<typeof MasterOpeningSchema>;
-
-const ExplorerSchema = z.object({
-  fetchMasterOpening: z.optional(method<[fen: string]>()),
-  isAuth: z.optional(method<[]>()),
-});
-
-export const isExplorer = createGuard(ExplorerSchema);

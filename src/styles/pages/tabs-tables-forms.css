@@ -6,53 +6,53 @@
 
 .tabs-horiz span,
 .tabs-horiz button {
-  color: var(--cdc-text-dim);
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-dim);
+  font-family: var(--ln-ext-font) !important;
   font-weight: 700;
   letter-spacing: 0 !important;
 }
 
 .tabs-horiz span:hover,
 .tabs-horiz button:hover {
-  color: #fff;
+  color: var(--ln-ext-text-strong);
 }
 
 .tabs-horiz span.active,
 .tabs-horiz button.active {
-  color: #fff !important;
-  border-color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
+  border-color: var(--ln-ext-text-strong) !important;
 }
 
 /* The underline is the sliding piece (see "Sliding tabs" in theme/). */
-.tabs-horiz[data-cdc-tabs='line'] > .active {
+.tabs-horiz[data-ln-ext-tabs='line'] > .active {
   border-bottom-color: transparent !important;
 }
 
 /* ---- Tables --- */
 
 .slist thead {
-  background: var(--cdc-bg-panel-dark) !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
   box-shadow: none !important;
-  font-family: var(--cdc-font) !important;
+  font-family: var(--ln-ext-font) !important;
   font-weight: 600 !important;
 }
 
 .slist thead th {
-  border-bottom-color: var(--cdc-border) !important;
-  color: var(--cdc-text-dim);
+  border-bottom-color: var(--ln-ext-border) !important;
+  color: var(--ln-ext-text-dim);
   font-size: 13px;
 }
 
 .slist tbody tr:nth-child(2n) {
-  background: #2a2926 !important;
+  background: var(--ln-ext-neutral-3) !important;
 }
 
 .slist tbody tr:hover {
-  background: #ffffff0a !important;
+  background: var(--ln-ext-lift-4) !important;
 }
 
 .slist td {
-  border-color: var(--cdc-border) !important;
+  border-color: var(--ln-ext-border) !important;
 }
 
 /* ---- Forms --- */
@@ -60,22 +60,22 @@
 input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']),
 select,
 textarea {
-  border: 1px solid #4b4847 !important;
+  border: 1px solid var(--ln-ext-input-border) !important;
   border-radius: 6px !important;
-  background-color: var(--cdc-bg-raised) !important;
-  color: #fff !important;
+  background-color: var(--ln-ext-input-bg) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']):focus,
 select:focus,
 textarea:focus {
-  border-color: var(--cdc-green) !important;
+  border-color: var(--ln-ext-accent) !important;
   outline: none !important;
 }
 
 input[type='checkbox'],
 input[type='radio'] {
-  accent-color: var(--cdc-green);
+  accent-color: var(--ln-ext-accent);
 }
 
 /* The file picker's "Choose file" button, in our grey button style. */
@@ -84,15 +84,15 @@ input[type='file']::file-selector-button {
   padding: 6px 12px;
   border: none;
   border-radius: 6px;
-  background: var(--cdc-btn-grey);
-  box-shadow: var(--cdc-btn-grey-shadow);
-  color: #fff;
-  font: 700 14px var(--cdc-font);
+  background: var(--ln-ext-btn-grey);
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text-strong);
+  font: 700 14px var(--ln-ext-font);
   cursor: pointer;
 }
 
 input[type='file']::file-selector-button:hover {
-  background: var(--cdc-btn-grey-hover);
+  background: var(--ln-ext-btn-grey-hover);
 }
 
 /* Lichess's switches (.cmn-toggle) as a pill with a white knob. */
@@ -103,7 +103,7 @@ input[type='file']::file-selector-button:hover {
   padding: 0 !important;
   border: none !important;
   border-radius: 999px !important;
-  background: #5d5b58 !important;
+  background: var(--ln-ext-neutral-9) !important;
 }
 
 .cmn-toggle label::before {
@@ -116,22 +116,59 @@ input[type='file']::file-selector-button:hover {
   width: 18px !important;
   height: 18px !important;
   border-radius: 50% !important;
-  background: #fff !important;
-  box-shadow: 0 1px 3px #0006 !important;
+  background: var(--ln-ext-white) !important;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-40) !important;
 }
 
 .cmn-toggle input:checked + label {
-  background: var(--cdc-green) !important;
+  background: var(--ln-ext-accent) !important;
 }
 
 .cmn-toggle input:checked + label::after {
   margin-inline-start: 18px !important;
 }
 
-/* The sidebar search box stays borderless. */
-#top #clinput input {
+/* Lichess's checkboxes (.form-check__input, a green box with a tick) as the same switch. */
+.form-check__input .form-check__label {
+  width: 40px !important;
+  height: 22px !important;
   border: none !important;
-  background: transparent !important;
+  border-radius: 999px !important;
+  background: var(--ln-ext-neutral-9) !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s !important;
+}
+
+/* Lichess's tick is this box's borders, turned: they go, the box is the knob. */
+.form-check__input .form-check__label::after {
+  top: 2px !important;
+  inset-inline: 2px auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: var(--ln-ext-white) !important;
+  box-shadow: 0 1px 3px var(--ln-ext-shade-40) !important;
+  opacity: 1 !important;
+  transform: none !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.form-check__input input:checked + .form-check__label {
+  background: var(--ln-ext-accent) !important;
+}
+
+.form-check__input input:checked + .form-check__label::after {
+  transform: translateX(18px) !important;
+}
+
+.form-check__input input:checked + .form-check__label:dir(rtl)::after {
+  transform: translateX(-18px) !important;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  outline: 2px solid var(--ln-ext-accent) !important;
+  outline-offset: 2px;
 }
 
 /* An input with a button glued to it reads as one control: square the joined corners
@@ -148,11 +185,43 @@ input:not([type='hidden']) + .button {
 }
 
 input:not([type='hidden']) + .button.button-metal {
-  border: 1px solid #4b4847 !important;
+  border: 1px solid var(--ln-ext-neutral-7) !important;
   border-left: none !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
 }
 
 input:not([type='hidden']) + .button.button-metal:hover {
-  color: #fff !important;
+  color: var(--ln-ext-text-strong) !important;
+}
+
+/* Fields in thirds (a profile's national ratings): on a phone Lichess leaves no gap between
+ * them. */
+@media (max-width: 559.98px) {
+  .form-split {
+    column-gap: 8px;
+  }
+
+  .form-split > .form-third {
+    flex: 1 1 calc((100% - 16px) / 3) !important;
+    max-width: calc((100% - 16px) / 3);
+  }
+}
+
+/* ---- Next page --- */
+
+/* A list's link to its next page, until the infinite scroll loads it: a grey button. */
+.pager a[rel='next'] {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background: var(--ln-ext-btn-grey);
+  box-shadow: var(--ln-ext-btn-grey-shadow);
+  color: var(--ln-ext-text) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pager a[rel='next']:hover {
+  background: var(--ln-ext-btn-grey-hover);
+  color: var(--ln-ext-text-strong) !important;
 }

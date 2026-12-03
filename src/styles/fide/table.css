@@ -24,25 +24,10 @@
   align-items: center;
   gap: 12px;
   margin: 0 !important;
-  color: #fff;
-  font-size: 28px !important;
+  color: var(--ln-ext-text-strong);
+  font-size: var(--ln-ext-title-size) !important;
   font-weight: 800 !important;
   letter-spacing: normal !important;
-}
-
-/* A globe: players of every federation, and the federations themselves. */
-:is(.fide-players, .fide-federations) > .box__top > h1::before {
-  content: '';
-  flex: none;
-  width: 36px;
-  height: 36px;
-  background: url('chrome-extension://__MSG_@@extension_id__/img/icons/globe.svg') center / contain
-    no-repeat;
-}
-
-.fide-federations > .box__top > h1::before {
-  width: 40px;
-  height: 40px;
 }
 
 .fide-players__search-form {
@@ -59,6 +44,18 @@
   padding: 0 16px !important;
 }
 
+/* Wrapped under the title, the search takes the row. */
+@media (max-width: 799.98px) {
+  .fide-players__search-form {
+    flex: 1 1 100%;
+  }
+
+  .fide-players__search-form__input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 /* ---- Table --- */
 
 /* A federation's rows are cards in the box's color: take them off the box, as on the list. */
@@ -73,7 +70,7 @@
   border-spacing: 0 6px;
   margin-top: -6px;
   /* Rows before this page, when the list opens on a later one (content/pages/fide.ts). */
-  counter-reset: cdc-fide var(--cdc-fide-skip, 0);
+  counter-reset: ln-ext-fide var(--ln-ext-fide-skip, 0);
 }
 
 .fide-players-table thead {
@@ -84,7 +81,7 @@
 .fide-players-table thead th {
   padding: 0 10px 8px !important;
   border: none !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 13px !important;
   font-weight: 700;
   text-transform: none;
@@ -95,7 +92,7 @@
 /* Only the FIDE list's and a federation's columns: a broadcast's players tab reuses the table
  * with other columns and keeps Lichess's look. */
 :is(.fide-players, .fide-federation) .fide-players-table thead th {
-  background: var(--cdc-bg-page);
+  background: var(--ln-ext-bg-page);
 }
 
 :is(.fide-players, .fide-federation) .fide-players-table thead th:first-child {
@@ -117,7 +114,7 @@
   padding: 5px 12px;
   border-radius: 999px;
   background: transparent !important;
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -126,14 +123,14 @@
 }
 
 .fide-players-table thead th > a[href]:hover {
-  background: var(--cdc-bg-raised) !important;
-  color: #fff !important;
+  background: var(--ln-ext-bg-raised) !important;
+  color: var(--ln-ext-text-strong) !important;
 }
 
 .fide-players-table thead th > a.active {
-  background: var(--cdc-bg-raised) !important;
-  box-shadow: inset 0 1px 0 #ffffff14;
-  color: #fff !important;
+  background: var(--ln-ext-bg-raised) !important;
+  box-shadow: inset 0 1px 0 var(--ln-ext-lift-8);
+  color: var(--ln-ext-text-strong) !important;
 }
 
 /* Each rating's time-control glyph (Lichess's font) in its color. */
@@ -141,18 +138,18 @@
   .fide-players-table
   thead
   th:is(:nth-child(2), :nth-child(3), :nth-child(4)) {
-  --cdc-mode-icon: var(--cdc-mode-classical);
-  --cdc-mode-color: #2dd4bf;
+  --ln-ext-mode-icon: var(--ln-ext-mode-classical);
+  --ln-ext-mode-color: var(--ln-ext-mode-classical-color);
 }
 
 :is(.fide-players, .fide-federation) .fide-players-table thead th:nth-child(3) {
-  --cdc-mode-icon: var(--cdc-mode-rapid);
-  --cdc-mode-color: #81b64c;
+  --ln-ext-mode-icon: var(--ln-ext-mode-rapid);
+  --ln-ext-mode-color: var(--ln-ext-accent);
 }
 
 :is(.fide-players, .fide-federation) .fide-players-table thead th:nth-child(4) {
-  --cdc-mode-icon: var(--cdc-mode-blitz);
-  --cdc-mode-color: #fad541;
+  --ln-ext-mode-icon: var(--ln-ext-mode-blitz);
+  --ln-ext-mode-color: var(--ln-ext-yellow-dark);
 }
 
 :is(.fide-players, .fide-federation)
@@ -164,10 +161,10 @@
   .fide-players-table:not(.fide-players-table--sortable)
   thead
   th:is(:nth-child(2), :nth-child(3), :nth-child(4))::before {
-  content: var(--cdc-mode-icon);
+  content: var(--ln-ext-mode-icon);
   flex: none;
   display: inline-block;
-  color: var(--cdc-mode-color);
+  color: var(--ln-ext-mode-color);
   font-family: lichess;
   font-size: 14px;
   font-weight: 400;

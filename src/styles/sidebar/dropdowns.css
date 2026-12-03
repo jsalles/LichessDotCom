@@ -1,0 +1,45 @@
+/* ---- Header dropdowns --- */
+
+/* The account menu, the notifications, the challenges and the online friends are one kind
+ * of card, the menus' (theme/base.css), at every width: beside the sidebar on desktop
+ * (donate-and-buttons.css), under Lichess's top bar below 1020px. */
+#top :is(#dasher_app, #notify-app, #challenge-app, #friend_box .content_wrap) {
+  box-sizing: border-box;
+  border: 1px solid var(--ln-ext-menu-border) !important;
+  border-radius: 10px !important;
+  background: var(--ln-ext-menu-bg) !important;
+  box-shadow: var(--ln-ext-menu-shadow) !important;
+  color: var(--ln-ext-text);
+  font-family: var(--ln-ext-font);
+}
+
+/* While a dropdown fetches its data for the first time, Lichess puts its 70px multi-color
+ * logo spinner in `.initiating`: draw a small neutral ring in its place. */
+#top :is(#dasher_app, #notify-app, #challenge-app) .initiating {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+}
+
+#top :is(#dasher_app, #notify-app, #challenge-app) .initiating .spinner {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+#top :is(#dasher_app, #notify-app, #challenge-app) .initiating .spinner svg {
+  display: none;
+}
+
+#top :is(#dasher_app, #notify-app, #challenge-app) .initiating .spinner::before {
+  content: '';
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ln-ext-lift-15);
+  border-top-color: var(--ln-ext-text-dim);
+  border-radius: 50%;
+  animation: ln-ext-spin 0.8s linear infinite !important;
+}

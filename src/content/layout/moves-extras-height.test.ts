@@ -3,7 +3,7 @@ import { type FakeLayout, fakeLayout, rectBetween } from '#shared/testing/layout
 import { watchMovesExtras } from './moves-extras-height.ts';
 
 const GAME =
-  '<main class="round"><div class="round__app"><div id="voice-bar"></div></div><div class="round__underboard"><div class="crosstable"></div></div></main>';
+  '<main class="round"><div class="round__app"><div id="voice-bar"></div></div><div class="round__underboard"><div class="crosstable"><povs></povs></div></div></main>';
 
 function measureAs(selector: string, height: number): void {
   const element = document.querySelector(selector);
@@ -32,8 +32,8 @@ describe('watchMovesExtras', () => {
     measureAs('#voice-bar', 38.4);
     measureAs('.crosstable', 61);
     tick();
-    expect(main()?.style.getPropertyValue('--cdc-voice-h')).toBe('39px');
-    expect(main()?.style.getPropertyValue('--cdc-crosstable-h')).toBe('61px');
+    expect(main()?.style.getPropertyValue('--ln-ext-voice-h')).toBe('39px');
+    expect(main()?.style.getPropertyValue('--ln-ext-crosstable-h')).toBe('61px');
   });
 
   it('follows a crosstable that grows, and drops what Lichess removed', () => {
@@ -44,8 +44,20 @@ describe('watchMovesExtras', () => {
     layout.resize();
     document.querySelector('#voice-bar')?.remove();
     tick();
-    expect(main()?.style.getPropertyValue('--cdc-crosstable-h')).toBe('80px');
-    expect(main()?.style.getPropertyValue('--cdc-voice-h')).toBe('');
+    expect(main()?.style.getPropertyValue('--ln-ext-crosstable-h')).toBe('80px');
+    expect(main()?.style.getPropertyValue('--ln-ext-voice-h')).toBe('');
+  });
+
+  it('measures the filled crosstable, not the empty one Lichess leaves at a game end', () => {
+    document.body.innerHTML =
+      '<main class="round"><div class="round__underboard"><div class="crosstable"></div><div class="crosstable"><povs></povs></div></div></main>';
+    const [empty, filled] = document.querySelectorAll('.crosstable');
+    if (empty)
+      empty.getBoundingClientRect = () => rectBetween({ top: 0, left: 0, right: 10, bottom: 17 });
+    if (filled)
+      filled.getBoundingClientRect = () => rectBetween({ top: 0, left: 0, right: 10, bottom: 60 });
+    tick();
+    expect(main()?.style.getPropertyValue('--ln-ext-crosstable-h')).toBe('60px');
   });
 
   it('writes nothing while the heights stay', () => {
@@ -67,10 +79,10 @@ describe('watchMovesExtras', () => {
     tick();
     measureAs('.crosstable', 80);
     tick();
-    expect(main()?.style.getPropertyValue('--cdc-crosstable-h')).toBe('58px');
+    expect(main()?.style.getPropertyValue('--ln-ext-crosstable-h')).toBe('58px');
     layout.resize();
     tick();
-    expect(main()?.style.getPropertyValue('--cdc-crosstable-h')).toBe('80px');
+    expect(main()?.style.getPropertyValue('--ln-ext-crosstable-h')).toBe('80px');
   });
 
   it('leaves other pages alone', () => {

@@ -5,12 +5,13 @@ import type { Feature } from '#shared/features.ts';
 import { parseJson } from '#shared/json.ts';
 import { readPageInitData } from '#shared/page-init-data.ts';
 
-// The color(s) the computer plays, in `data-cdc-ai` on <html>, so its player
-// bar gets the "Play the computer" monitor as its avatar (styles/playerbar.css).
+// The color(s) the computer plays, in `data-ln-ext-ai` on <html>, so its player
+// bar gets the computer's robot as its avatar (styles/playerbar.css), in the
+// colors of its level, in `data-ln-ext-ai-level`.
 // Lichess draws that bar like an anonymous player's, and only the game's data
-// tells them apart. The estimated rating of its level goes in `--cdc-ai-<color>`
+// tells them apart. The estimated rating of its level goes in `--ln-ext-ai-<color>`
 // for the bar, and into the game info (game-meta.ts). Every level's is in
-// `--cdc-ai-level-<level>` for the game setup (styles/pages/setup-options.css).
+// `--ln-ext-ai-level-<level>` for the game setup (styles/pages/setup-options.css).
 
 // Lichess shows no rating for its levels since 2022. These are the over-the-board
 // estimates a Lichess developer gave for the current engine settings (forum,
@@ -37,6 +38,8 @@ const PageInitSchema = z.union([
 
 export interface ComputerPlayer {
   readonly color: Color;
+  /** Stockfish's level, 1 to 8. */
+  readonly level: number;
   readonly rating: string | undefined;
 }
 
@@ -49,7 +52,7 @@ export function readComputerPlayers(initData: string | null): ComputerPlayer[] {
     const computer = ComputerSchema.safeParse(seat);
     if (!computer.success || computer.data.ai === 0) return [];
     const { color, ai } = computer.data;
-    return [{ color, rating: AI_RATINGS[ai - 1] }];
+    return [{ color, level: ai, rating: AI_RATINGS[ai - 1] }];
   });
 }
 
@@ -61,11 +64,12 @@ export const computerRatings = (): ReadonlyMap<Color, string> => ratings;
 export function markComputerPlayers(players: readonly ComputerPlayer[]): void {
   if (players.length === 0) return;
   const root = document.documentElement;
-  setData(root, 'cdcAi', players.map(({ color }) => color).join(' '));
+  setData(root, 'lnExtAi', players.map(({ color }) => color).join(' '));
+  setData(root, 'lnExtAiLevel', players[0] ? String(players[0].level) : null);
   for (const { color, rating } of players) {
     if (rating === undefined) continue;
     ratings.set(color, rating);
-    setStyleProperty(root, `--cdc-ai-${color}`, `"${rating}"`);
+    setStyleProperty(root, `--ln-ext-ai-${color}`, `"${rating}"`);
   }
 }
 
@@ -73,7 +77,7 @@ export function markComputerPlayers(players: readonly ComputerPlayer[]): void {
 export function markLevelRatings(): void {
   const root = document.documentElement;
   for (const [index, rating] of AI_RATINGS.entries())
-    setStyleProperty(root, `--cdc-ai-level-${index + 1}`, `"${rating}"`);
+    setStyleProperty(root, `--ln-ext-ai-level-${index + 1}`, `"${rating}"`);
 }
 
 export const aiPlayers: Feature = {

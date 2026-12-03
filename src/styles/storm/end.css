@@ -1,28 +1,28 @@
 /* ---- End --- */
 
-/* The score on a dark card like the stats. Lichess fills it with its "good" color,
-   our green, which made a green block next to the green Play again button. */
+/* The score on a plain card like the stats. Lichess fills it with its "good" color,
+   our accent, which made a block of it next to the Play again button. */
 .storm--end__score {
   gap: 6px;
   padding: 28px 24px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
-  color: var(--cdc-text-dim) !important;
+  background: var(--ln-ext-bg-panel) !important;
+  color: var(--ln-ext-text-dim) !important;
 }
 
 .storm--end__score::before {
   content: '';
   width: 72px;
   height: 72px;
-  background: var(--cdc-storm-icon) center / contain no-repeat;
+  background: var(--ln-ext-storm-icon) center / contain no-repeat;
 }
 
 .storm--end__score__number {
   width: auto !important;
   min-width: 3ch;
-  color: var(--cdc-green-hover);
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-accent-hover);
+  font-family: var(--ln-ext-font) !important;
   font-size: 128px !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -35,12 +35,12 @@
   font-weight: 700;
 }
 
-/* Stats: a row each, dim label and bold white number. */
+/* Stats: a row each, dim label and bold number. */
 .storm--end__stats {
   padding: 16px 24px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 .storm--end__stats table {
@@ -52,47 +52,52 @@
 }
 
 .storm--end__stats tr + tr {
-  border-top: 1px solid var(--cdc-border);
+  border-top: 1px solid var(--ln-ext-border);
 }
 
 .storm--end__stats th {
   padding: 0 !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 15px;
   font-weight: 700;
 }
 
 .storm--end__stats td {
   padding: 10px 0 10px 24px !important;
-  color: var(--cdc-text-dim);
+  color: var(--ln-ext-text-dim);
   font-size: 15px;
   font-weight: 700;
 }
 
 .storm--end__stats td number,
 .storm-dashboard__history number {
-  color: #fff;
-  font-family: var(--cdc-font) !important;
+  color: var(--ln-ext-text-strong);
+  font-family: var(--ln-ext-font) !important;
   font-size: 22px !important;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
-/* New highscore: a dark card with a gold title between two Puzzle Rush icons
+/* New highscore: a plain card with a gold title between two Storm pictures
    (Lichess fills it with gold, between two tornadoes). */
 .storm--end__high {
   padding: 22px 24px !important;
-  border: 1px solid #e3aa2466;
+  border: 1px solid color-mix(in srgb, var(--ln-ext-orange-dark) 40%, transparent);
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
-  box-shadow: inset 0 0 0 1px #e3aa2426 !important;
-  color: var(--cdc-text-dim) !important;
+  background: var(--ln-ext-bg-panel) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-ext-orange-dark) 15%, transparent) !important;
+  color: var(--ln-ext-text-dim) !important;
 }
 
 /* Lichess's shimmer, in gold. */
 .storm--end__high.bar-glider::after {
   width: 120px;
-  background: linear-gradient(to right, transparent, #e3aa2426, transparent);
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--ln-ext-orange-dark) 15%, transparent),
+    transparent
+  );
 }
 
 .storm--end__high__content {
@@ -105,7 +110,7 @@
   width: 72px !important;
   height: 72px !important;
   margin: 0 !important;
-  background: var(--cdc-storm-icon) center / contain no-repeat !important;
+  background: var(--ln-ext-storm-icon) center / contain no-repeat !important;
 }
 
 .storm--end__high__content::after {
@@ -131,7 +136,7 @@
 
 /* ---- Play again --- */
 
-/* A big green button led by the Puzzle Rush icon (Lichess puts a tornado at each end). */
+/* A big primary button led by the Storm picture (Lichess puts a tornado at each end). */
 .storm-play-again {
   justify-content: center !important;
   gap: 16px;
@@ -143,7 +148,7 @@
 .storm-play-again::before {
   width: 52px !important;
   height: 52px !important;
-  background: var(--cdc-storm-icon) center / contain no-repeat !important;
+  background: var(--ln-ext-storm-icon) center / contain no-repeat !important;
   opacity: 1 !important;
   filter: drop-shadow(0 2px 3px #0000004d);
 }
@@ -162,9 +167,9 @@
 
 .storm-dashboard__high {
   padding: 20px 24px 24px !important;
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 .storm-dashboard__high .box__top {
@@ -187,12 +192,12 @@
   flex: none;
   width: 40px;
   height: 40px;
-  background: var(--cdc-storm-icon) center / contain no-repeat;
+  background: var(--ln-ext-storm-icon) center / contain no-repeat;
 }
 
 .storm-dashboard__high .storm-dashboard__high__period {
   padding: 22px 8px 16px !important;
-  background: var(--cdc-bg-panel-dark) !important;
+  background: var(--ln-ext-bg-panel-dark) !important;
   font-size: 14px;
 }
 
@@ -204,15 +209,15 @@
   margin: 0 !important;
 }
 
-/* Best run per day: rows with bold white numbers, the score in gold. */
+/* Best run per day: rows with bold numbers, the score in gold. */
 .storm-dashboard__history {
-  border: 1px solid var(--cdc-card-border);
+  border: 1px solid var(--ln-ext-card-border);
   border-radius: 12px !important;
-  background: var(--cdc-bg-panel) !important;
+  background: var(--ln-ext-bg-panel) !important;
 }
 
 .storm-dashboard__history th {
-  color: var(--cdc-text-dim) !important;
+  color: var(--ln-ext-text-dim) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
 }
@@ -232,7 +237,7 @@
 
 /* ---- Reload --- */
 
-/* "Opened in another tab": the Puzzle Rush icon replaces Lichess's tornado glyph. */
+/* "Opened in another tab": the Storm picture replaces Lichess's tornado glyph. */
 .storm--reload {
   align-items: center;
   gap: 16px;
@@ -243,13 +248,13 @@
 .storm--reload > :first-child {
   width: 140px;
   height: 140px;
-  background: var(--cdc-storm-icon) center / contain no-repeat;
+  background: var(--ln-ext-storm-icon) center / contain no-repeat;
   font-size: 0 !important;
 }
 
 .storm--reload p {
   margin: 0 !important;
-  color: #fff;
+  color: var(--ln-ext-text-strong);
   font-size: 18px;
   font-weight: 700;
 }

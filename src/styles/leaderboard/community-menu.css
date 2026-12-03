@@ -2,40 +2,46 @@
 
 /* The side menu these pages share with the rating stats, bots and FIDE players: each link's
  * icon and color (the tiles are in pages/). */
-.subnav a[href$='/player'] {
-  --cdc-nav-icon: url('chrome-extension://__MSG_@@extension_id__/img/icons/bar-chart.svg');
-  --cdc-nav-color: #f7c631;
+.subnav a[href$='/player'],
+main.page-menu[data-ln-ext-menu~='bots'][data-ln-ext-nav-active$='/player'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/ranking.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
 }
 
-.subnav a[href*='/stat/rating/distribution'] {
-  --cdc-nav-icon: url('chrome-extension://__MSG_@@extension_id__/img/icons/chart-increasing.svg');
-  --cdc-nav-color: #1baaf0;
+.subnav a[href*='/stat/rating/distribution'],
+main.page-menu[data-ln-ext-menu~='bots'][data-ln-ext-nav-active*='/stat/rating/distribution'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/chart-histogram.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
 }
 
-.subnav a[href$='/tournament/leaderboard'] {
-  --cdc-nav-icon: url('chrome-extension://__MSG_@@extension_id__/img/icons/trophy.svg');
-  --cdc-nav-color: #fa742c;
+.subnav a[href$='/tournament/leaderboard'],
+main.page-menu[data-ln-ext-menu~='bots'][data-ln-ext-nav-active$='/tournament/leaderboard'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/award-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-orange);
 }
 
-.subnav a[href$='/tournament/shields'] {
-  --cdc-nav-icon: url('chrome-extension://__MSG_@@extension_id__/img/icons/shield.svg');
-  --cdc-nav-color: #81b64c;
+.subnav a[href$='/tournament/shields'],
+main.page-menu[data-ln-ext-menu~='bots'][data-ln-ext-nav-active$='/tournament/shields'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/shield-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-accent);
 }
 
-.subnav a[href$='/player/bots'] {
-  --cdc-nav-icon: url('chrome-extension://__MSG_@@extension_id__/img/icons/robot.svg');
-  --cdc-nav-color: #8a6fd8;
+.subnav a[href$='/player/bots'],
+main.page-menu[data-ln-ext-menu~='bots'][data-ln-ext-nav-active$='/player/bots'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/robot-01.svg');
+  --ln-ext-nav-color: var(--ln-ext-purple);
 }
 
-.subnav[data-cdc-nav~='bots'] a[href*='/fide'] {
-  --cdc-nav-icon: url('chrome-extension://__MSG_@@extension_id__/img/icons/globe.svg');
-  --cdc-nav-color: #26c2a3;
+.subnav[data-ln-ext-nav~='bots'] a[href*='/fide'],
+main.page-menu[data-ln-ext-menu~='bots'][data-ln-ext-nav-active*='/fide'] {
+  --ln-ext-nav-glyph: url('chrome-extension://__MSG_@@extension_id__/img/hugeicons/globe-02.svg');
+  --ln-ext-nav-color: var(--ln-ext-cyan);
 }
 
 /* Desktop only (Lichess's fixed top bar would cover them): the menu and the leaderboard's title
  * stay put; the title's shadow shows once stuck. */
 @media (min-width: 1020px) {
-  main.page-menu > .subnav[data-cdc-nav~='bots'] {
+  main.page-menu > .subnav[data-ln-ext-nav~='bots'] {
     position: sticky;
     top: 16px;
     align-self: start;
@@ -49,10 +55,11 @@
     /* Into the box's top padding, so it sticks where it stands. */
     margin: -16px 0 8px !important;
     padding: 16px 0 10px;
-    background: var(--cdc-bg-page);
+    background: var(--ln-ext-bg-page);
     box-shadow:
-      -12px 0 var(--cdc-bg-page),
-      12px 0 var(--cdc-bg-page);
+      var(--ln-ext-pin-cover-wide),
+      -12px 0 var(--ln-ext-bg-page),
+      12px 0 var(--ln-ext-bg-page);
   }
 
   .community__leaders > h2::after {
@@ -61,7 +68,7 @@
     top: 100%;
     inset-inline: 0;
     height: 14px;
-    background: linear-gradient(var(--cdc-bg-page), transparent);
+    background: linear-gradient(var(--ln-ext-bg-page), transparent);
     opacity: 0;
     transition: opacity 0.2s !important;
     pointer-events: none;

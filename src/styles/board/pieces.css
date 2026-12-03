@@ -1,22 +1,127 @@
-/* Board, pieces and highlights. The board and pieces are Lichess's, unless the user picked an
- * imported pack (content/packs/): its pieces then override the variables Lichess draws its own
- * from, and its board comes as `--cdc-board-img` with `data-cdc-board='pack'` on <html>. */
+/* Board, pieces and highlights. `data-ln-ext-board` on <html> names the board the user picked
+ * (content/packs/): one of ours ('accent', 'flat', 'custom', the backlit ones), an imported
+ * pack's ('pack', its image in `--ln-ext-board-img`), or none for Lichess's. A pack's pieces
+ * override the variables Lichess draws its own from. */
 
 :root {
-  --cdc-highlight: rgba(255, 255, 51, 0.5);
-  --cdc-hint: rgba(0, 0, 0, 0.14);
+  --ln-ext-highlight: rgba(255, 255, 51, 0.5);
+  --ln-ext-hint: rgba(0, 0, 0, 0.14);
   /* Opaque, so it covers the square on both colors. */
-  --cdc-premove: #f19082;
-  /* The board's share of the room its layout gives it: all of it until resized (`--cdc-zoom`,
+  --ln-ext-premove: #f19082;
+  /* The board's share of the room its layout gives it: all of it until resized (`--ln-ext-zoom`,
    * 0-100, from content/layout/board-zoom.ts), down to a quarter, like Lichess's
    * `---board-scale`. */
-  --cdc-board-scale: calc(var(--cdc-zoom, 100) / 100 * 0.75 + 0.25);
+  --ln-ext-board-scale: calc(var(--ln-ext-zoom, 100) / 100 * 0.75 + 0.25);
+  /* A board's height over its width, for the layouts' rows. */
+  --ln-ext-board-ratio: 1;
+  /* How far its far rank's pieces stand above it, over its width: the room a layout leaves
+   * over the board, so they don't run under a player bar or off the window. */
+  --ln-ext-board-rise: 0;
+}
+
+/* Lichess's 3D boards are 476/512 as tall as they are wide, and a piece stands 9.1% of the
+ * squares' height (464.5/512 of the width) above its square, a king's crown at its box's top
+ * (lila's board-3d.scss). */
+#main-wrap.is3d {
+  --ln-ext-board-ratio: calc(476 / 512);
+  --ln-ext-board-rise: calc(0.091 * 464.5 / 512);
+}
+
+/* Where Lichess's grid places the board (Learn, Storm, Racer, the coordinate trainer, puzzles
+ * below 1260px), that room is a margin: a percentage of its grid area's width, the board's.
+ * The game, analysis and puzzle layouts leave it in their rows; the editor sizes its own. */
+#main-wrap.is3d :not(.board-editor) > .main-board {
+  margin-top: calc(var(--ln-ext-board-rise) * 100%);
+}
+
+/* Chessground stacks 3D pieces by rank, z-index 3 at the far one to 10 at the near one: kept
+ * inside the board, they don't cover what lies over it (a game's end, a study's chapters). */
+#main-wrap.is3d .main-board {
+  isolation: isolate;
+}
+
+/* A 3D piece off the board (a puzzle's side to move, the editor's spares), in a square tile:
+ * drawn as on the board, in a box shaped like the pictures (360 by 460), here the tile's middle,
+ * from its left with `cover`. Staunton's pictures are square, the piece left of their centre. */
+#main-wrap.is3d .no-square piece {
+  box-sizing: border-box;
+  padding: 0 calc((1 - 360 / 460) / 2 * 100%) !important;
+  background-origin: content-box !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
 }
 
 /* ---- Board and pieces --- */
 
-html[data-cdc-board='pack'] body .is2d cg-board::before {
-  background-image: var(--cdc-board-img) !important;
+/* Our two-tone boards: white and the color theme's accent (theme/base.css), the custom board
+ * the user colors (content/packs/custom-board.ts), or one in set colors, a preset's, a
+ * material one's or a saved one's (content/packs/flat-boards.ts).
+ * A tile of 2×2 squares, light top left: a8 and h1 are light whichever side is down. */
+html[data-ln-ext-board='custom'] {
+  --ln-ext-board-light: var(--ln-ext-board-custom-light, #f7f8f8);
+  --ln-ext-board-dark: var(--ln-ext-board-custom-dark, #5e6ad2);
+  --ln-ext-board-texture: var(--ln-ext-board-custom-texture, none);
+  --ln-ext-board-strength: var(--ln-ext-board-custom-strength, 100%);
+}
+
+html[data-ln-ext-board='flat'] {
+  --ln-ext-board-light: var(--ln-ext-board-flat-light, #f7f8f8);
+  --ln-ext-board-dark: var(--ln-ext-board-flat-dark, #5e6ad2);
+  --ln-ext-board-texture: var(--ln-ext-board-flat-texture, none);
+  --ln-ext-board-strength: var(--ln-ext-board-flat-strength, 100%);
+}
+
+/* A texture (board/textures.css) is a relief over the squares in `hard-light`: mid-grey leaves a
+ * color as it is, darker darkens it, lighter lightens it, and a channel on its own shifts its
+ * hue, which is how a wood's squares each come in their own color. So any colors take it. Its
+ * strength veils it with the squares again, the more see-through the stronger it shows. */
+html:is([data-ln-ext-board='accent'], [data-ln-ext-board='custom'], [data-ln-ext-board='flat'])
+  body
+  .is2d
+  cg-board::before {
+  --ln-ext-board-veil-light: color-mix(
+    in srgb,
+    var(--ln-ext-board-light),
+    transparent var(--ln-ext-board-strength, 100%)
+  );
+  --ln-ext-board-veil-dark: color-mix(
+    in srgb,
+    var(--ln-ext-board-dark),
+    transparent var(--ln-ext-board-strength, 100%)
+  );
+  background-image:
+    repeating-conic-gradient(
+      var(--ln-ext-board-veil-dark) 0 25%,
+      var(--ln-ext-board-veil-light) 0 50%
+    ),
+    var(--ln-ext-board-texture, none),
+    repeating-conic-gradient(var(--ln-ext-board-dark) 0 25%, var(--ln-ext-board-light) 0 50%) !important;
+  background-size:
+    25% 25%,
+    100% 100%,
+    25% 25% !important;
+  background-blend-mode: normal, hard-light, normal !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Lichess's yellow turns olive on the accent: a pale cyan reads on both colors. Dracula's
+ * cyan written out, as the palette's deepens on the light scheme and the board doesn't. */
+html:is([data-ln-ext-board='accent'], [data-ln-ext-board='flat']) body {
+  --ln-ext-highlight: #8be9fd80;
+}
+
+html:is([data-ln-ext-board='accent'], [data-ln-ext-board='custom'], [data-ln-ext-board='flat'])
+  body
+  .is2d
+  coords {
+  ---cg-ccw: var(--ln-ext-board-light) !important;
+  ---cg-ccb: var(--ln-ext-board-dark) !important;
+}
+
+html[data-ln-ext-board='pack'] body .is2d cg-board::before {
+  background-image: var(--ln-ext-board-img) !important;
   background-size: cover !important;
   filter: none !important;
   opacity: 1 !important;
@@ -28,77 +133,119 @@ cg-board {
 }
 
 /* A picked pack is read a moment after the page starts: show nothing rather than Lichess's. */
-html[data-cdc-loading~='board'] .is2d cg-board::before,
-html[data-cdc-loading~='pieces'] .is2d piece {
+html[data-ln-ext-loading~='board'] .is2d cg-board::before,
+html[data-ln-ext-loading~='pieces'] .is2d piece {
   visibility: hidden !important;
 }
 
 /* ---- Our own pieces (#shared/piece-glyph.ts), in the set the board shows --- */
 
-.cdc-pc {
+.ln-ext-pc {
   background: center / contain no-repeat;
 }
 
-.cdc-pc-wp {
+.ln-ext-pc-wp {
   background-image: var(---white-pawn);
 }
-.cdc-pc-wn {
+.ln-ext-pc-wn {
   background-image: var(---white-knight);
 }
-.cdc-pc-wb {
+.ln-ext-pc-wb {
   background-image: var(---white-bishop);
 }
-.cdc-pc-wr {
+.ln-ext-pc-wr {
   background-image: var(---white-rook);
 }
-.cdc-pc-wq {
+.ln-ext-pc-wq {
   background-image: var(---white-queen);
 }
-.cdc-pc-wk {
+.ln-ext-pc-wk {
   background-image: var(---white-king);
 }
-.cdc-pc-bp {
+.ln-ext-pc-bp {
   background-image: var(---black-pawn);
 }
-.cdc-pc-bn {
+.ln-ext-pc-bn {
   background-image: var(---black-knight);
 }
-.cdc-pc-bb {
+.ln-ext-pc-bb {
   background-image: var(---black-bishop);
 }
-.cdc-pc-br {
+.ln-ext-pc-br {
   background-image: var(---black-rook);
 }
-.cdc-pc-bq {
+.ln-ext-pc-bq {
   background-image: var(---black-queen);
 }
-.cdc-pc-bk {
+.ln-ext-pc-bk {
   background-image: var(---black-king);
+}
+
+/* ---- The black pieces' color (content/packs/black-pieces.ts) --- */
+
+/* The SVG that holds the filter: out of sight, but rendered, or Firefox drops the filter. */
+.ln-ext-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-ln-ext-black-pieces] piece.black,
+html[data-ln-ext-black-pieces] .ln-ext-pc-bp,
+html[data-ln-ext-black-pieces] .ln-ext-pc-bn,
+html[data-ln-ext-black-pieces] .ln-ext-pc-bb,
+html[data-ln-ext-black-pieces] .ln-ext-pc-br,
+html[data-ln-ext-black-pieces] .ln-ext-pc-bq,
+html[data-ln-ext-black-pieces] .ln-ext-pc-bk {
+  filter: url('#ln-ext-black-pieces');
 }
 
 /* ---- Highlights --- */
 
-/* Chessground puts all of a square's classes on one element: highlights paint its color
+/* Our boards' and a pack's (`data-ln-ext-board`, in 2D only); Lichess's own keep its colors.
+   Chessground puts all of a square's classes on one element: highlights paint its color
    and move hints its image, so a hint on the last move's square draws over the highlight. */
-cg-board square.last-move,
-body[data-board] .is2d cg-board square.last-move {
-  background-color: var(--cdc-highlight) !important;
+html[data-ln-ext-board] .is2d cg-board square.last-move,
+html[data-ln-ext-board] body[data-board] .is2d cg-board square.last-move {
+  background-color: var(--ln-ext-highlight) !important;
 }
 
-cg-board square.selected {
-  background-color: var(--cdc-highlight) !important;
+html[data-ln-ext-board] .is2d cg-board square.selected {
+  background-color: var(--ln-ext-highlight) !important;
 }
 
 cg-board square:is(.move-dest, .premove-dest) {
-  background-image: radial-gradient(var(--cdc-hint) 22%, transparent 23%) !important;
+  background-image: radial-gradient(var(--ln-ext-hint) 22%, transparent 23%) !important;
 }
 
 cg-board square.oc:is(.move-dest, .premove-dest) {
   background-image: radial-gradient(
     transparent 0 57%,
-    var(--cdc-hint) 58% 70%,
+    var(--ln-ext-hint) 58% 70%,
     transparent 71%
   ) !important;
+}
+
+/* On our two-tone boards a hint keeps the square's own hue and takes the lightness halfway
+   between the two squares: darker on the light ones, lighter on the dark ones, whatever their
+   colors. A highlight under it would lose its color in the blend. */
+html:is([data-ln-ext-board='accent'], [data-ln-ext-board='custom'], [data-ln-ext-board='flat'])
+  .is2d
+  cg-board {
+  --ln-ext-hint: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--ln-ext-board-light), var(--ln-ext-board-dark)) 80%,
+    transparent
+  );
+}
+
+html:is([data-ln-ext-board='accent'], [data-ln-ext-board='custom'], [data-ln-ext-board='flat'])
+  .is2d
+  cg-board
+  square:is(.move-dest, .premove-dest):not(.last-move) {
+  mix-blend-mode: luminosity;
 }
 
 cg-board square.move-dest:hover,
@@ -107,16 +254,21 @@ cg-board square.move-dest.hover {
 }
 
 /* A set premove: both squares, opaque (chessground already shows the piece on the new one). */
-cg-board square.current-premove,
-body[data-board] .is2d cg-board square.current-premove {
-  background-color: var(--cdc-premove) !important;
+html[data-ln-ext-board] .is2d cg-board square.current-premove,
+html[data-ln-ext-board] body[data-board] .is2d cg-board square.current-premove {
+  background-color: var(--ln-ext-premove) !important;
 }
 
-cg-board square.check {
+html[data-ln-ext-board] .is2d cg-board square.check {
   background: radial-gradient(
     ellipse at center,
     #ff3b3b 0%,
     #e70000 25%,
     rgba(169, 0, 0, 0) 89%
   ) !important;
+}
+
+/* Blindfold: Lichess hides the check with the pieces, which ours above would show. */
+html[data-ln-ext-board] .blindfold.main-board cg-board square.check {
+  background: none !important;
 }

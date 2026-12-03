@@ -12,9 +12,9 @@ interface OddScenario {
   readonly release?: boolean;
 }
 
-/** The feature as a build with `CDC_DEV_BUILD` set so would have it: the module reads it once. */
+/** The feature as a build with `LN_EXT_DEV_BUILD` set so would have it: the module reads it once. */
 async function devReloadFor(devBuild: boolean): Promise<Feature> {
-  vi.stubGlobal('CDC_DEV_BUILD', devBuild);
+  vi.stubGlobal('LN_EXT_DEV_BUILD', devBuild);
   vi.resetModules();
   const { devReload } = await import('./reload.ts');
   return devReload;
@@ -109,5 +109,41 @@ describe('devReload', () => {
       release: true,
     });
     expect(log).toEqual([]);
+  });
+
+  it('reloads a move link on its move, after Lichess dropped its hash', async () => {
+    const address = { pathname: '/game/abcdefgh/white', search: '', hash: '#31' };
+    const reloaded: string[] = [];
+    // Lichess drops the hash through `history`, which a reload then reads.
+    vi.stubGlobal('location', {
+      pathname: address.pathname,
+      search: address.search,
+      reload: () => reloaded.push(`${address.pathname}${address.search}${address.hash}`),
+      get hash() {
+        return address.hash;
+      },
+    });
+    vi.stubGlobal('history', {
+      state: null,
+      replaceState: (_state: unknown, _unused: string, url: string) => {
+        address.hash = new URL(url, 'https://lichess.org').hash;
+      },
+    });
+    const runtime: {
+      id: string | undefined;
+      getManifest: () => object;
+      sendMessage: () => Promise<unknown>;
+    } = {
+      id: 'abc',
+      getManifest: () => ({}),
+      sendMessage: async () => ({ reload: true }),
+    };
+    vi.stubGlobal('chrome', { runtime });
+    (await devReloadFor(true)).start();
+    address.hash = '';
+    await vi.advanceTimersByTimeAsync(10);
+    runtime.id = undefined;
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(reloaded).toEqual(['/game/abcdefgh/white#31']);
   });
 });

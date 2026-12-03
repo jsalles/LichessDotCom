@@ -1,4 +1,6 @@
+import { userInHref } from './avatar.ts';
 import { queryOne } from './dom.ts';
+import { ratingsShown } from './ratings-shown.ts';
 import { nonEmpty } from './text.ts';
 
 // A player as their bar on the game page shows them, for the players' intro
@@ -7,6 +9,8 @@ import { nonEmpty } from './text.ts';
 
 export interface BarPlayer {
   readonly name: string;
+  /** The user's id from their profile link; none for anonymous players and the computer. */
+  readonly user: string | undefined;
   readonly title: string | undefined;
   readonly rating: string | undefined;
   readonly flag: string | undefined;
@@ -25,13 +29,18 @@ function barName(bar: HTMLElement): string {
     .trim();
 }
 
-/** The player of a bar; the computer has no rating there, so it comes from its level. */
+/**
+ * The player of a bar; the computer has no rating there, so it comes from its level. None when
+ * the page hides ratings, where Lichess keeps them in the bar, out of sight.
+ */
 export function readPlayer(bar: HTMLElement, computerRating: string | undefined): BarPlayer {
+  const rating = computerRating ?? nonEmpty(bar.querySelector('rating')?.textContent.trim());
   return {
     name: barName(bar),
+    user: userInHref(bar.querySelector('a.user-link')?.getAttribute('href')),
     title: nonEmpty(bar.querySelector('.utitle')?.textContent.trim()),
-    rating: computerRating ?? nonEmpty(bar.querySelector('rating')?.textContent.trim()),
-    flag: nonEmpty(bar.dataset.cdcFlag),
+    rating: ratingsShown() ? rating : undefined,
+    flag: nonEmpty(bar.dataset.lnExtFlag),
     computer: computerRating !== undefined,
   };
 }
